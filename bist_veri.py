@@ -26,6 +26,10 @@ class Config:
 
 CFG = Config()
 
+# Hisse senedi olmayan, ama TradingView'da "stock" tipinde görünen BIST kodları
+HISSE_DISI = {"ALTIN", "GMSTR", "GLDTR", "USDTR", "GLDTRF", "ALTINS1", "ZPLIB", "ZPX30", "ZELOT",
+              "ZRE20", "ZPBDL", "ZGOLD", "ZSR25", "Z30EA", "Z30KE", "Z30KP"}
+
 
 def ema(s: pd.Series, n: int) -> pd.Series:
     return s.ewm(span=n, adjust=False).mean()
@@ -146,6 +150,8 @@ def veri_getir(semboller: list[str] | None = None,
         df["likit_mTL"] = df["close"] * df["average_volume_10d_calc"] / 1e6
         if likit_filtre:
             df = df[(df["close"] >= CFG.min_fiyat) & (df["likit_mTL"] >= CFG.min_likit_mtl)]
+        # Hisse senedi olmayan BIST enstrümanları (sertifika / ETF) evrene girmesin
+        df = df[~df["name"].astype(str).str.upper().isin(HISSE_DISI)]
         semboller = sorted(df["name"].astype(str).unique())
     veri, hata = {}, 0
     for k, s in enumerate(semboller, 1):
