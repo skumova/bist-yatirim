@@ -669,8 +669,15 @@ def calistir(haftalik=False, rapor_yolu="aladdin.md", elle_portfoy=None):
     katki["hedef_kaynak"] = "senin hedef ağırlıkların" if hedef else "model portföy"
 
     uyari = uyarilar(risk, senaryo, rejim) if risk else []
-    kanit = faktor_kaniti(veri, endeks) if haftalik else None
-    karne = model_karne(model, bugun, veri, endeks) if haftalik else []
+    onceki = {}
+    try:
+        with open(PANEL, encoding="utf-8") as f:
+            onceki = json.load(f)
+    except Exception:  # noqa: BLE001
+        pass
+    # günlük çalışmada haftalık bölümler (kanıt, karne) bir önceki haftalıktan taşınır
+    kanit = faktor_kaniti(veri, endeks) if haftalik else onceki.get("faktor_kaniti")
+    karne = model_karne(model, bugun, veri, endeks) if haftalik else onceki.get("model_karne", [])
 
     panel = {
         "guncelleme": datetime.now(timezone.utc).isoformat(timespec="minutes"),
