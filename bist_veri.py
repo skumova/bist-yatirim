@@ -130,7 +130,7 @@ def bist_evren_tablosu(kolonlar: list[str], limit: int) -> pd.DataFrame:
                 for r in veri.get("data") or []]
     df = pd.DataFrame(satirlar, columns=["ticker", *kolonlar])
     for k in kolonlar:
-        if k != "name":
+        if k not in ("name", "sector", "industry", "description", "type", "exchange"):
             df[k] = pd.to_numeric(df[k], errors="coerce")
     return df
 
