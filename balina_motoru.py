@@ -57,8 +57,12 @@ OGRENME = os.path.join(KLASOR, "ogrenme_gecmisi.csv")
 UFUK = 20            # ileri getiri ufku (işlem günü)
 TOP_N = 15           # günlük kaydedilen / raporlanan hisse sayısı
 MIN_SKOR = 60.0      # listeye girmek için en düşük skor
-TUR_URL = ("https://www.ishares.com/us/products/239606/ishares-msci-turkey-etf/"
-           "1467271812596.ajax?fileType=csv&fileName=TUR_holdings&dataType=fund")
+TUR_URLLER = [
+    "https://www.ishares.com/us/products/239606/ishares-msci-turkey-etf/"
+    "1467271812596.ajax?fileType=csv&fileName=TUR_holdings&dataType=fund",
+    "https://www.ishares.com/us/products/239606/fund/"
+    "1467271812596.ajax?fileType=csv&fileName=TUR_holdings&dataType=fund",
+]
 
 BILESENLER = ["cmf", "obv", "sessiz", "balina", "dagitim", "rs60", "ma50"]
 VARSAYILAN_W = {"cmf": 0.25, "obv": 0.15, "sessiz": 0.10, "balina": 0.15,
@@ -356,10 +360,24 @@ def tur_sepet_ayristir(metin):
 
 
 def tur_sepet_indir():
+    """Birden fazla adres dener; CSV başlığı içeren ilk yanıtı döndürür."""
     import urllib.request  # noqa: PLC0415
-    req = urllib.request.Request(TUR_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as y:
-        return y.read().decode("utf-8-sig", errors="replace")
+    son_hata = None
+    for url in TUR_URLLER:
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+                "Accept": "text/csv,application/octet-stream,*/*",
+                "Referer": "https://www.ishares.com/us/products/239606/ishares-msci-turkey-etf"})
+            with urllib.request.urlopen(req, timeout=30) as y:
+                metin = y.read().decode("utf-8-sig", errors="replace")
+            if "Ticker" in metin[:5000]:
+                return metin
+            son_hata = f"{url[:60]}… CSV değil, ilk 200 karakter: {metin[:200]!r}"
+        except Exception as ex:  # noqa: BLE001
+            son_hata = f"{url[:60]}… {ex}"
+    raise RuntimeError(son_hata)
 
 
 def tur_kaydet(bugun, tur_kapanis):
@@ -474,7 +492,12 @@ def calistir(haftalik=False, rapor_yolu="balina.md", ogrenme=True):
     print("Hisseler…")
     likit_filtre = not haftalik  # haftalık öğrenme hayatta-kalan yanlılığından kaçınır
     bist_veri.CFG.n_bars = 900 if haftalik else 400
-    veri = yarim_bar_at(bist_veri.veri_getir(likit_filtre=likit_filtre))
+    veri = bist_veri.veri_getir(likit_filtre=likit_filtre)
+    for sym in list(veri):  # tvDatafeed saatli index döndürür → endeksle aynı güne hizala
+        d = veri[sym].copy()
+        d.index = pd.to_datetime(d.index).normalize()
+        veri[sym] = d[~d.index.duplicated(keep="last")]
+    veri = yarim_bar_at(veri)
     endeks = pv["xu100"]["close"]
     bil = {s: bilesenler(d, endeks) for s, d in veri.items()}
     w = agirlik_oku()
