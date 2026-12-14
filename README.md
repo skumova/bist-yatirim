@@ -56,3 +56,19 @@ Büyük paranın (yabancı / BlackRock) izini sürer ve kendini sınayarak geli�
 - **Kendini geliştirme:** Her günün listesi `tahminler.csv`'ye yazılır, 20 işlem günü sonra XU100'e karşı karne çıkar. Haftalık öğrenmede bileşenlerin bilgi katsayıları (IC) point-in-time likiditeyle, örtüşmesiz dönemlerde ölçülür. Yeni ağırlıklar walk-forward sınanır, yani her dönem yalnızca kendinden önceki veriden öğrenir. Eşleştirilmiş t ≥ 1,5 ve en az 24 dönem şartı sağlanırsa PR açılır. **Canlı ağırlıklar (`data/balina/agirliklar.json`) yalnızca PR'ı birleştirince değişir.**
 - **Elle çalıştırma:** Actions → Balina motoru → Run workflow → `gunluk` / `haftalik` / `selftest`.
 - PR'ın otomatik açılabilmesi için: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". Bu kapalıysa öneri Issue olarak gelir.
+
+## 🧭 Mini-Aladdin (`mini_aladdin.py`, `.github/workflows/mini-aladdin.yml`)
+BlackRock'ın izini sürer, onun gibi düşünür, portföyünün riskini ölçer.
+
+1. **BlackRock'ın izi:** TUR ETF sepeti ve para akışı, Türkiye'ye EEM'e göre ilgi, MSCI gözden geçirme takvimi (pasif fon alım/satım günleri).
+2. **Onun gibi düşün:** Rejim → faktörler (değer, kalite, momentum, düşük oynaklık, kurumsal büyüklük) → rejime göre faktör ağırlığı → risk bütçeli **model portföy** (12 hisse, hisse ≤ %15, sektör ≤ %35, ağırlık ∝ 1/oynaklık, ≥ 100M TL hacim).
+3. **Risk röntgeni:** Risk katkısı (ağırlık ≠ risk), 1 aylık %95 VaR/CVaR, beta, etkin bahis sayısı, korelasyon çiftleri, likidite (kaç günde çıkılır), en kötü düşüş.
+4. **Kriz provası:** BIST −%17 / −%25, USDTRY +%15, petrol +%30, XBANK −%25 ve geçmişin en kötü 20 günü portföye uygulanır.
+5. **Ekstra:** Aylık katkının rejime göre dağıtımı (RİSK-ON %100, NÖTR %75, RİSK-OFF %40 piyasaya), uyarılar, model portföy karnesi, faktör kanıtı (walk-forward IC).
+
+| Ne | Ne zaman | Mail |
+|---|---|---|
+| Günlük güncelleme → `data/aladdin/panel.json` (canlı panel) | Hafta içi 19:07 | Portföyünde 🔴 uyarı varsa |
+| Haftalık rapor | Pazar 20:17 | Her hafta |
+
+Portföy: `data/yatirim_plani.json` → `islemler` (`{"tarih","hisse","adet","fiyat"}`; satış için `"tip": "satis"`). Boşsa model portföy analiz edilir.

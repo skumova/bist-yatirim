@@ -2,3 +2,4 @@ numpy
 pandas
 arch
 git+https://github.com/skumova/tvdatafeed.git
+lxml

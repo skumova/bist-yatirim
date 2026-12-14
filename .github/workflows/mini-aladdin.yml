@@ -1,0 +1,94 @@
+name: Mini-Aladdin
+
+# GÜNLÜK (hafta içi 19:07 TR): rejim, BlackRock izi, model portföy, risk, senaryolar →
+#   data/aladdin/panel.json (canlı panel buradan beslenir). Portföyünde 🔴 uyarı varsa Issue → e-posta.
+# HAFTALIK (Pazar 20:17 TR): + faktör kanıtı + model portföy karnesi → rapor Issue'su (e-posta).
+# Elle: Actions → Mini-Aladdin → Run workflow (portfoy kutusuna "THYAO:100,ASELS:50" yazılabilir).
+# Zamanlar UTC (TR = UTC+3).
+
+on:
+  schedule:
+    - cron: "7 16 * * 1-5"    # 19:07 TR günlük
+    - cron: "17 17 * * 0"     # 20:17 TR Pazar haftalık
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "gunluk · haftalik · selftest"
+        type: choice
+        options: [haftalik, gunluk, selftest]
+        default: haftalik
+      portfoy:
+        description: "İsteğe bağlı portföy (HİSSE:ADET virgülle). Boşsa data/yatirim_plani.json kullanılır."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: mini-aladdin
+  cancel-in-progress: false
+
+jobs:
+  aladdin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MOD: ${{ github.event.inputs.mod || (github.event.schedule == '17 17 * * 0' && 'haftalik' || 'gunluk') }}
+      PORTFOY: ${{ github.event.inputs.portfoy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bağımlılıklar
+        run: pip install --quiet -r requirements.txt
+      - name: Öz test
+        run: python mini_aladdin.py --selftest > /dev/null
+      - name: Mini-Aladdin
+        id: motor
+        if: env.MOD != 'selftest'
+        run: |
+          set -o pipefail
+          python mini_aladdin.py --$MOD --rapor aladdin.md | tee aladdin_log.txt
+          cat aladdin.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Veriyi depoya işle
+        if: success() && env.MOD != 'selftest'
+        run: |
+          git config user.name "aladdin-bot"
+          git config user.email "aladdin-bot@users.noreply.github.com"
+          git add data/aladdin
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -m "aladdin: $MOD $(TZ=Europe/Istanbul date +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+      - name: Rapor Issue'su (haftalık ya da acil uyarı → e-posta)
+        if: success() && env.MOD != 'selftest' && (env.MOD == 'haftalik' || steps.motor.outputs.acil == 'true')
+        uses: actions/github-script@v7
+        env:
+          REJIM: ${{ steps.motor.outputs.rejim }}
+          ACIL: ${{ steps.motor.outputs.acil }}
+        with:
+          script: |
+            const fs = require('fs');
+            const rapor = fs.readFileSync('aladdin.md', 'utf8');
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            const tur = process.env.MOD === 'haftalik' ? 'haftalık rapor' : 'ACİL UYARI';
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `🧭 Mini-Aladdin — ${gun} — ${tur} — ${process.env.REJIM}`,
+              body: rapor + `\n\n@${context.repo.owner}`,
+              assignees: [context.repo.owner],
+            });
+      - name: Hata bildirimi
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `🧭 Mini-Aladdin — ${gun} — HATA`,
+              body: `@${context.repo.owner} Mini-Aladdin çalışamadı. Log: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              assignees: [context.repo.owner],
+            });
