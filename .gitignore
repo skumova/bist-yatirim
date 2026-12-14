@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+rapor*.md
+signals.txt
+log.txt
+dogrulama.txt

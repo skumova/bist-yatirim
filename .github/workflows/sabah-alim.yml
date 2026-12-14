@@ -1,0 +1,106 @@
+name: BIST sabah alım listesi
+
+# Her iş günü SABAH, bir önceki seans kapanışına göre ALIM taraması (bist_alim.py) yapar:
+# yapı / likidite süpürme / BOS→Fibonacci OTE + FVG / BANKER setup'ları, GARCH-t + Monte Carlo
+# olasılıkları, net ALIŞ / STOP / HEDEF seviyeleri. Rapor sana atanmış Issue olarak açılır → e-posta.
+# Zamanlar UTC (TR = UTC+3). Yedek saatler var; o gün rapor açıldıysa sonrakiler atlar.
+# Seans içinde geç çalışırsa bugünün yarım mumu atılır.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1-5"    # 07:17 TR
+    - cron: "43 4 * * 1-5"    # 07:43 TR (yedek)
+    - cron: "13 5 * * 1-5"    # 08:13 TR (yedek)
+    - cron: "41 5 * * 1-5"    # 08:41 TR (yedek)
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "tarama = mail at · deneme = mail atma · dogrulama = gerçek veri + permütasyon testi (mail yok)"
+        type: choice
+        options: [tarama, deneme, dogrulama]
+        default: tarama
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sabah-alim-${{ github.event.inputs.mod || 'tarama' }}
+  cancel-in-progress: false
+
+jobs:
+  tarama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MOD: ${{ github.event.inputs.mod || 'tarama' }}
+      SERMAYE: "250000"
+    steps:
+      - name: Bugün rapor zaten atıldı mı?
+        id: kontrol
+        if: env.MOD == 'tarama'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            const { data } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'all', per_page: 30, sort: 'created', direction: 'desc' });
+            const var_mi = data.some(i => i.title.startsWith(`BIST sabah raporu — ${gun}`) && !i.title.includes('HATA'));
+            core.setOutput('atla', var_mi ? 'true' : 'false');
+            if (var_mi) core.notice(`${gun} raporu zaten gönderilmiş — atlanıyor.`);
+
+      - uses: actions/checkout@v4
+        if: steps.kontrol.outputs.atla != 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.kontrol.outputs.atla != 'true'
+        with:
+          python-version: "3.11"
+
+      - name: Bağımlılıklar
+        if: steps.kontrol.outputs.atla != 'true'
+        run: pip install --quiet -r requirements.txt
+
+      - name: ALIM taraması
+        if: steps.kontrol.outputs.atla != 'true' && env.MOD != 'dogrulama'
+        run: |
+          set -o pipefail
+          python bist_alim.py --canli --sermaye "$SERMAYE" --rapor rapor.md | tee signals.txt
+          cat rapor.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Raporu Issue olarak aç (-> e-posta)
+        if: success() && steps.kontrol.outputs.atla != 'true' && env.MOD == 'tarama'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const rapor = fs.readFileSync('rapor.md', 'utf8');
+            const n = (rapor.match(/^### /gm) || []).length;
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: n ? `BIST sabah raporu — ${gun} — ${n} alım adayı (izleme)` : `BIST sabah raporu — ${gun} — alım yok`,
+              body: rapor + `\n\n@${context.repo.owner}`,
+              assignees: [context.repo.owner],
+            });
+
+      - name: Doğrulama (gerçek veri · permütasyon · Monte Carlo kalibrasyonu)
+        if: env.MOD == 'dogrulama'
+        run: |
+          set -o pipefail
+          python bist_alim.py --backtest --bar 1500 | tee dogrulama.txt
+          { echo '```'; cat dogrulama.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Hata bildirimi
+        if: failure() && env.MOD == 'tarama'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `BIST sabah raporu — ${gun} — HATA`,
+              body: `@${context.repo.owner} Sabah taraması çalışamadı. Log: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              assignees: [context.repo.owner],
+            });
