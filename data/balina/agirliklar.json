@@ -1,0 +1,13 @@
+{
+  "tarih": "2026-12-14",
+  "aciklama": "Başlangıç ağırlıkları (elle). Yalnızca onaylanan Pull Request ile değişir.",
+  "agirliklar": {
+    "cmf": 0.25,
+    "obv": 0.15,
+    "sessiz": 0.1,
+    "balina": 0.15,
+    "dagitim": 0.15,
+    "rs60": 0.15,
+    "ma50": 0.05
+  }
+}

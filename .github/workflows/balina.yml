@@ -1,0 +1,140 @@
+name: Balina motoru
+
+# GÜNLÜK (hafta içi 18:47 TR, seans kapanışından sonra):
+#   rejim + birikim skorları + BlackRock TUR sepeti kaydı → data/balina/ (depoya işlenir).
+#   Rejim DEĞİŞİRSE sana atanmış Issue açılır → e-posta.
+# HAFTALIK (Cumartesi 10:17 TR):
+#   + karne (geçmiş listelerin gerçek sonucu) + walk-forward öğrenme + rapor Issue'su.
+#   Yeni ağırlıklar kanıt eşiğini geçerse Pull Request açılır; canlı ağırlıklar ancak
+#   sen birleştirirsen değişir.
+# Zamanlar UTC (TR = UTC+3).
+
+on:
+  schedule:
+    - cron: "47 15 * * 1-5"   # 18:47 TR günlük
+    - cron: "17 7 * * 6"      # 10:17 TR Cumartesi haftalık
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "gunluk · haftalik · selftest"
+        type: choice
+        options: [gunluk, haftalik, selftest]
+        default: haftalik
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: balina
+  cancel-in-progress: false
+
+jobs:
+  balina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MOD: ${{ github.event.inputs.mod || (github.event.schedule == '17 7 * * 6' && 'haftalik' || 'gunluk') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bağımlılıklar
+        run: pip install --quiet -r requirements.txt
+
+      - name: Öz test
+        run: python balina_motoru.py --selftest
+
+      - name: Balina motoru
+        id: motor
+        if: env.MOD != 'selftest'
+        run: |
+          set -o pipefail
+          python balina_motoru.py --$MOD --rapor balina.md | tee balina_log.txt
+          cat balina.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Veriyi depoya işle
+        if: success() && env.MOD != 'selftest'
+        run: |
+          git config user.name "balina-bot"
+          git config user.email "balina-bot@users.noreply.github.com"
+          git add data/balina
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -m "balina: $MOD veri $(TZ=Europe/Istanbul date +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+
+      - name: Rapor Issue'su (haftalık ya da rejim değişimi → e-posta)
+        if: success() && env.MOD != 'selftest' && (env.MOD == 'haftalik' || steps.motor.outputs.rejim_degisti == 'true')
+        uses: actions/github-script@v7
+        env:
+          REJIM: ${{ steps.motor.outputs.rejim }}
+          DEGISTI: ${{ steps.motor.outputs.rejim_degisti }}
+        with:
+          script: |
+            const fs = require('fs');
+            const rapor = fs.readFileSync('balina.md', 'utf8');
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            const tur = process.env.MOD === 'haftalik' ? 'haftalık rapor' : 'REJİM DEĞİŞTİ';
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `🐋 Balina — ${gun} — ${tur} — ${process.env.REJIM}`,
+              body: rapor + `\n\n@${context.repo.owner}`,
+              assignees: [context.repo.owner],
+            });
+
+      - name: Ağırlık önerisi → Pull Request (onayın olmadan canlıya geçmez)
+        if: success() && env.MOD == 'haftalik' && steps.motor.outputs.oneri == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { execSync } = require('child_process');
+            const sh = (c) => execSync(c, { stdio: 'inherit' });
+            const oneri = JSON.parse(fs.readFileSync('data/balina/agirliklar_oneri.json', 'utf8'));
+            const dal = `balina-oneri-${oneri.tarih}`;
+            const yeni = { tarih: oneri.tarih,
+              aciklama: 'Walk-forward öğrenme önerisi (PR ile onaylandı).',
+              agirliklar: oneri.agirliklar, kanit: oneri.kanit };
+            sh(`git checkout -B ${dal}`);
+            fs.writeFileSync('data/balina/agirliklar.json', JSON.stringify(yeni, null, 2) + '\n');
+            sh('git add data/balina/agirliklar.json');
+            sh(`git commit -m "balina: ağırlık önerisi ${oneri.tarih}"`);
+            sh(`git push -f origin ${dal}`);
+            const satir = Object.keys(oneri.agirliklar).map(k =>
+              `| ${k} | ${(oneri.onceki[k] ?? 0).toFixed(3)} | ${oneri.agirliklar[k].toFixed(3)} |`).join('\n');
+            const govde = `## Balina motoru — ağırlık önerisi\n\n` +
+              `Walk-forward sınamada (${oneri.kanit.donem} örtüşmesiz dönem) üst %20 dilimin XU100'e göre fazla getirisi: ` +
+              `mevcut **%${oneri.kanit['sabit_fazla_%']}** → uyarlanan **%${oneri.kanit['uyarlanan_fazla_%']}** ` +
+              `(eşleştirilmiş t = ${oneri.kanit.fark_t}).\n\n| Bileşen | Mevcut | Önerilen |\n|---|---|---|\n${satir}\n\n` +
+              `Birleştirirsen bir sonraki çalışmadan itibaren canlı skorlar bu ağırlıkları kullanır. Kapatırsan hiçbir şey değişmez.\n\n@${context.repo.owner}`;
+            const { owner, repo } = context.repo;
+            try {
+              const acik = await github.rest.pulls.list({ owner, repo, head: `${owner}:${dal}`, state: 'open' });
+              if (!acik.data.length) {
+                const pr = await github.rest.pulls.create({ owner, repo, head: dal, base: context.payload.repository?.default_branch || 'main',
+                  title: `🐋 Balina ağırlık önerisi — ${oneri.tarih}`, body: govde });
+                await github.rest.issues.addAssignees({ owner, repo, issue_number: pr.data.number, assignees: [owner] });
+              }
+            } catch (e) {
+              await github.rest.issues.create({ owner, repo,
+                title: `🐋 Balina ağırlık önerisi — ${oneri.tarih} (PR açılamadı)`,
+                body: govde + `\n\nPR otomatik açılamadı (${e.message}). Ayarlar → Actions → General → "Allow GitHub Actions to create and approve pull requests" seçeneğini aç ya da \`${dal}\` dalından elle PR aç.`,
+                assignees: [owner] });
+            }
+
+      - name: Hata bildirimi
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `🐋 Balina — ${gun} — HATA`,
+              body: `@${context.repo.owner} Balina motoru çalışamadı. Log: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              assignees: [context.repo.owner],
+            });
