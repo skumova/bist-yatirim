@@ -1,5 +1,4 @@
 numpy
 pandas
-requests
 arch
 git+https://github.com/skumova/tvdatafeed.git

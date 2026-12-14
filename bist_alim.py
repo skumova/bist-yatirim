@@ -628,6 +628,7 @@ def main() -> None:
     ap.add_argument("--backtest", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--rapor", default=None)
+    ap.add_argument("--haftalik", action="store_true", help="--canli: sonuna haftalık portföy bölümünü ekle")
     ap.add_argument("--sermaye", type=float, default=None)
     ap.add_argument("--bar", type=int, default=None)
     a = ap.parse_args()
@@ -645,6 +646,12 @@ def main() -> None:
     elif a.canli:
         liste = canli(_yarim_bari_at(veri_getir()))
         md = rapor_md(liste)
+        if a.haftalik:
+            from haftalik_rapor import bolum_md  # noqa: PLC0415
+            try:
+                md += "\n\n" + bolum_md()
+            except Exception as e:  # noqa: BLE001
+                md += f"\n\n---\n_Haftalık bölüm üretilemedi: {e}_"
         print(md)
         if a.rapor:
             with open(a.rapor, "w", encoding="utf-8") as fh:

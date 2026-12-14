@@ -2,7 +2,9 @@ name: BIST sabah alım listesi
 
 # Her iş günü SABAH, bir önceki seans kapanışına göre ALIM taraması (bist_alim.py) yapar:
 # yapı / likidite süpürme / BOS→Fibonacci OTE + FVG / BANKER setup'ları, GARCH-t + Monte Carlo
-# olasılıkları, net ALIŞ / STOP / HEDEF seviyeleri. Rapor sana atanmış Issue olarak açılır → e-posta.
+# olasılıkları, net ALIŞ / STOP / HEDEF seviyeleri. PAZARTESİ maili sonunda haftalık portföy bölümü
+# (data/yatirim_plani.json: alınan hisseler, aylık katkı dağılımı, XU100 kıyası) yer alır.
+# Rapor sana atanmış Issue olarak açılır → e-posta. Yalnız BIST hisse senetleri; fon yok.
 # Zamanlar UTC (TR = UTC+3). Yedek saatler var; o gün rapor açıldıysa sonrakiler atlar.
 # Seans içinde geç çalışırsa bugünün yarım mumu atılır.
 
@@ -66,7 +68,10 @@ jobs:
         if: steps.kontrol.outputs.atla != 'true' && env.MOD != 'dogrulama'
         run: |
           set -o pipefail
-          python bist_alim.py --canli --sermaye "$SERMAYE" --rapor rapor.md | tee signals.txt
+          # Pazartesi (TR) ya da elle 'deneme': sonuna haftalık portföy bölümü eklenir
+          EK=""; [ "$(TZ=Europe/Istanbul date +%u)" = "1" ] && EK="--haftalik"
+          [ "$MOD" = "deneme" ] && EK="--haftalik"
+          python bist_alim.py --canli --sermaye "$SERMAYE" --rapor rapor.md $EK | tee signals.txt
           cat rapor.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Raporu Issue olarak aç (-> e-posta)
