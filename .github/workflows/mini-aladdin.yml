@@ -1,4 +1,5 @@
 name: Mini-Aladdin
+# zamanlama sahibi: skumova
 
 # GÜNLÜK (hafta içi 19:07 TR): rejim, BlackRock izi, model portföy, risk, senaryolar →
 #   data/aladdin/panel.json (canlı panel buradan beslenir). Portföyünde 🔴 uyarı varsa Issue → e-posta.
