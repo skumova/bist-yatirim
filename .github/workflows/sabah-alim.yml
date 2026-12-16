@@ -1,4 +1,5 @@
 name: BIST sabah alım listesi
+# zamanlama sahibi: skumova
 
 # Her iş günü SABAH, bir önceki seans kapanışına göre ALIM taraması (bist_alim.py) yapar:
 # yapı / likidite süpürme / BOS→Fibonacci OTE + FVG / BANKER setup'ları, GARCH-t + Monte Carlo
