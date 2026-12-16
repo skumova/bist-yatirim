@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-15T16:48+00:00",
- "tarih": "2026-12-15",
+ "guncelleme": "2026-12-16T06:32+00:00",
+ "tarih": "2026-12-16",
  "rejim": {
   "ad": "NÖTR",
   "skor": 0,
@@ -1253,124 +1253,118 @@
    },
    {
     "tarih": "2026-12-14",
-    "xu100_usd": 212.4543,
+    "xu100_usd": 212.4111,
     "skor": 0
    },
    {
     "tarih": "2026-12-15",
-    "xu100_usd": 212.6155,
+    "xu100_usd": 212.5213,
     "skor": 0
    }
   ]
  },
  "iz": {
-  "tur_cmf20": 0.09160725399443945,
-  "tur_20g_%": -14.29906542056074,
-  "tur_hacim_z": -0.19884653575552114,
-  "tur_eem_20g_%": -8.287696940156675,
-  "usdtry_20g_%": 1.6850327772575113,
+  "tur_cmf20": 0.050159978654850404,
+  "tur_20g_%": -14.470404984423691,
+  "tur_hacim_z": -0.06357286078703141,
+  "tur_eem_20g_%": -8.070125014285633,
+  "usdtry_20g_%": 1.7131591627799647,
   "sepet": [
    {
     "hisse": "ASELS",
-    "agirlik": 14.42,
+    "agirlik": 14.48,
     "getiri_20g_%": 2.2,
     "cmf20": -0.158
    },
    {
     "hisse": "TUPRS",
-    "agirlik": 11.1,
+    "agirlik": 11.18,
     "getiri_20g_%": -7.0,
     "cmf20": -0.163
    },
    {
     "hisse": "BIMAS",
-    "agirlik": 10.65,
+    "agirlik": 10.88,
     "getiri_20g_%": 0.6,
     "cmf20": -0.14
    },
    {
     "hisse": "THYAO",
-    "agirlik": 4.91,
+    "agirlik": 4.84,
     "getiri_20g_%": 4.7,
     "cmf20": -0.046
    },
    {
     "hisse": "KCHOL",
-    "agirlik": 4.6,
+    "agirlik": 4.57,
     "getiri_20g_%": -10.4,
     "cmf20": -0.244
    },
    {
     "hisse": "AKBNK",
-    "agirlik": 3.48,
+    "agirlik": 3.41,
     "getiri_20g_%": -19.1,
     "cmf20": -0.269
    },
    {
-    "hisse": "YKBNK",
-    "agirlik": 3.45,
-    "getiri_20g_%": -17.5,
-    "cmf20": -0.212
-   },
-   {
     "hisse": "EREGL",
-    "agirlik": 3.45,
+    "agirlik": 3.41,
     "getiri_20g_%": -5.8,
     "cmf20": -0.301
    },
    {
+    "hisse": "YKBNK",
+    "agirlik": 3.39,
+    "getiri_20g_%": -17.5,
+    "cmf20": -0.212
+   },
+   {
     "hisse": "TCELL",
-    "agirlik": 3.23,
+    "agirlik": 3.27,
     "getiri_20g_%": -14.8,
     "cmf20": -0.151
    },
    {
     "hisse": "ISCTR",
-    "agirlik": 2.61,
+    "agirlik": 2.59,
     "getiri_20g_%": -14.5,
     "cmf20": -0.286
    },
    {
     "hisse": "ASTOR",
-    "agirlik": 2.56,
+    "agirlik": 2.59,
     "getiri_20g_%": -3.0,
     "cmf20": -0.136
    },
    {
     "hisse": "TAVHL",
-    "agirlik": 2.09,
+    "agirlik": 2.03,
     "getiri_20g_%": -4.9,
     "cmf20": -0.113
    },
    {
-    "hisse": "PGSUS",
-    "agirlik": 1.48,
-    "getiri_20g_%": 4.2,
-    "cmf20": -0.111
-   },
-   {
     "hisse": "MGROS",
-    "agirlik": 1.48,
+    "agirlik": 1.51,
     "getiri_20g_%": -10.1,
     "cmf20": -0.067
    },
    {
-    "hisse": "TOASO",
-    "agirlik": 1.42,
-    "getiri_20g_%": 13.5,
-    "cmf20": 0.017
+    "hisse": "PGSUS",
+    "agirlik": 1.47,
+    "getiri_20g_%": 4.2,
+    "cmf20": -0.111
    },
    {
     "hisse": "MPARK",
-    "agirlik": 1.41,
+    "agirlik": 1.42,
     "getiri_20g_%": -1.7,
     "cmf20": 0.025
    },
    {
-    "hisse": "YGGYO",
-    "agirlik": 1.37,
-    "getiri_20g_%": -3.3,
-    "cmf20": -0.128
+    "hisse": "TOASO",
+    "agirlik": 1.39,
+    "getiri_20g_%": 13.5,
+    "cmf20": 0.017
    },
    {
     "hisse": "ENERY",
@@ -1379,32 +1373,38 @@
     "cmf20": 0.295
    },
    {
+    "hisse": "YGGYO",
+    "agirlik": 1.34,
+    "getiri_20g_%": -3.3,
+    "cmf20": -0.128
+   },
+   {
     "hisse": "AEFES",
     "agirlik": 1.32,
     "getiri_20g_%": -4.9,
     "cmf20": -0.019
    },
    {
-    "hisse": "TRALT",
-    "agirlik": 1.22,
-    "getiri_20g_%": -9.7,
-    "cmf20": -0.198
-   },
-   {
     "hisse": "EKGYO",
-    "agirlik": 1.2,
+    "agirlik": 1.19,
     "getiri_20g_%": -17.0,
     "cmf20": -0.267
    },
    {
     "hisse": "KRDMD",
-    "agirlik": 1.16,
+    "agirlik": 1.17,
     "getiri_20g_%": -7.0,
     "cmf20": -0.191
    },
    {
+    "hisse": "TRALT",
+    "agirlik": 1.17,
+    "getiri_20g_%": -9.7,
+    "cmf20": -0.198
+   },
+   {
     "hisse": "ENJSA",
-    "agirlik": 1.02,
+    "agirlik": 1.01,
     "getiri_20g_%": -14.2,
     "cmf20": -0.271
    },
@@ -1416,18 +1416,30 @@
    },
    {
     "hisse": "BRSAN",
-    "agirlik": 0.88,
+    "agirlik": 0.89,
     "getiri_20g_%": 4.4,
     "cmf20": -0.051
    }
   ],
-  "artan": {},
-  "azalan": {},
+  "artan": {
+   "BIMAS": 0.23,
+   "TUPRS": 0.08,
+   "ASELS": 0.06,
+   "TCELL": 0.04,
+   "MGROS": 0.03
+  },
+  "azalan": {
+   "THYAO": -0.07,
+   "AKBNK": -0.07,
+   "TAVHL": -0.06,
+   "YKBNK": -0.06,
+   "TRALT": -0.05
+  },
   "kaynak": "stockanalysis",
   "msci": {
    "duyuru_yaklasik": "2027-02-09",
    "yururluk": "2027-02-26",
-   "gun_kaldi": 73
+   "gun_kaldi": 72
   }
  },
  "faktor_agirlik": {
@@ -1532,7 +1544,7 @@
    "hisse": "TCKRC",
    "sektor": "Producer Manufacturing",
    "agirlik_%": 5.9,
-   "skor": 0.85,
+   "skor": 0.86,
    "fk": 7.3,
    "roe": 38.7,
    "oynaklik_%": 62.1
@@ -1692,13 +1704,13 @@
   {
    "senaryo": "Kur şoku: USDTRY +%15",
    "portfoy_%": -0.9,
-   "tl": -891.0,
+   "tl": -882.0,
    "en_cok_etkilenen": "TUPRS %-7,6"
   },
   {
    "senaryo": "Orta Doğu / petrol +%30",
    "portfoy_%": -1.6,
-   "tl": -1643.0,
+   "tl": -1647.0,
    "en_cok_etkilenen": "THYAO %-5,1"
   },
   {
