@@ -1,4 +1,5 @@
 name: Balina motoru
+# zamanlama sahibi: skumova
 
 # GÜNLÜK (hafta içi 18:47 TR, seans kapanışından sonra):
 #   rejim + birikim skorları + BlackRock TUR sepeti kaydı → data/balina/ (depoya işlenir).
