@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-17T11:43+00:00",
+ "guncelleme": "2026-12-17T20:34+00:00",
  "tarih": "2026-12-17",
  "rejim": {
   "ad": "NÖTR",
@@ -11,11 +11,6 @@
    "Kur stresi": 1
   },
   "gecmis": [
-   {
-    "tarih": "2025-12-18",
-    "xu100_usd": 265.0653,
-    "skor": 3
-   },
    {
     "tarih": "2025-12-19",
     "xu100_usd": 265.2255,
@@ -1258,182 +1253,187 @@
    },
    {
     "tarih": "2026-12-16",
-    "xu100_usd": 208.7211,
+    "xu100_usd": 208.7443,
+    "skor": 0
+   },
+   {
+    "tarih": "2026-12-17",
+    "xu100_usd": 212.3249,
     "skor": 0
    }
   ]
  },
  "iz": {
-  "tur_cmf20": 0.05652114214133247,
-  "tur_20g_%": -14.502369668246452,
-  "tur_hacim_z": -0.07057854156076729,
-  "tur_eem_20g_%": -10.79772749451603,
-  "usdtry_20g_%": 1.659988665232004,
+  "tur_cmf20": 0.07738235845569987,
+  "tur_20g_%": -11.300160513643654,
+  "tur_hacim_z": -0.05807765709077351,
+  "tur_eem_20g_%": -10.67513337154754,
+  "usdtry_20g_%": 1.6486935292742144,
   "sepet": [
    {
     "hisse": "ASELS",
-    "agirlik": 14.24,
-    "getiri_20g_%": -1.0,
-    "cmf20": -0.174
+    "agirlik": 14.25,
+    "getiri_20g_%": 2.8,
+    "cmf20": -0.114
    },
    {
     "hisse": "TUPRS",
-    "agirlik": 11.09,
-    "getiri_20g_%": -6.1,
-    "cmf20": -0.18
+    "agirlik": 11.1,
+    "getiri_20g_%": -1.9,
+    "cmf20": -0.195
    },
    {
     "hisse": "BIMAS",
-    "agirlik": 11.08,
-    "getiri_20g_%": -1.8,
-    "cmf20": -0.141
+    "agirlik": 11.02,
+    "getiri_20g_%": 2.1,
+    "cmf20": -0.084
    },
    {
     "hisse": "THYAO",
     "agirlik": 4.9,
-    "getiri_20g_%": 1.2,
-    "cmf20": -0.056
+    "getiri_20g_%": 0.8,
+    "cmf20": -0.043
    },
    {
     "hisse": "KCHOL",
-    "agirlik": 4.6,
-    "getiri_20g_%": -8.9,
-    "cmf20": -0.213
+    "agirlik": 4.61,
+    "getiri_20g_%": -7.3,
+    "cmf20": -0.193
    },
    {
     "hisse": "AKBNK",
-    "agirlik": 3.39,
-    "getiri_20g_%": -17.7,
-    "cmf20": -0.268
+    "agirlik": 3.4,
+    "getiri_20g_%": -14.7,
+    "cmf20": -0.198
    },
    {
     "hisse": "EREGL",
-    "agirlik": 3.38,
-    "getiri_20g_%": -5.4,
-    "cmf20": -0.311
+    "agirlik": 3.39,
+    "getiri_20g_%": -4.4,
+    "cmf20": -0.281
    },
    {
     "hisse": "TCELL",
-    "agirlik": 3.36,
-    "getiri_20g_%": -16.0,
-    "cmf20": -0.14
+    "agirlik": 3.37,
+    "getiri_20g_%": -13.1,
+    "cmf20": -0.104
    },
    {
     "hisse": "YKBNK",
     "agirlik": 3.35,
-    "getiri_20g_%": -16.2,
-    "cmf20": -0.21
+    "getiri_20g_%": -15.6,
+    "cmf20": -0.201
    },
    {
     "hisse": "ISCTR",
     "agirlik": 2.56,
-    "getiri_20g_%": -12.9,
-    "cmf20": -0.296
+    "getiri_20g_%": -13.1,
+    "cmf20": -0.273
    },
    {
     "hisse": "ASTOR",
     "agirlik": 2.53,
-    "getiri_20g_%": -2.4,
-    "cmf20": -0.141
+    "getiri_20g_%": 2.9,
+    "cmf20": -0.073
    },
    {
     "hisse": "TAVHL",
     "agirlik": 2.04,
-    "getiri_20g_%": -4.1,
-    "cmf20": -0.106
+    "getiri_20g_%": -1.9,
+    "cmf20": -0.069
    },
    {
     "hisse": "MGROS",
     "agirlik": 1.52,
-    "getiri_20g_%": -10.3,
-    "cmf20": -0.078
+    "getiri_20g_%": -7.8,
+    "cmf20": -0.043
    },
    {
     "hisse": "PGSUS",
     "agirlik": 1.52,
-    "getiri_20g_%": 4.6,
-    "cmf20": -0.113
+    "getiri_20g_%": 5.7,
+    "cmf20": -0.09
    },
    {
     "hisse": "TOASO",
     "agirlik": 1.43,
-    "getiri_20g_%": 15.3,
-    "cmf20": 0.001
+    "getiri_20g_%": 15.2,
+    "cmf20": 0.003
    },
    {
     "hisse": "MPARK",
     "agirlik": 1.43,
-    "getiri_20g_%": 1.2,
-    "cmf20": 0.077
+    "getiri_20g_%": 0.1,
+    "cmf20": 0.024
    },
    {
     "hisse": "ENERY",
     "agirlik": 1.36,
-    "getiri_20g_%": 10.2,
-    "cmf20": 0.374
+    "getiri_20g_%": 9.7,
+    "cmf20": 0.376
    },
    {
     "hisse": "YGGYO",
     "agirlik": 1.34,
-    "getiri_20g_%": -1.4,
-    "cmf20": -0.113
+    "getiri_20g_%": -0.7,
+    "cmf20": -0.105
    },
    {
     "hisse": "AEFES",
     "agirlik": 1.32,
     "getiri_20g_%": -6.4,
-    "cmf20": -0.045
+    "cmf20": -0.104
    },
    {
     "hisse": "EKGYO",
     "agirlik": 1.19,
-    "getiri_20g_%": -17.2,
-    "cmf20": -0.268
+    "getiri_20g_%": -16.4,
+    "cmf20": -0.251
    },
    {
     "hisse": "KRDMD",
     "agirlik": 1.17,
-    "getiri_20g_%": -8.0,
-    "cmf20": -0.183
+    "getiri_20g_%": -7.8,
+    "cmf20": -0.164
    },
    {
     "hisse": "TRALT",
     "agirlik": 1.15,
-    "getiri_20g_%": -7.8,
-    "cmf20": -0.187
+    "getiri_20g_%": -4.5,
+    "cmf20": -0.116
    },
    {
     "hisse": "ENJSA",
     "agirlik": 1.02,
-    "getiri_20g_%": -12.9,
-    "cmf20": -0.267
+    "getiri_20g_%": -6.4,
+    "cmf20": -0.126
    },
    {
     "hisse": "BRSAN",
     "agirlik": 0.91,
-    "getiri_20g_%": 6.0,
-    "cmf20": -0.038
+    "getiri_20g_%": 11.4,
+    "cmf20": 0.022
    },
    {
     "hisse": "SASA",
     "agirlik": 0.87,
-    "getiri_20g_%": -18.7,
-    "cmf20": -0.252
+    "getiri_20g_%": -16.7,
+    "cmf20": -0.251
    }
   ],
   "artan": {
-   "BIMAS": 0.43,
-   "TCELL": 0.13,
+   "BIMAS": 0.37,
+   "TCELL": 0.14,
    "PGSUS": 0.04,
    "MGROS": 0.04,
    "BRSAN": 0.03
   },
   "azalan": {
-   "ASELS": -0.18,
+   "ASELS": -0.17,
    "YKBNK": -0.1,
-   "AKBNK": -0.09,
-   "EREGL": -0.07,
-   "TRALT": -0.07
+   "AKBNK": -0.08,
+   "TRALT": -0.07,
+   "EREGL": -0.06
   },
   "kaynak": "stockanalysis",
   "msci": {
@@ -1453,26 +1453,26 @@
   {
    "hisse": "KCHOL",
    "sektor": "Energy Minerals",
-   "agirlik_%": 11.5,
-   "skor": 0.85,
-   "fk": 7.3,
+   "agirlik_%": 11.3,
+   "skor": 0.86,
+   "fk": 7.2,
    "roe": 8.4,
    "oynaklik_%": 32.0
   },
   {
    "hisse": "BIMAS",
    "sektor": "Retail Trade",
-   "agirlik_%": 11.1,
-   "skor": 0.74,
+   "agirlik_%": 10.9,
+   "skor": 0.77,
    "fk": 14.4,
    "roe": 17.3,
-   "oynaklik_%": 33.2
+   "oynaklik_%": 33.3
   },
   {
    "hisse": "THYAO",
    "sektor": "Transportation",
-   "agirlik_%": 10.9,
-   "skor": 1.05,
+   "agirlik_%": 10.6,
+   "skor": 1.07,
    "fk": 4.1,
    "roe": 12.7,
    "oynaklik_%": 34.1
@@ -1480,38 +1480,38 @@
   {
    "hisse": "TUPRS",
    "sektor": "Energy Minerals",
-   "agirlik_%": 9.1,
-   "skor": 1.12,
-   "fk": 5.1,
+   "agirlik_%": 9.0,
+   "skor": 1.19,
+   "fk": 5.0,
    "roe": 29.1,
+   "oynaklik_%": 40.2
+  },
+  {
+   "hisse": "AHGAZ",
+   "sektor": "Utilities",
+   "agirlik_%": 8.9,
+   "skor": 0.72,
+   "fk": 22.7,
+   "roe": 10.1,
    "oynaklik_%": 40.4
   },
   {
    "hisse": "AYGAZ",
    "sektor": "Utilities",
-   "agirlik_%": 8.8,
-   "skor": 0.81,
-   "fk": 3.7,
+   "agirlik_%": 8.6,
+   "skor": 0.84,
+   "fk": 3.6,
    "roe": 17.7,
-   "oynaklik_%": 42.1
+   "oynaklik_%": 42.0
   },
   {
    "hisse": "RGYAS",
    "sektor": "Finance",
    "agirlik_%": 8.2,
-   "skor": 1.17,
+   "skor": 1.16,
    "fk": 2.5,
    "roe": 14.7,
-   "oynaklik_%": 31.0
-  },
-  {
-   "hisse": "AYDEM",
-   "sektor": "Utilities",
-   "agirlik_%": 7.6,
-   "skor": 0.72,
-   "fk": 6.0,
-   "roe": 4.1,
-   "oynaklik_%": 48.4
+   "oynaklik_%": 30.9
   },
   {
    "hisse": "TSKB",
@@ -1526,7 +1526,7 @@
    "hisse": "GARAN",
    "sektor": "Finance",
    "agirlik_%": 6.8,
-   "skor": 0.86,
+   "skor": 0.88,
    "fk": 4.7,
    "roe": 26.2,
    "oynaklik_%": 37.2
@@ -1535,28 +1535,28 @@
    "hisse": "ISCTR",
    "sektor": "Finance",
    "agirlik_%": 6.6,
-   "skor": 0.8,
+   "skor": 0.81,
    "fk": 4.3,
    "roe": 15.3,
    "oynaklik_%": 38.2
   },
   {
-   "hisse": "TCKRC",
-   "sektor": "Producer Manufacturing",
-   "agirlik_%": 5.9,
-   "skor": 0.82,
-   "fk": 7.0,
-   "roe": 38.7,
-   "oynaklik_%": 62.5
-  },
-  {
    "hisse": "VAKBN",
    "sektor": "Finance",
    "agirlik_%": 5.8,
-   "skor": 0.95,
+   "skor": 0.97,
    "fk": 3.3,
    "roe": 24.8,
    "oynaklik_%": 43.4
+  },
+  {
+   "hisse": "TCKRC",
+   "sektor": "Producer Manufacturing",
+   "agirlik_%": 5.8,
+   "skor": 0.84,
+   "fk": 7.3,
+   "roe": 38.7,
+   "oynaklik_%": 62.8
   }
  ],
  "analiz_adi": "Model portföy (portföyün henüz girilmedi — 100.000 TL varsayımı)",
@@ -1564,12 +1564,12 @@
  "portfoy_deger_tl": 100000.0,
  "eksik_veri": [],
  "risk": {
-  "vol_yil_%": 22.4,
-  "var95_1ay_%": 10.2,
-  "cvar95_1ay_%": 13.3,
-  "var95_1ay_tl": 10219.0,
-  "beta": 0.92,
-  "en_kotu_dusus_%": -20.3,
+  "vol_yil_%": 21.7,
+  "var95_1ay_%": 9.4,
+  "cvar95_1ay_%": 12.1,
+  "var95_1ay_tl": 9449.0,
+  "beta": 0.88,
+  "en_kotu_dusus_%": -18.3,
   "etkin_bahis": 11.2,
   "hisse_sayisi": 12,
   "korelasyon_ciftleri": [
@@ -1592,98 +1592,98 @@
   "tablo": [
    {
     "hisse": "KCHOL",
-    "agirlik_%": 11.5,
+    "agirlik_%": 11.3,
     "risk_katki_%": 13.5,
-    "oynaklik_%": 34.5,
-    "deger_tl": 11541.0,
+    "oynaklik_%": 34.4,
+    "deger_tl": 11278.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "BIMAS",
-    "agirlik_%": 11.1,
+    "agirlik_%": 10.9,
     "risk_katki_%": 11.0,
     "oynaklik_%": 35.2,
-    "deger_tl": 11131.0,
+    "deger_tl": 10854.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "THYAO",
-    "agirlik_%": 10.9,
-    "risk_katki_%": 10.7,
+    "agirlik_%": 10.6,
+    "risk_katki_%": 10.6,
     "oynaklik_%": 32.7,
-    "deger_tl": 10856.0,
+    "deger_tl": 10600.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "TSKB",
     "agirlik_%": 7.6,
-    "risk_katki_%": 8.9,
+    "risk_katki_%": 9.1,
     "oynaklik_%": 36.6,
-    "deger_tl": 7577.0,
+    "deger_tl": 7573.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "ISCTR",
     "agirlik_%": 6.6,
-    "risk_katki_%": 8.3,
+    "risk_katki_%": 8.4,
     "oynaklik_%": 38.8,
-    "deger_tl": 6615.0,
+    "deger_tl": 6616.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "GARAN",
     "agirlik_%": 6.8,
-    "risk_katki_%": 8.0,
+    "risk_katki_%": 8.1,
     "oynaklik_%": 38.0,
-    "deger_tl": 6805.0,
-    "cikis_gun": 0.0
-   },
-   {
-    "hisse": "AYDEM",
-    "agirlik_%": 7.6,
-    "risk_katki_%": 7.2,
-    "oynaklik_%": 42.1,
-    "deger_tl": 7631.0,
+    "deger_tl": 6798.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "TUPRS",
-    "agirlik_%": 9.1,
-    "risk_katki_%": 6.6,
+    "agirlik_%": 9.0,
+    "risk_katki_%": 6.8,
     "oynaklik_%": 36.5,
-    "deger_tl": 9146.0,
-    "cikis_gun": 0.0
-   },
-   {
-    "hisse": "AYGAZ",
-    "agirlik_%": 8.8,
-    "risk_katki_%": 6.6,
-    "oynaklik_%": 37.8,
-    "deger_tl": 8784.0,
+    "deger_tl": 8989.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "TCKRC",
-    "agirlik_%": 5.9,
-    "risk_katki_%": 6.6,
-    "oynaklik_%": 56.0,
-    "deger_tl": 5912.0,
+    "agirlik_%": 5.8,
+    "risk_katki_%": 6.8,
+    "oynaklik_%": 56.2,
+    "deger_tl": 5754.0,
+    "cikis_gun": 0.0
+   },
+   {
+    "hisse": "AYGAZ",
+    "agirlik_%": 8.6,
+    "risk_katki_%": 6.7,
+    "oynaklik_%": 37.7,
+    "deger_tl": 8590.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "VAKBN",
     "agirlik_%": 5.8,
-    "risk_katki_%": 6.6,
+    "risk_katki_%": 6.7,
     "oynaklik_%": 40.9,
-    "deger_tl": 5829.0,
+    "deger_tl": 5828.0,
+    "cikis_gun": 0.0
+   },
+   {
+    "hisse": "AHGAZ",
+    "agirlik_%": 8.9,
+    "risk_katki_%": 6.1,
+    "oynaklik_%": 40.9,
+    "deger_tl": 8935.0,
     "cikis_gun": 0.0
    },
    {
     "hisse": "RGYAS",
     "agirlik_%": 8.2,
-    "risk_katki_%": 5.8,
+    "risk_katki_%": 6.1,
     "oynaklik_%": 32.0,
-    "deger_tl": 8174.0,
+    "deger_tl": 8185.0,
     "cikis_gun": 0.0
    }
   ]
@@ -1691,38 +1691,38 @@
  "senaryo": [
   {
    "senaryo": "Eylül 2026 tekrarı: BIST −%17",
-   "portfoy_%": -15.7,
-   "tl": -15741.0,
-   "en_cok_etkilenen": "ISCTR %-20,2"
+   "portfoy_%": -15.1,
+   "tl": -15137.0,
+   "en_cok_etkilenen": "ISCTR %-20,1"
   },
   {
    "senaryo": "Sert düzeltme: BIST −%25",
-   "portfoy_%": -23.2,
-   "tl": -23236.0,
-   "en_cok_etkilenen": "ISCTR %-29,4"
+   "portfoy_%": -22.4,
+   "tl": -22385.0,
+   "en_cok_etkilenen": "ISCTR %-29,3"
   },
   {
    "senaryo": "Kur şoku: USDTRY +%15",
-   "portfoy_%": -0.8,
-   "tl": -809.0,
-   "en_cok_etkilenen": "TUPRS %-7,5"
+   "portfoy_%": -1.2,
+   "tl": -1160.0,
+   "en_cok_etkilenen": "TUPRS %-7,4"
   },
   {
    "senaryo": "Orta Doğu / petrol +%30",
-   "portfoy_%": -1.7,
-   "tl": -1700.0,
+   "portfoy_%": -1.6,
+   "tl": -1605.0,
    "en_cok_etkilenen": "THYAO %-5,2"
   },
   {
    "senaryo": "Banka krizi: XBANK −%25",
-   "portfoy_%": -14.3,
-   "tl": -14312.0,
+   "portfoy_%": -13.7,
+   "tl": -13727.0,
    "en_cok_etkilenen": "ISCTR %-24,5"
   },
   {
    "senaryo": "Tarihsel en kötü 20 gün (2026-09-09 → 2026-10-07, XU100 %-16,4)",
-   "portfoy_%": -7.7,
-   "tl": -7677.0,
+   "portfoy_%": -5.5,
+   "tl": -5459.0,
    "en_cok_etkilenen": ""
   }
  ],
@@ -1732,75 +1732,75 @@
   "liste": [
    {
     "hisse": "KCHOL",
-    "tutar_tl": 4328.0,
-    "fiyat": 178.1,
-    "lot": 24
+    "tutar_tl": 4229.0,
+    "fiyat": 179.6,
+    "lot": 23
    },
    {
     "hisse": "BIMAS",
-    "tutar_tl": 4174.0,
-    "fiyat": 382.75,
+    "tutar_tl": 4070.0,
+    "fiyat": 392.25,
     "lot": 10
    },
    {
     "hisse": "THYAO",
-    "tutar_tl": 4071.0,
-    "fiyat": 327.75,
+    "tutar_tl": 3975.0,
+    "fiyat": 331.0,
     "lot": 12
    },
    {
     "hisse": "TUPRS",
-    "tutar_tl": 3430.0,
-    "fiyat": 324.75,
+    "tutar_tl": 3371.0,
+    "fiyat": 328.25,
     "lot": 10
    },
    {
+    "hisse": "AHGAZ",
+    "tutar_tl": 3351.0,
+    "fiyat": 48.66,
+    "lot": 68
+   },
+   {
     "hisse": "AYGAZ",
-    "tutar_tl": 3294.0,
-    "fiyat": 231.8,
+    "tutar_tl": 3221.0,
+    "fiyat": 230.0,
     "lot": 14
    },
    {
     "hisse": "RGYAS",
-    "tutar_tl": 3065.0,
-    "fiyat": 151.8,
+    "tutar_tl": 3069.0,
+    "fiyat": 153.0,
     "lot": 20
    },
    {
-    "hisse": "AYDEM",
-    "tutar_tl": 2862.0,
-    "fiyat": 15.46,
-    "lot": 185
-   },
-   {
     "hisse": "TSKB",
-    "tutar_tl": 2841.0,
-    "fiyat": 8.55,
-    "lot": 332
+    "tutar_tl": 2840.0,
+    "fiyat": 8.64,
+    "lot": 328
    },
    {
     "hisse": "GARAN",
-    "tutar_tl": 2552.0,
-    "fiyat": 136.1,
+    "tutar_tl": 2549.0,
+    "fiyat": 138.7,
     "lot": 18
    },
    {
     "hisse": "ISCTR",
     "tutar_tl": 2481.0,
-    "fiyat": 11.01,
-    "lot": 225
-   },
-   {
-    "hisse": "TCKRC",
-    "tutar_tl": 2217.0,
-    "fiyat": 100.8,
-    "lot": 21
+    "fiyat": 11.07,
+    "lot": 224
    },
    {
     "hisse": "VAKBN",
-    "tutar_tl": 2186.0,
-    "fiyat": 26.72,
-    "lot": 81
+    "tutar_tl": 2185.0,
+    "fiyat": 26.6,
+    "lot": 82
+   },
+   {
+    "hisse": "TCKRC",
+    "tutar_tl": 2158.0,
+    "fiyat": 107.5,
+    "lot": 20
    }
   ],
   "hedef_kaynak": "model portföy"
@@ -1809,7 +1809,7 @@
   "🟡 TSKB ile GARAN korelasyonu 0,77 — neredeyse aynı bahis.",
   "🟡 TSKB ile ISCTR korelasyonu 0,80 — neredeyse aynı bahis.",
   "🟡 GARAN ile ISCTR korelasyonu 0,84 — neredeyse aynı bahis.",
-  "🔴 En kötü senaryoda (Sert düzeltme: BIST −%25) kayıp %23,2."
+  "🔴 En kötü senaryoda (Sert düzeltme: BIST −%25) kayıp %22,4."
  ],
  "faktor_kaniti": null,
  "model_karne": []
