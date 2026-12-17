@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-16T23:03+00:00",
+ "guncelleme": "2026-12-17T10:26+00:00",
  "tarih": "2026-12-17",
  "rejim": {
   "ad": "NÖTR",
@@ -1258,17 +1258,17 @@
    },
    {
     "tarih": "2026-12-16",
-    "xu100_usd": 208.7468,
+    "xu100_usd": 208.7101,
     "skor": 0
    }
   ]
  },
  "iz": {
-  "tur_cmf20": 0.05650420867587986,
+  "tur_cmf20": 0.05652114214133247,
   "tur_20g_%": -14.502369668246452,
-  "tur_hacim_z": -0.07086958567861486,
+  "tur_hacim_z": -0.07057854156076729,
   "tur_eem_20g_%": -10.79772749451603,
-  "usdtry_20g_%": 1.64750456759446,
+  "usdtry_20g_%": 1.6653389927909323,
   "sepet": [
    {
     "hisse": "ASELS",
@@ -1454,8 +1454,8 @@
    "hisse": "KCHOL",
    "sektor": "Energy Minerals",
    "agirlik_%": 11.5,
-   "skor": 0.87,
-   "fk": 7.2,
+   "skor": 0.86,
+   "fk": 7.3,
    "roe": 8.4,
    "oynaklik_%": 32.0
   },
@@ -1463,8 +1463,8 @@
    "hisse": "BIMAS",
    "sektor": "Retail Trade",
    "agirlik_%": 11.1,
-   "skor": 0.76,
-   "fk": 14.1,
+   "skor": 0.75,
+   "fk": 14.3,
    "roe": 17.3,
    "oynaklik_%": 33.2
   },
@@ -1472,8 +1472,8 @@
    "hisse": "THYAO",
    "sektor": "Transportation",
    "agirlik_%": 10.9,
-   "skor": 1.07,
-   "fk": 4.0,
+   "skor": 1.06,
+   "fk": 4.1,
    "roe": 12.7,
    "oynaklik_%": 34.1
   },
@@ -1481,8 +1481,8 @@
    "hisse": "TUPRS",
    "sektor": "Energy Minerals",
    "agirlik_%": 9.1,
-   "skor": 1.15,
-   "fk": 5.0,
+   "skor": 1.13,
+   "fk": 5.1,
    "roe": 29.1,
    "oynaklik_%": 40.4
   },
@@ -1490,8 +1490,8 @@
    "hisse": "AYGAZ",
    "sektor": "Utilities",
    "agirlik_%": 8.8,
-   "skor": 0.82,
-   "fk": 3.7,
+   "skor": 0.81,
+   "fk": 3.8,
    "roe": 17.7,
    "oynaklik_%": 42.1
   },
@@ -1499,7 +1499,7 @@
    "hisse": "RGYAS",
    "sektor": "Finance",
    "agirlik_%": 8.2,
-   "skor": 1.18,
+   "skor": 1.19,
    "fk": 2.5,
    "roe": 14.7,
    "oynaklik_%": 31.0
@@ -1509,7 +1509,7 @@
    "sektor": "Utilities",
    "agirlik_%": 7.6,
    "skor": 0.73,
-   "fk": 5.9,
+   "fk": 6.0,
    "roe": 4.1,
    "oynaklik_%": 48.4
   },
@@ -1517,7 +1517,7 @@
    "hisse": "TSKB",
    "sektor": "Finance",
    "agirlik_%": 7.6,
-   "skor": 0.92,
+   "skor": 0.91,
    "fk": 2.3,
    "roe": 22.0,
    "oynaklik_%": 33.4
@@ -1526,8 +1526,8 @@
    "hisse": "GARAN",
    "sektor": "Finance",
    "agirlik_%": 6.8,
-   "skor": 0.89,
-   "fk": 4.6,
+   "skor": 0.87,
+   "fk": 4.8,
    "roe": 26.2,
    "oynaklik_%": 37.2
   },
@@ -1544,8 +1544,8 @@
    "hisse": "TCKRC",
    "sektor": "Producer Manufacturing",
    "agirlik_%": 5.9,
-   "skor": 0.86,
-   "fk": 6.9,
+   "skor": 0.83,
+   "fk": 7.0,
    "roe": 38.7,
    "oynaklik_%": 62.5
   },
@@ -1553,7 +1553,7 @@
    "hisse": "VAKBN",
    "sektor": "Finance",
    "agirlik_%": 5.8,
-   "skor": 0.97,
+   "skor": 0.96,
    "fk": 3.3,
    "roe": 24.8,
    "oynaklik_%": 43.4
@@ -1704,7 +1704,7 @@
   {
    "senaryo": "Kur şoku: USDTRY +%15",
    "portfoy_%": -0.8,
-   "tl": -797.0,
+   "tl": -814.0,
    "en_cok_etkilenen": "TUPRS %-7,5"
   },
   {
