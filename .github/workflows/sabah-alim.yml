@@ -1,20 +1,23 @@
-name: BIST sabah alım listesi
+name: BIST alım listesi (kapanış sonrası)
 # zamanlama sahibi: skumova
 
-# Her iş günü SABAH, bir önceki seans kapanışına göre ALIM taraması (bist_alim.py) yapar:
+# Her iş günü SEANS KAPANIŞINDAN SONRA (18:37 TR ve gece yedekleri) o günün kapanışına göre
+# ALIM taraması (bist_alim.py) yapar — mail ertesi sabah seans açılmadan önce hazır olur:
 # yapı / likidite süpürme / BOS→Fibonacci OTE + FVG / BANKER setup'ları, GARCH-t + Monte Carlo
-# olasılıkları, net ALIŞ / STOP / HEDEF seviyeleri. PAZARTESİ maili sonunda haftalık portföy bölümü
+# olasılıkları, net ALIŞ / STOP / HEDEF seviyeleri. CUMA kapanışı raporunun sonunda haftalık portföy bölümü
 # (data/yatirim_plani.json: alınan hisseler, aylık katkı dağılımı, XU100 kıyası) yer alır.
 # Rapor sana atanmış Issue olarak açılır → e-posta. Yalnız BIST hisse senetleri; fon yok.
-# Zamanlar UTC (TR = UTC+3). Yedek saatler var; o gün rapor açıldıysa sonrakiler atlar.
-# Seans içinde geç çalışırsa bugünün yarım mumu atılır.
+# Zamanlar UTC (TR = UTC+3). GitHub cron'u saatlerce gecikebildiği için akşam + gece yedekleri var;
+# AYNI KAPANIŞ için rapor açıldıysa sonrakiler atlar. 18:10'dan önce çalışırsa yarım mum atılır.
 
 on:
   schedule:
-    - cron: "17 4 * * 1-5"    # 07:17 TR
-    - cron: "43 4 * * 1-5"    # 07:43 TR (yedek)
-    - cron: "13 5 * * 1-5"    # 08:13 TR (yedek)
-    - cron: "41 5 * * 1-5"    # 08:41 TR (yedek)
+    - cron: "37 15 * * 1-5"   # 18:37 TR (kapanış sonrası)
+    - cron: "13 17 * * 1-5"   # 20:13 TR (yedek)
+    - cron: "7 19 * * 1-5"    # 22:07 TR (yedek)
+    - cron: "41 21 * * 1-5"   # 00:41 TR (yedek)
+    - cron: "23 0 * * 2-6"    # 03:23 TR (yedek)
+    - cron: "47 2 * * 2-6"    # 05:47 TR (yedek)
   workflow_dispatch:
     inputs:
       mod:
@@ -43,19 +46,26 @@ jobs:
       MOD: ${{ github.event.inputs.mod || 'tarama' }}
       SERMAYE: "250000"
     steps:
-      - name: Bugün rapor zaten atıldı mı?
+      - name: Bu kapanış için rapor zaten atıldı mı?
         id: kontrol
-        if: env.MOD == 'tarama'
         uses: actions/github-script@v7
         with:
           script: |
-            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            // Kapanış günü: TR 18:10'dan önceyse bir önceki iş günü; hafta sonu → cuma
+            const tr = new Date(Date.now() + 3 * 3600 * 1000);
+            const d = new Date(tr);
+            if (tr.getUTCHours() * 60 + tr.getUTCMinutes() < 18 * 60 + 10) d.setUTCDate(d.getUTCDate() - 1);
+            while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() - 1);
+            const kap = d.toISOString().slice(0, 10);
+            core.setOutput('kapanis', kap);
+            core.setOutput('cuma', d.getUTCDay() === 5 ? 'true' : 'false');
+            if (process.env.MOD !== 'tarama') { core.setOutput('atla', 'false'); return; }
             const { data } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo,
               state: 'all', per_page: 30, sort: 'created', direction: 'desc' });
-            const var_mi = data.some(i => i.title.startsWith(`BIST sabah raporu — ${gun}`) && !i.title.includes('HATA'));
+            const var_mi = data.some(i => i.title.startsWith(`BIST alım raporu — ${kap}`) && !i.title.includes('HATA'));
             core.setOutput('atla', var_mi ? 'true' : 'false');
-            if (var_mi) core.notice(`${gun} raporu zaten gönderilmiş — atlanıyor.`);
+            if (var_mi) core.notice(`${kap} kapanışı raporu zaten gönderilmiş — atlanıyor.`);
 
       - uses: actions/checkout@v4
         if: steps.kontrol.outputs.atla != 'true'
@@ -73,8 +83,8 @@ jobs:
         if: steps.kontrol.outputs.atla != 'true' && env.MOD != 'dogrulama'
         run: |
           set -o pipefail
-          # Pazartesi (TR) ya da elle 'deneme': sonuna haftalık portföy bölümü eklenir
-          EK=""; [ "$(TZ=Europe/Istanbul date +%u)" = "1" ] && EK="--haftalik"
+          # Cuma kapanışı raporu ya da elle 'deneme': sonuna haftalık portföy bölümü eklenir
+          EK=""; [ "${{ steps.kontrol.outputs.cuma }}" = "true" ] && EK="--haftalik"
           [ "$MOD" = "deneme" ] && EK="--haftalik"
           T="${{ github.event.inputs.tarih }}"
           [ -n "$T" ] && [ "$MOD" = "deneme" ] && EK="$EK --tarih $T"
@@ -89,10 +99,18 @@ jobs:
             const fs = require('fs');
             const rapor = fs.readFileSync('rapor.md', 'utf8');
             const n = (rapor.match(/^### /gm) || []).length;
-            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+            // Başlık tarihi = raporun gerçek veri günü ("— GG.AA.YYYY kapanışına göre"); tatilde farklı olabilir
+            const m = rapor.match(/(\d{2})\.(\d{2})\.(\d{4}) kapanışına göre/);
+            const kap = m ? `${m[3]}-${m[2]}-${m[1]}` : '${{ steps.kontrol.outputs.kapanis }}';
+            const { data } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'all', per_page: 30, sort: 'created', direction: 'desc' });
+            if (data.some(i => i.title.startsWith(`BIST alım raporu — ${kap}`) && !i.title.includes('HATA'))) {
+              core.notice(`${kap} kapanışı raporu zaten var — yeni issue açılmadı.`); return;
+            }
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
-              title: n ? `BIST sabah raporu — ${gun} — ${n} alım adayı (izleme)` : `BIST sabah raporu — ${gun} — alım yok`,
+              title: n ? `BIST alım raporu — ${kap} kapanışı — ${n} alım adayı (izleme)` : `BIST alım raporu — ${kap} kapanışı — alım yok`,
               body: rapor + `\n\n@${context.repo.owner}`,
               assignees: [context.repo.owner],
             });
@@ -109,10 +127,9 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const gun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
-              title: `BIST sabah raporu — ${gun} — HATA`,
+              title: `BIST alım raporu — ${{ steps.kontrol.outputs.kapanis }} kapanışı — HATA`,
               body: `@${context.repo.owner} Sabah taraması çalışamadı. Log: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
               assignees: [context.repo.owner],
             });

@@ -5,10 +5,10 @@ Rapor GitHub Issue olarak açılır ve depo sahibine atanır; GitHub e-postayı 
 
 | Ne | Ne zaman |
 |---|---|
-| Sabah hisse alım listesi | Hafta içi her gün 07:17 (yedek: 07:43, 08:13, 08:41) |
-| + Haftalık portföy bölümü | Pazartesi mailinin sonunda |
+| Hisse alım listesi | Her iş günü seans kapanışından sonra: 18:37 (yedekler: 20:13, 22:07, 00:41, 03:23, 05:47) |
+| + Haftalık portföy bölümü | Cuma kapanışı raporunun sonunda |
 
-Aynı gün için rapor zaten açıldıysa yedek tetiklemeler hiçbir şey yapmadan biter.
+GitHub'ın zamanlayıcısı saatlerce gecikebildiği için tarama kapanıştan hemen sonra başlar ve gece boyunca yedek denemeler yapılır. Böylece mail ertesi sabah seans açılmadan önce gelir. Aynı kapanış için rapor zaten açıldıysa yedek tetiklemeler hiçbir şey yapmadan biter.
 
 ## Alım listesi (`bist_alim.py`)
 - **Setup'lar:** Likidite süpürme + geri alım, BOS → Fibonacci OTE + dolmamış FVG geri çekilmesi, BANKER.
