@@ -629,6 +629,7 @@ def main() -> None:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--rapor", default=None)
     ap.add_argument("--haftalik", action="store_true", help="--canli: sonuna haftalık portföy bölümünü ekle")
+    ap.add_argument("--tarih", default=None, help="--canli: bu günün KAPANIŞINA göre tara (YYYY-AA-GG; geçmiş tarama)")
     ap.add_argument("--sermaye", type=float, default=None)
     ap.add_argument("--bar", type=int, default=None)
     a = ap.parse_args()
@@ -644,7 +645,14 @@ def main() -> None:
         print("\nBIST ALIM MOTORU — GERÇEK VERİ DOĞRULAMASI\n" + "=" * 78)
         print(rapor_backtest(veri, likidite_maskesi(veri)))
     elif a.canli:
-        liste = canli(_yarim_bari_at(veri_getir()))
+        veri = veri_getir()
+        if a.tarih:                           # geçmiş bir kapanışa göre tara: sonrası atılır
+            kes = pd.Timestamp(a.tarih)
+            veri = {k: d[d.index.normalize() <= kes] for k, d in veri.items()}
+            veri = {k: d for k, d in veri.items() if len(d) and d.index[-1].normalize() == kes}
+        else:
+            veri = _yarim_bari_at(veri)
+        liste = canli(veri)
         md = rapor_md(liste)
         if a.haftalik:
             from haftalik_rapor import bolum_md  # noqa: PLC0415
