@@ -1,0 +1,220 @@
+{
+ "tarih": "2026-12-22 18:56",
+ "ogren": [
+  "2023-01-18",
+  "2025-05-06"
+ ],
+ "sinav": [
+  "2025-05-21",
+  "2026-11-24"
+ ],
+ "n_hisse": 536,
+ "isaret": {
+  "hacim_soku": -1,
+  "piyango": 1,
+  "dusuk_beta": 1,
+  "atr_yuzde": -1,
+  "ucuzluk": -1,
+  "illikidite": -1,
+  "cmf_20": 1,
+  "ozgun_vol": 1,
+  "dusuk_vol": 1,
+  "zirveye_yakin": 1
+ },
+ "durum": "AKTİF",
+ "ozellik_tablosu": [
+  {
+   "ozellik": "mom_12_1",
+   "IC_ogren": 0.0176,
+   "t_ogren": 1.2505,
+   "IC_sinav": 0.0392,
+   "t_sinav": 1.8092,
+   "secildi": ""
+  },
+  {
+   "ozellik": "mom_6_1",
+   "IC_ogren": 0.0299,
+   "t_ogren": 1.7739,
+   "IC_sinav": 0.0366,
+   "t_sinav": 1.7462,
+   "secildi": ""
+  },
+  {
+   "ozellik": "mom_3",
+   "IC_ogren": -0.0087,
+   "t_ogren": -0.4628,
+   "IC_sinav": 0.0511,
+   "t_sinav": 2.225,
+   "secildi": ""
+  },
+  {
+   "ozellik": "donus_5",
+   "IC_ogren": 0.0248,
+   "t_ogren": 1.4678,
+   "IC_sinav": -0.0227,
+   "t_sinav": -1.1387,
+   "secildi": ""
+  },
+  {
+   "ozellik": "donus_21",
+   "IC_ogren": -0.0016,
+   "t_ogren": -0.0858,
+   "IC_sinav": -0.0388,
+   "t_sinav": -1.7654,
+   "secildi": ""
+  },
+  {
+   "ozellik": "dusuk_vol",
+   "IC_ogren": 0.1039,
+   "t_ogren": 4.7916,
+   "IC_sinav": 0.0852,
+   "t_sinav": 3.0209,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "dusuk_beta",
+   "IC_ogren": 0.0734,
+   "t_ogren": 3.3007,
+   "IC_sinav": 0.0563,
+   "t_sinav": 2.6608,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "ozgun_vol",
+   "IC_ogren": 0.0881,
+   "t_ogren": 4.2867,
+   "IC_sinav": 0.0758,
+   "t_sinav": 2.6512,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "carpiklik",
+   "IC_ogren": -0.0254,
+   "t_ogren": -1.7428,
+   "IC_sinav": -0.022,
+   "t_sinav": -1.3218,
+   "secildi": ""
+  },
+  {
+   "ozellik": "piyango",
+   "IC_ogren": 0.0733,
+   "t_ogren": 4.2656,
+   "IC_sinav": 0.0813,
+   "t_sinav": 3.8913,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "zirveye_yakin",
+   "IC_ogren": 0.0706,
+   "t_ogren": 3.3191,
+   "IC_sinav": 0.1042,
+   "t_sinav": 4.0748,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "dibe_uzak",
+   "IC_ogren": 0.001,
+   "t_ogren": 0.056,
+   "IC_sinav": 0.0196,
+   "t_sinav": 0.8684,
+   "secildi": ""
+  },
+  {
+   "ozellik": "illikidite",
+   "IC_ogren": -0.0452,
+   "t_ogren": -2.5688,
+   "IC_sinav": -0.0889,
+   "t_sinav": -3.5863,
+   "secildi": "−"
+  },
+  {
+   "ozellik": "hacim_soku",
+   "IC_ogren": -0.049,
+   "t_ogren": -3.1411,
+   "IC_sinav": -0.0653,
+   "t_sinav": -3.8487,
+   "secildi": "−"
+  },
+  {
+   "ozellik": "ciro_trend",
+   "IC_ogren": -0.0311,
+   "t_ogren": -1.8556,
+   "IC_sinav": -0.0066,
+   "t_sinav": -0.334,
+   "secildi": ""
+  },
+  {
+   "ozellik": "rsi_14",
+   "IC_ogren": -0.0032,
+   "t_ogren": -0.1567,
+   "IC_sinav": 0.0431,
+   "t_sinav": 2.0443,
+   "secildi": ""
+  },
+  {
+   "ozellik": "cmf_20",
+   "IC_ogren": 0.0454,
+   "t_ogren": 2.3732,
+   "IC_sinav": 0.0463,
+   "t_sinav": 2.7146,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "ucuzluk",
+   "IC_ogren": -0.0454,
+   "t_ogren": -2.1054,
+   "IC_sinav": -0.0781,
+   "t_sinav": -3.2002,
+   "secildi": "−"
+  },
+  {
+   "ozellik": "trend_200",
+   "IC_ogren": 0.0191,
+   "t_ogren": 0.9683,
+   "IC_sinav": 0.0708,
+   "t_sinav": 2.8468,
+   "secildi": ""
+  },
+  {
+   "ozellik": "atr_yuzde",
+   "IC_ogren": -0.0946,
+   "t_ogren": -4.3498,
+   "IC_sinav": -0.1097,
+   "t_sinav": -3.6657,
+   "secildi": "−"
+  },
+  {
+   "ozellik": "gun_ici_guc",
+   "IC_ogren": 0.0087,
+   "t_ogren": 0.4967,
+   "IC_sinav": 0.0325,
+   "t_sinav": 1.9207,
+   "secildi": ""
+  },
+  {
+   "ozellik": "yukari_gun_orani",
+   "IC_ogren": 0.0278,
+   "t_ogren": 1.6198,
+   "IC_sinav": 0.0369,
+   "t_sinav": 2.231,
+   "secildi": ""
+  }
+ ],
+ "skor_IC_sinav": 0.1384143360834197,
+ "skor_t_sinav": 4.897098616555098,
+ "ust_dilim_net_fazla": 0.008355638691368543,
+ "ust_dilim_t": 1.3918308714451604,
+ "ust_dilim_isabet": 0.5128205128205128,
+ "perm_p": 0.005988023952095809,
+ "yillik": {
+  "2025": {
+   "n": 16,
+   "ort": 0.001524818679134897
+  },
+  "2026": {
+   "n": 23,
+   "ort": 0.013107513482487598
+  }
+ },
+ "canli": {}
+}
