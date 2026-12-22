@@ -622,6 +622,45 @@ def selftest() -> None:
     print("\nTÜM TESTLER GEÇTİ ✓")
 
 
+def istatistik_bolumu(veri: dict[str, pd.DataFrame], n: int = 10, defter: bool = True) -> str:
+    """bist_lab modeli: en yüksek birleşik skorlu hisseler + seviyeler + MC; seçimleri deftere yazar."""
+    import bist_lab as LB  # noqa: PLC0415
+    model = LB.model_oku()
+    if not model or not model.get("isaret"):
+        return ""
+    skor = LB.gunun_skorlari(veri, model)
+    if skor.empty:
+        return ""
+    aktif = model.get("durum") == "AKTİF"
+    tarih = max(d.index[-1] for d in veri.values() if len(d))
+    l = [f"## 📈 İSTATİSTİK MODELİ — en yüksek skorlu {n} hisse "
+         f"({'✅ AKTİF' if aktif else '🧪 ADAY — izleme'})",
+         f"Model {model['tarih']} tarihli lab çalışmasından · kriterler: "
+         + ", ".join(LB.ACIKLAMA.get(k, k) for k in model["isaret"]),
+         f"Sınav dönemi: en iyi %10 dilimin 10 günlük net piyasa-üstü getirisi "
+         f"{model.get('ust_dilim_net_fazla', float('nan')) * 100:+.2f}% · permütasyon p={model.get('perm_p', 1):.3f}", "",
+         "| # | Hisse | Skor | Alış | Stop (2·ATR) | Hedef (+2·ATR) | MC hedef önce | Çıkış |",
+         "|---|---|---|---|---|---|---|---|"]
+    kayit = []
+    for i, (h, sk) in enumerate(skor.head(n).items(), 1):
+        d = veri[h]
+        c, a_ = float(d["close"].iloc[-1]), float(atr(d, BK.atr_len).iloc[-1])
+        stop, hedef_ = c - 2 * a_, c + 2 * a_
+        try:
+            mc = monte_carlo(d["close"].to_numpy(float), c, stop, hedef_, c + 4 * a_, gun=10, yol=3000)
+            p = f"%{mc['p_h1'] * 100:.0f}"
+        except Exception:  # noqa: BLE001
+            p = "—"
+        l.append(f"| {i} | **{h}** | {sk:.2f} | {_f(c)} | {_f(stop)} | {_f(hedef_)} | {p} | 10. iş günü kapanışı |")
+        kayit.append({"tarih": str(pd.Timestamp(tarih).date()), "hisse": h, "skor": round(float(sk), 4),
+                      "kapanis": round(c, 4), "durum": model.get("durum")})
+    l.append("\n_Model 10 iş günlük piyasa-üstü getiriyi tahmin etmek için kuruldu: asıl çıkış 10. gün. "
+             "Stop koruma amaçlıdır. Model her cumartesi yeniden sınanır; yayınlanan her seçimin gerçek sonucu ölçülür._")
+    if defter:
+        LB.defter_yaz(str(pd.Timestamp(tarih).date()), kayit)
+    return "\n".join(l)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="BIST alım motoru")
     ap.add_argument("--canli", action="store_true")
@@ -654,6 +693,12 @@ def main() -> None:
             veri = _yarim_bari_at(veri)
         liste = canli(veri)
         md = rapor_md(liste)
+        try:
+            ist = istatistik_bolumu(veri, defter=not a.tarih)
+            if ist:
+                md = ist + "\n\n---\n\n" + md
+        except Exception as e:  # noqa: BLE001
+            md += f"\n\n---\n_İstatistik modeli bölümü üretilemedi: {e}_"
         if a.haftalik:
             from haftalik_rapor import bolum_md  # noqa: PLC0415
             try:

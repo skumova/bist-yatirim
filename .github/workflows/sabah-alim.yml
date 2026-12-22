@@ -31,7 +31,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write              # yayın defterini (data/lab/yayin_gecmisi.csv) işlemek için
   issues: write
 
 concurrency:
@@ -90,6 +90,17 @@ jobs:
           [ -n "$T" ] && [ "$MOD" = "deneme" ] && EK="$EK --tarih $T"
           python bist_alim.py --canli --sermaye "$SERMAYE" --rapor rapor.md $EK | tee signals.txt
           cat rapor.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Yayın defterini depoya işle (istatistik modeli seçimleri)
+        if: success() && steps.kontrol.outputs.atla != 'true' && env.MOD == 'tarama'
+        run: |
+          [ -f data/lab/yayin_gecmisi.csv ] || exit 0
+          git config user.name "bist-lab"
+          git config user.email "bist-lab@users.noreply.github.com"
+          git add data/lab/yayin_gecmisi.csv
+          git diff --cached --quiet && exit 0
+          git commit -qm "lab: yayın defteri ${{ steps.kontrol.outputs.kapanis }}"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
 
       - name: Raporu Issue olarak aç (-> e-posta)
         if: success() && steps.kontrol.outputs.atla != 'true' && env.MOD == 'tarama'
