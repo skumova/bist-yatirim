@@ -1,1 +1,1 @@
-2026-12-23 16:12 yeniden: ayrı kuyruk + ilerleme kaydı
+2026-12-23 17:05 yeniden: kayıt hatası düzeltildi

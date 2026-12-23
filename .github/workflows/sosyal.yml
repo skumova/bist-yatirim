@@ -39,7 +39,7 @@ jobs:
         if: always()
         run: |
           echo "$(date -u +%Y-%m-%dT%H:%M) sosyal_bist bitti: ${{ job.status }}" >> data/durum/sosyal_bist.txt
-          git add data/durum data/olay data/sosyal 2>/dev/null || true
+          for p in data/durum data/olay data/sosyal; do [ -e "$p" ] && git add -A "$p"; done; true
           git diff --cached --quiet && exit 0
           git commit -qm "sosyal_bist $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
