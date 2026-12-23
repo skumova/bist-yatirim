@@ -127,12 +127,14 @@ def satir_donustur(rows: list) -> list[dict]:
 
 
 def topla(deneme: bool = False) -> None:
+    global HAM, GUNLER, TAMAM  # noqa: PLW0603
+    if deneme:                                         # duman testi: depoya yazılmaz
+        HAM, GUNLER, TAMAM = "/tmp/kap_deneme.csv", "/tmp/kap_deneme_gun.txt", "/tmp/kap_deneme.tamam"
     from kap_client._client import KapHttpClient  # noqa: PLC0415
     os.makedirs(KLASOR, exist_ok=True)
     bitti = set(open(GUNLER).read().split()) if os.path.exists(GUNLER) else set()
     gunler = [d.strftime("%Y-%m-%d") for d in pd.date_range(BAS, BIT, freq="D") if d.strftime("%Y-%m-%d") not in bitti]
     if deneme:                                         # duman testi: 5 gün, depoya yazılmaz
-        global HAM, GUNLER, TAMAM  # noqa: PLW0603
         HAM, GUNLER, TAMAM = "/tmp/kap_deneme.csv", "/tmp/kap_deneme_gun.txt", "/tmp/kap_deneme.tamam"
         gunler = ["2024-03-04", "2024-04-30", "2024-05-10", "2025-06-02", "2026-03-31"]
     print(f"KAP: {len(gunler)} gün sorgulanacak (tamamlanmış {len(bitti)})", flush=True)
