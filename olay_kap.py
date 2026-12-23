@@ -56,6 +56,7 @@ def topla() -> None:
                 pd.DataFrame(satir).to_csv(HAM, mode="a", header=not os.path.exists(HAM), index=False)
             if i % 25 == 0:
                 print(f"  {i}/{len(sirketler)}", flush=True)
+                open(f"{KLASOR}/kap_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {i}/{len(sirketler)} şirket\n")
     d = pd.read_csv(HAM).drop_duplicates(["hisse", "yil", "index"])
     d.to_csv(HAM, index=False); print("toplam bildirim:", int((d["index"] >= 0).sum()))
 

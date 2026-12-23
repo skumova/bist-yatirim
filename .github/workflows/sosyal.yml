@@ -1,0 +1,45 @@
+name: Haber toplayıcı (BIST)
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "23 */3 * * *"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sosyal-bist
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet -r requirements.txt
+      - name: Başladı kaydı
+        run: |
+          mkdir -p data/durum; echo "$(date -u +%Y-%m-%dT%H:%M) sosyal_bist başladı (run ${{ github.run_id }})" > data/durum/sosyal_bist.txt
+          git config user.name "bist-lab"; git config user.email "bist-lab@users.noreply.github.com"
+          git add data/durum && git commit -qm "sosyal_bist başladı" && (git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}") || true
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          ./ilerleme.sh data/olay/kap_ilerleme.log data/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
+          python sosyal_bist.py 2>&1 | tee calisma.log
+      - name: Sonuçları depoya işle
+        if: always()
+        run: |
+          echo "$(date -u +%Y-%m-%dT%H:%M) sosyal_bist bitti: ${{ job.status }}" >> data/durum/sosyal_bist.txt
+          git add data/durum data/olay data/sosyal 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "sosyal_bist $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

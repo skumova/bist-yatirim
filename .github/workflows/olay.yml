@@ -1,26 +1,17 @@
-name: Olay testi (KAP) + haber toplayıcı
+name: KAP olay testi
 
-# 1) KAP olay testi (tek seferlik, ön-kayıtlı spec_olay_kap.json): tetik/olay_kap.txt değişince ya da elle.
-# 2) Haber toplayıcı: 3 saatte bir Google Haberler RSS → data/sosyal/ (değerlendirme 2027-02-28).
 on:
-  workflow_dispatch:
-    inputs:
-      is:
-        description: "olay | sosyal"
-        required: true
-        default: olay
+  workflow_dispatch: {}
   push:
     paths: ["tetik/olay_kap.txt"]
-  schedule:
-    - cron: "23 */3 * * *"
 
 permissions:
   contents: write
   issues: write
 
 concurrency:
-  group: olay-${{ github.event_name == 'schedule' && 'sosyal' || 'olay' }}
-  cancel-in-progress: false
+  group: olay-kap
+  cancel-in-progress: true
 
 jobs:
   kos:
@@ -28,44 +19,41 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
-      - name: İş
-        id: is
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then I=sosyal; elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then I="${{ inputs.is }}"; else I=olay; fi
-          echo "is=$I" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install --quiet -r requirements.txt
+      - name: Başladı kaydı
+        run: |
+          mkdir -p data/durum; echo "$(date -u +%Y-%m-%dT%H:%M) olay_kap başladı (run ${{ github.run_id }})" > data/durum/olay_kap.txt
+          git config user.name "bist-lab"; git config user.email "bist-lab@users.noreply.github.com"
+          git add data/durum && git commit -qm "olay_kap başladı" && (git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}") || true
       - name: Koş
         env:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          if [ "${{ steps.is.outputs.is }}" = "olay" ]; then
-            python olay_kap.py --selftest
-            python olay_kap.py --topla 2>&1 | tee calisma.log
-            python olay_kap.py --test 2>&1 | tee -a calisma.log
-          else
-            python sosyal_bist.py 2>&1 | tee calisma.log
-          fi
+          ./ilerleme.sh data/olay/kap_ilerleme.log data/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
+          python olay_kap.py --selftest
+          python olay_kap.py --topla 2>&1 | tee calisma.log
+          python olay_kap.py --test 2>&1 | tee -a calisma.log
       - name: Sonuçları depoya işle
         if: always()
         run: |
-          git config user.name "bist-lab"; git config user.email "bist-lab@users.noreply.github.com"
-          git add data/olay data/sosyal 2>/dev/null || true
+          echo "$(date -u +%Y-%m-%dT%H:%M) olay_kap bitti: ${{ job.status }}" >> data/durum/olay_kap.txt
+          git add data/durum data/olay data/sosyal 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -qm "${{ steps.is.outputs.is }} $(date -u +%Y-%m-%d\ %H:%M)"
+          git commit -qm "olay_kap $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
       - name: Raporu e-postala
-        if: success() && steps.is.outputs.is == 'olay'
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           { cat data/olay/olay_kap_rapor.md; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
-          gh issue create --title "🔎 Olay testi (KAP) — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file govde.md
+          gh issue create --title "🔎 KAP olay testi — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file govde.md
       - name: Hata bildirimi
-        if: failure() && steps.is.outputs.is == 'olay'
+        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
