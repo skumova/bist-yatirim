@@ -54,7 +54,45 @@ def tani() -> bool:
     print(satir, flush=True)
     os.makedirs(os.path.dirname(TANI), exist_ok=True)
     open(TANI, "a", encoding="utf-8").write(satir + "\n")
+    if not ok:
+        tani_alternatif()
     return ok
+
+
+def tani_alternatif() -> None:
+    """Şirket listesi uç noktası boşsa iki alternatif yolu TEK'er istekle yoklar (engel dolanmaz, yalnız ölçer)."""
+    import re  # noqa: PLC0415
+    import httpx  # noqa: PLC0415
+    from kap_client._client import _DEFAULT_HEADERS  # noqa: PLC0415
+    from kap_client._endpoints import BASE_URL, MEMBER_DISCLOSURE_QUERY_URL  # noqa: PLC0415
+    satirlar = []
+    # a) Bildirim sorgusu: şirket listesi BOŞ, son 7 gün → tüm şirketler dönüyor mu?
+    bit = pd.Timestamp.now().normalize(); bas = bit - pd.Timedelta(days=7)
+    govde = {"fromDate": f"{bas:%Y-%m-%d}", "toDate": f"{bit:%Y-%m-%d}", "mkkMemberOidList": [], "disclosureClass": "", "subjectList": []}
+    try:
+        r = httpx.post(MEMBER_DISCLOSURE_QUERY_URL, json=govde, headers=_DEFAULT_HEADERS, timeout=60)
+        try:
+            j = r.json(); rows = j if isinstance(j, list) else (j.get("data") or j.get("content") or [])
+        except Exception:  # noqa: BLE001
+            rows = []
+        kodlar = {str(x.get("stockCodes") or x.get("stockCode") or "") for x in rows if isinstance(x, dict)} - {""}
+        konular = sorted({str(x.get("subject", ""))[:40] for x in rows if isinstance(x, dict)})[:6]
+        satirlar.append(f"  a) POST byCriteria (boş şirket listesi, 7 gün) → HTTP {r.status_code} · {len(rows)} bildirim · {len(kodlar)} farklı hisse kodu · "
+                        f"anahtarlar: {sorted(rows[0].keys())[:12] if rows and isinstance(rows[0], dict) else '-'} · konu örnekleri: {konular} · ilk 200: {r.text[:200]!r}")
+    except Exception as e:  # noqa: BLE001
+        satirlar.append(f"  a) POST byCriteria → istek hatası: {type(e).__name__}: {e}")
+    # b) BIST şirketler sayfası: şirket kimlikleri (32 hane hex) sayfada var mı?
+    try:
+        r = httpx.get(f"{BASE_URL}/tr/bist-sirketler", headers=_DEFAULT_HEADERS, timeout=60, follow_redirects=True)
+        oid = set(re.findall(r"[0-9a-f]{32}", r.text)); oz = set(re.findall(r"sirket-bilgileri/ozet/([0-9a-f]{32})", r.text))
+        kod = re.findall(r'\\?"stockCode\\?"\s*:\s*\\?"([A-Z0-9, ]{3,30})', r.text)
+        satirlar.append(f"  b) GET /tr/bist-sirketler → HTTP {r.status_code} · {len(r.text):,} karakter · {len(oid)} hex kimlik · {len(oz)} özet bağlantısı · "
+                        f"{len(kod)} stockCode alanı · örnek: {list(oz)[:2]} {kod[:3]}")
+    except Exception as e:  # noqa: BLE001
+        satirlar.append(f"  b) GET /tr/bist-sirketler → istek hatası: {type(e).__name__}: {e}")
+    for x in satirlar:
+        print(x, flush=True)
+    open(TANI, "a", encoding="utf-8").write("\n".join(satirlar) + "\n")
 
 
 # ─────────────────────────────── toplama
