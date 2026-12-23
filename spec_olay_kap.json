@@ -1,0 +1,20 @@
+{
+ "surum": "OLAY-KAP-v1",
+ "_not": "Ön-kayıt 23.12.2026 — sonuca bakılmadan yazıldı. Soru: KAP'ta duyurulan bazı kurumsal olaylar, piyasa yönünden bağımsız (XU100 düşerken de) yükseliş getiriyor mu?",
+ "olaylar": {
+  "BEDELSIZ": "Konu 'Sermaye Artırımı' ve metinde 'bedelsiz' geçen ilk bildirim (aynı şirkette 120 gün içinde tekrar sayılmaz)",
+  "GERI_ALIM_PROGRAMI": "Metinde 'geri al' ve 'program' geçen, işlem bildirimi olmayan ilk bildirim (180 gün)",
+  "GERI_ALIM_ISLEMI": "Konusu 'Geri Alınan Paylar' olan, önceki 30 günde benzeri olmayan ilk işlem bildirimi",
+  "KAR_PAYI": "Konusu 'Kar Payı Dağıtım' olan yılın ilk bildirimi (300 gün)"
+ },
+ "giris": "Bildirim 09:30'dan önce yayımlandıysa aynı gün açılış, değilse ertesi işlem günü açılışı. Açılış önceki kapanışın ≥ %9,5 üstündeyse (tavana yakın, alınamaz) bir sonraki günün açılışı.",
+ "ufuklar_gun": [1, 5, 10, 20],
+ "birincil_ufuk": {"BEDELSIZ": 10, "GERI_ALIM_PROGRAMI": 20, "GERI_ALIM_ISLEMI": 20, "KAR_PAYI": 10},
+ "maliyet_gidis_donus": 0.0036,
+ "kiyas": "aynı günlerde eşit ağırlıklı BIST evreni (fiyat verisi olan tüm hisseler)",
+ "donem": ["2021-01-01", "2026-11-30"],
+ "rejim": "XU100 kapanışı SMA50 altında → DÜŞÜŞ (giriş gününden önceki kapanış)",
+ "kapilar": {"n_min": 40, "fazla_getiri_pozitif": true, "t_min_gun_kumeli": 2.0, "bh_q": 0.05,
+             "dusus_rejiminde_mutlak_net_pozitif": true, "dusus_n_min": 10, "iki_yari_fazla_pozitif": "2021-2023 ve 2024-2026"},
+ "karar": "Birincil ufukta tüm kapıları geçen olay türü canlı ileri teste alınır; geçemeyen ELENENLER'e yazılır."
+}

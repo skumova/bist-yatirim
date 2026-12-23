@@ -1,0 +1,12 @@
+{
+ "surum": "SOSYAL-BIST-v1",
+ "_not": "Ön-kayıt 23.12.2026. Ücretsiz haber/sosyal verinin geçmişi yok → ileriye dönük toplanır; karar 2027-02-28'de tek seferlik.",
+ "kaynak": "Google Haberler RSS (tr): 'borsa istanbul hisse', 'hisse tavan', 'bedelsiz', 'pay geri alım', 'BIST' sorguları; başlıklarda geçen BIST hisse kodları sayılır (3 saatte bir).",
+ "olay": "HABER_PATLAMASI: bir hisse kodu son 24 saatte ≥ 3 farklı başlıkta geçiyor ve önceki 14 günün günlük ortalamasının ≥ 3 katı",
+ "giris": "tespitten sonraki ilk işlem günü açılışı (tavana yakın açılışta bir sonraki gün)",
+ "ufuklar_gun": [1, 5, 10],
+ "birincil_ufuk_gun": 5,
+ "maliyet_gidis_donus": 0.0036,
+ "karar_tarihi": "2027-02-28",
+ "kapilar": {"n_min": 40, "fazla_getiri_pozitif": true, "t_min_gun_kumeli": 2.0, "dusus_rejiminde_mutlak_net_pozitif": true, "dusus_n_min": 10}
+}
