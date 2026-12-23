@@ -38,7 +38,7 @@ jobs:
           if [ -f data/olay/kap_ham.tamam ]; then
             echo "Yerelde indirilmiş KAP verisi var ($(cat data/olay/kap_ham.tamam)) — GitHub'da toplama atlanıyor." | tee calisma.log
           else
-            python olay_kap.py --tani 2>&1 | tee calisma.log
+            python olay_kap.py --tani 2>&1 | tee calisma.log || true   # tanı yalnız kayıt içindir; şirket listesi boş olsa da toplama gün gün çalışır
             python olay_kap.py --topla 2>&1 | tee -a calisma.log
           fi
           python olay_kap.py --test 2>&1 | tee -a calisma.log

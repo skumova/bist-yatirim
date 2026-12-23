@@ -96,50 +96,80 @@ def tani_alternatif() -> None:
 
 
 # ─────────────────────────────── toplama
-def topla() -> None:
-    from kap_client import Kap  # noqa: PLC0415
+# 23.12.2026: KAP'ın şirket listesi uç noktası (/tr/api/company/items/*/A) HERKESE boş dönüyor (GitHub'dan ve
+# Türkiye'den aynı) → kap-client fetch_companies() 0 şirket veriyor. Bunun yerine bildirim sorgusu şirket listesi
+# VERİLMEDEN, gün gün çağrılıyor: tüm şirketlerin bildirimleri gelir. Sorgu başına 2.000 kayıt tavanı var; bir gün
+# tavana değerse o gün özel durum açıklamaları (ODA) ile daraltılır ve kayda uyarı düşülür.
+GUNLER = f"{KLASOR}/kap_gunler.txt"     # tamamlanan günler (kaldığı yerden devam)
+TAVAN = 2000
+
+
+def _gun_sorgu(http, gun: str, sinif: str = "") -> list:
+    from kap_client._endpoints import MEMBER_DISCLOSURE_QUERY_URL, MemberDisclosureQueryBody  # noqa: PLC0415
+    govde = MemberDisclosureQueryBody(fromDate=gun, toDate=gun, mkkMemberOidList=[], disclosureClass=sinif, subjectList=[])
+    return http.post(MEMBER_DISCLOSURE_QUERY_URL, govde)
+
+
+def satir_donustur(rows: list) -> list[dict]:
+    from kap_client._endpoints import DisclosureRow  # noqa: PLC0415
+    from kap_client._models import Disclosure  # noqa: PLC0415
+    out = []
+    for raw in rows:
+        try:
+            d = Disclosure.from_row(DisclosureRow.model_validate(raw))
+        except Exception:  # noqa: BLE001
+            continue
+        if not d.stock_codes or not any(w in sade(f"{d.subject} {d.summary}") for w in ANAHTAR):
+            continue                                   # depo küçük kalsın: yalnız ilgili ve hisse kodlu bildirimler
+        out.append({"hisse": d.stock_codes.split(",")[0].strip(), "yil": d.publish_datetime.year, "zaman": d.publish_datetime.isoformat(),
+                    "konu": d.subject, "ozet": d.summary[:400], "tip": d.disclosure_type, "index": d.index})
+    return out
+
+
+def topla(deneme: bool = False) -> None:
+    from kap_client._client import KapHttpClient  # noqa: PLC0415
     os.makedirs(KLASOR, exist_ok=True)
-    eski = pd.read_csv(HAM) if os.path.exists(HAM) else pd.DataFrame(columns=["hisse", "yil"])
-    bitti = set(zip(eski["hisse"], eski["yil"])) if len(eski) else set()
-    with Kap() as k:
-        sirketler = [c for c in k.fetch_companies() if c.ticker]
-        print(f"KAP: {len(sirketler)} hisse kodlu şirket", flush=True)
-        if not sirketler:
-            ok = tani()
-            raise SystemExit("⛔ KAP şirket listesi BOŞ geldi (kap-client hataları sessizce yutuyor). Ayrıntı: data/durum/kap_tani.txt. "
-                             + ("Tek istek başarılı görünüyor; sorun kütüphanede olabilir." if ok else
-                                "KAP bu sunucuyu reddediyor ya da yanıt vermiyor. Engel dolanılmaz: veriyi kendi bilgisayarından "
-                                "`python olay_kap.py --topla` ile indirip data/olay/kap_ham.csv + kap_ham.tamam dosyalarını depoya gönder."))
-        for i, c in enumerate(sirketler, 1):
-            hisse = c.ticker.split(",")[0].strip()
-            for yil in range(BAS.year, BIT.year + 1):
-                if (hisse, yil) in bitti and yil < BIT.year:
-                    continue
-                satir = []
-                try:
-                    for d in k.fetch_disclosures(c.oid, f"{yil}-01-01", f"{yil}-12-31"):
-                        if not any(w in sade(f"{d.subject} {d.summary}") for w in ANAHTAR):
-                            continue                     # depo küçük kalsın: yalnız ilgili bildirimler saklanır
-                        satir.append({"hisse": hisse, "yil": yil, "zaman": d.publish_datetime.isoformat(), "konu": d.subject,
-                                      "ozet": d.summary[:400], "tip": d.disclosure_type, "index": d.index})
-                except Exception as e:  # noqa: BLE001
-                    print(f"  {hisse} {yil}: {e}", flush=True); time.sleep(5); continue
-                if not satir:
-                    satir = [{"hisse": hisse, "yil": yil, "zaman": "", "konu": "", "ozet": "", "tip": "", "index": -1}]
-                pd.DataFrame(satir).to_csv(HAM, mode="a", header=not os.path.exists(HAM), index=False)
-            if i % 25 == 0:
-                print(f"  {i}/{len(sirketler)}", flush=True)
-                open(f"{KLASOR}/kap_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {i}/{len(sirketler)} şirket\n")
+    bitti = set(open(GUNLER).read().split()) if os.path.exists(GUNLER) else set()
+    gunler = [d.strftime("%Y-%m-%d") for d in pd.date_range(BAS, BIT, freq="D") if d.strftime("%Y-%m-%d") not in bitti]
+    if deneme:                                         # duman testi: 5 gün, depoya yazılmaz
+        global HAM, GUNLER, TAMAM  # noqa: PLW0603
+        HAM, GUNLER, TAMAM = "/tmp/kap_deneme.csv", "/tmp/kap_deneme_gun.txt", "/tmp/kap_deneme.tamam"
+        gunler = ["2024-03-04", "2024-04-30", "2024-05-10", "2025-06-02", "2026-03-31"]
+    print(f"KAP: {len(gunler)} gün sorgulanacak (tamamlanmış {len(bitti)})", flush=True)
+    toplam = uyari = 0
+    with KapHttpClient() as http:
+        for i, gun in enumerate(gunler, 1):
+            try:
+                rows = _gun_sorgu(http, gun)
+                if len(rows) >= TAVAN:
+                    rows = _gun_sorgu(http, gun, "ODA"); uyari += 1
+                    print(f"  {gun}: tavan ({TAVAN}) → yalnız ODA ile {len(rows)} kayıt{' — ODA da tavanda!' if len(rows) >= TAVAN else ''}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"  {gun}: {e}", flush=True); time.sleep(5); continue
+            sat = satir_donustur(rows); toplam += len(sat)
+            if sat:
+                pd.DataFrame(sat).to_csv(HAM, mode="a", header=not os.path.exists(HAM), index=False)
+            open(GUNLER, "a").write(gun + "\n")
+            if i % 30 == 0:
+                print(f"  {i}/{len(gunler)} gün · {toplam} ilgili bildirim", flush=True)
+                open(f"{KLASOR}/kap_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {i}/{len(gunler)} gün · {toplam} ilgili · tavan uyarısı {uyari}\n")
     if not os.path.exists(HAM):
-        raise SystemExit("⛔ Hiç bildirim kaydedilemedi (data/olay/kap_ham.csv oluşmadı).")
-    d = pd.read_csv(HAM).drop_duplicates(["hisse", "yil", "index"])
-    d.to_csv(HAM, index=False); print("toplam bildirim:", int((d["index"] >= 0).sum()))
-    open(TAMAM, "w").write(f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z · {d.hisse.nunique()} şirket · {int((d['index'] >= 0).sum())} ilgili bildirim\n")
+        tani()
+        raise SystemExit("⛔ Hiç ilgili bildirim kaydedilemedi (data/olay/kap_ham.csv oluşmadı). Ayrıntı: data/durum/kap_tani.txt")
+    d = pd.read_csv(HAM).drop_duplicates(["index"])
+    d.to_csv(HAM, index=False); print("toplam ilgili bildirim:", len(d), "· tavan uyarısı:", uyari)
+    if deneme:
+        R = olaylari_cikar(d)
+        satir = (f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z DUMAN TESTİ (5 gün): {len(d)} ilgili bildirim · {d.hisse.nunique()} hisse · "
+                 f"olaylar {R.tur.value_counts().to_dict() if len(R) else {}} · tavan uyarısı {uyari} · örnek konular {sorted(d.konu.unique())[:4]}")
+        print(satir); os.makedirs(os.path.dirname(TANI), exist_ok=True); open(TANI, "a", encoding="utf-8").write(satir + "\n")
+        return
+    open(TAMAM, "w").write(f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z · {d.hisse.nunique()} şirket · {len(d)} ilgili bildirim · tavan uyarısı {uyari}\n")
 
 
 # ─────────────────────────────── olay tanımları
 def olaylari_cikar(H: pd.DataFrame) -> pd.DataFrame:
-    H = H[H["index"] >= 0].copy()
+    H = H[H["index"] >= 0].drop_duplicates("index").copy()
     H["t"] = pd.to_datetime(H["zaman"], errors="coerce"); H = H.dropna(subset=["t"])
     H["k"] = H["konu"].map(sade); H["m"] = (H["konu"].fillna("") + " " + H["ozet"].fillna("")).map(sade)
     maske = {
@@ -284,9 +314,9 @@ def selftest() -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--tani", action="store_true"); ap.add_argument("--topla", action="store_true"); ap.add_argument("--test", action="store_true"); ap.add_argument("--selftest", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--tani", action="store_true"); ap.add_argument("--topla", action="store_true"); ap.add_argument("--deneme", action="store_true"); ap.add_argument("--test", action="store_true"); ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.tani: raise SystemExit(0 if tani() else 2)
     if a.selftest: selftest()
-    if a.topla: topla()
+    if a.topla: topla(deneme=a.deneme)
     if a.test: test()

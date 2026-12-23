@@ -23,6 +23,9 @@ jobs:
       - name: Tek istek
         continue-on-error: true
         run: python olay_kap.py --tani
+      - name: Duman testi (5 gün, yeni toplama yolu)
+        continue-on-error: true
+        run: python olay_kap.py --topla --deneme
       - name: Sonucu depoya işle
         run: |
           [ -f data/durum/kap_tani.txt ] || exit 0
