@@ -11,7 +11,7 @@ import requests
 OUT = "data/sosyal"; os.makedirs(OUT, exist_ok=True)
 SP_HASH = hashlib.sha256(open("spec_sosyal_bist.json", "rb").read()).hexdigest()[:12]
 SORGULAR = ["borsa istanbul hisse", "hisse tavan", "bedelsiz sermaye artırımı", "pay geri alım", "BIST hisse"]
-UA = {"User-Agent": "Mozilla/5.0 (bist-yatirim sosyal toplayıcı)"}
+UA = {"User-Agent": "Mozilla/5.0 (bist-yatirim sosyal toplayici)"}
 SIMDI = pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")
 
 

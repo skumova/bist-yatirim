@@ -60,4 +60,4 @@ jobs:
           git add data/lab/model.json data/lab/lab_raporu.md
           git diff --cached --quiet && exit 0
           git commit -qm "lab: model $(TZ=Europe/Istanbul date +%Y-%m-%d)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done

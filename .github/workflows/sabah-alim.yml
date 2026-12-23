@@ -99,7 +99,7 @@ jobs:
           git add data/lab/yayin_gecmisi.csv data/ileri/ 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "lab: yayın defteri ${{ steps.kontrol.outputs.kapanis }}"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
 
       - name: Raporu Issue olarak aç (-> e-posta)
         if: success() && steps.kontrol.outputs.atla != 'true' && env.MOD == 'tarama'

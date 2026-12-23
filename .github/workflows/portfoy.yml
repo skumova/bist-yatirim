@@ -36,7 +36,7 @@ jobs:
           git add data/lab/portfoy_testi.md data/lab/portfoy_testi.json
           git diff --cached --quiet && exit 0
           git commit -qm "portföy testi $(TZ=Europe/Istanbul date +%Y-%m-%d)"
-          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
       - name: E-posta (Issue)
         env:
           GH_TOKEN: ${{ github.token }}

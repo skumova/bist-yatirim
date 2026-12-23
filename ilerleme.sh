@@ -5,5 +5,5 @@ while true; do
   for p in "$@"; do [ -e "$p" ] && git add -f "$p"; done   # var olmayan yol tüm eklemeyi bozmasın
   git diff --cached --quiet && continue
   git -c user.name=bist-lab -c user.email=bist-lab@users.noreply.github.com commit -qm "ilerleme $(date -u +%H:%M)" || continue
-  git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || git rebase --abort 2>/dev/null
+  git pull -q --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || git rebase --abort 2>/dev/null
 done
