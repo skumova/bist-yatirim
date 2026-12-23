@@ -1,1 +1,2 @@
 2026-12-23T14:41 olay_kap başladı (run 51358886776)
+2026-12-23T17:22 olay_kap bitti: success
