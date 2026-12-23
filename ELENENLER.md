@@ -16,6 +16,10 @@ Dürüst testte (ön-kayıtlı, maliyetli, rastgele girişe/permütasyona karş�
 | 2026-07-14 | IBS_DONUS | Colab: excess negatif, t=−1,47. |
 | 2026-07-17 | SGZ (sektör-göreli 10g mean-reversion) | Colab: anlamlı NEGATİF (t −2,6 / −3,3). |
 | 2026-07-07 | KIRILIM (+ 2026-07-07'de elenen 11 sinyal) | Colab dürüst backtest: rastgele girişten iyi değil. |
+| 2026-12-23 | OLAY-KAP-v1: Bedelsiz sermaye artırımı (spec 17c5cd50ff86) | KAP olay testi: 2021–2026, 489 olay, 10 gün: net %−2,25, piyasaya göre %−3,72, t −6,4 (anlamlı NEGATİF). |
+| 2026-12-23 | OLAY-KAP-v1: Pay geri alım programı (spec 17c5cd50ff86) | KAP olay testi: 159 olay, 20 gün: piyasaya göre %−0,33, t −0,2. |
+| 2026-12-23 | OLAY-KAP-v1: Pay geri alım işlemi (spec 17c5cd50ff86) | KAP olay testi: 1.082 olay, 20 gün: piyasaya göre %+0,02, t 0,04 — fark yok. |
+| 2026-12-23 | OLAY-KAP-v1: Kâr payı dağıtımı (spec 17c5cd50ff86) | KAP olay testi: 2.347 olay, 10 gün: piyasaya göre %−0,68, t −2,7. |
 
 ## Çalışan / izlenen
 
