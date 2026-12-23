@@ -35,7 +35,12 @@ jobs:
           set -o pipefail
           ./ilerleme.sh data/olay/kap_ilerleme.log data/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
           python olay_kap.py --selftest
-          python olay_kap.py --topla 2>&1 | tee calisma.log
+          if [ -f data/olay/kap_ham.tamam ]; then
+            echo "Yerelde indirilmiş KAP verisi var ($(cat data/olay/kap_ham.tamam)) — GitHub'da toplama atlanıyor." | tee calisma.log
+          else
+            python olay_kap.py --tani 2>&1 | tee calisma.log
+            python olay_kap.py --topla 2>&1 | tee -a calisma.log
+          fi
           python olay_kap.py --test 2>&1 | tee -a calisma.log
       - name: Sonuçları depoya işle
         if: always()

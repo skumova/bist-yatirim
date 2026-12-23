@@ -1,0 +1,32 @@
+name: KAP erişim tanısı (e-posta yok)
+
+# Tek istek: /tr/api/company/items/HT/A → HTTP kodu + yanıtın ilk 200 karakteri data/durum/kap_tani.txt'ye yazılır.
+# Hata e-postası GÖNDERMEZ; olay testini tetiklemez.
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["tetik/kap_tani.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  tani:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kap-client pandas
+      - name: Tek istek
+        continue-on-error: true
+        run: python olay_kap.py --tani
+      - name: Sonucu depoya işle
+        run: |
+          [ -f data/durum/kap_tani.txt ] || exit 0
+          git config user.name "bist-lab"; git config user.email "bist-lab@users.noreply.github.com"
+          git add data/durum/kap_tani.txt; git diff --cached --quiet && exit 0
+          git commit -qm "KAP erişim tanısı $(date -u +%H:%M)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

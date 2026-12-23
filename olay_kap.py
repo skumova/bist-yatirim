@@ -1,7 +1,8 @@
 """OLAY-KAP-v1 — KAP kurumsal olaylarının (bedelsiz, geri alım, kâr payı) piyasa yönünden bağımsız getirisi.
 python olay_kap.py --topla     # KAP bildirimlerini indir → data/olay/kap_ham.csv (önbellek, artımlı)
 python olay_kap.py --test      # olay çalışması → data/olay/olay_kap_rapor.md
-python olay_kap.py --selftest  # sentetik öz test"""
+python olay_kap.py --selftest  # sentetik öz test
+python olay_kap.py --tani      # KAP erişim tanısı: tek istek, HTTP kodu + ilk 200 karakter"""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +29,34 @@ def sade(x: str) -> str:
     return unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode()
 
 
+# ─────────────────────────────── erişim tanısı
+TANI = "data/durum/kap_tani.txt"
+TAMAM = f"{KLASOR}/kap_ham.tamam"          # yerelde eksiksiz indirilince yazılır → GitHub toplamayı atlar
+
+
+def tani() -> bool:
+    """KAP şirket listesine TEK istek: HTTP kodu + yanıtın ilk 200 karakteri. Engel dolanmaz."""
+    import httpx  # noqa: PLC0415
+    from kap_client._client import _DEFAULT_HEADERS  # noqa: PLC0415
+    from kap_client._endpoints import COMPANY_ITEMS_URL  # noqa: PLC0415
+    url = f"{COMPANY_ITEMS_URL}/HT/A"
+    try:
+        r = httpx.get(url, headers=_DEFAULT_HEADERS, timeout=30, follow_redirects=True)
+        govde = r.text[:200].replace("\n", " ")
+        try:
+            n = len(r.json()) if r.status_code == 200 else 0
+        except Exception:  # noqa: BLE001
+            n = 0
+        satir = f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z GET {url} → HTTP {r.status_code} · {r.headers.get('content-type', '?')} · {n} kayıt · ilk 200: {govde}"
+        ok = r.status_code == 200 and n > 0
+    except Exception as e:  # noqa: BLE001
+        satir, ok = f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z GET {url} → istek hatası: {type(e).__name__}: {e}", False
+    print(satir, flush=True)
+    os.makedirs(os.path.dirname(TANI), exist_ok=True)
+    open(TANI, "a", encoding="utf-8").write(satir + "\n")
+    return ok
+
+
 # ─────────────────────────────── toplama
 def topla() -> None:
     from kap_client import Kap  # noqa: PLC0415
@@ -37,6 +66,12 @@ def topla() -> None:
     with Kap() as k:
         sirketler = [c for c in k.fetch_companies() if c.ticker]
         print(f"KAP: {len(sirketler)} hisse kodlu şirket", flush=True)
+        if not sirketler:
+            ok = tani()
+            raise SystemExit("⛔ KAP şirket listesi BOŞ geldi (kap-client hataları sessizce yutuyor). Ayrıntı: data/durum/kap_tani.txt. "
+                             + ("Tek istek başarılı görünüyor; sorun kütüphanede olabilir." if ok else
+                                "KAP bu sunucuyu reddediyor ya da yanıt vermiyor. Engel dolanılmaz: veriyi kendi bilgisayarından "
+                                "`python olay_kap.py --topla` ile indirip data/olay/kap_ham.csv + kap_ham.tamam dosyalarını depoya gönder."))
         for i, c in enumerate(sirketler, 1):
             hisse = c.ticker.split(",")[0].strip()
             for yil in range(BAS.year, BIT.year + 1):
@@ -57,8 +92,11 @@ def topla() -> None:
             if i % 25 == 0:
                 print(f"  {i}/{len(sirketler)}", flush=True)
                 open(f"{KLASOR}/kap_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {i}/{len(sirketler)} şirket\n")
+    if not os.path.exists(HAM):
+        raise SystemExit("⛔ Hiç bildirim kaydedilemedi (data/olay/kap_ham.csv oluşmadı).")
     d = pd.read_csv(HAM).drop_duplicates(["hisse", "yil", "index"])
     d.to_csv(HAM, index=False); print("toplam bildirim:", int((d["index"] >= 0).sum()))
+    open(TAMAM, "w").write(f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z · {d.hisse.nunique()} şirket · {int((d['index'] >= 0).sum())} ilgili bildirim\n")
 
 
 # ─────────────────────────────── olay tanımları
@@ -175,6 +213,8 @@ def test() -> None:
     import bist_ileri as BI  # noqa: PLC0415
     from bist_veri import CFG as BK, veri_getir  # noqa: PLC0415
     BK.n_bars = 1600
+    if not os.path.exists(HAM):
+        raise SystemExit("⛔ data/olay/kap_ham.csv yok — önce toplama gerekli (KAP GitHub'dan erişilemiyorsa yerelde: python olay_kap.py --topla).")
     R = olaylari_cikar(pd.read_csv(HAM)); print("olaylar:", R.tur.value_counts().to_dict(), flush=True)
     veri = veri_getir(likit_filtre=False)
     O = pd.DataFrame({s: d["open"] for s, d in veri.items()}); C = pd.DataFrame({s: d["close"] for s, d in veri.items()})
@@ -206,8 +246,9 @@ def selftest() -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--topla", action="store_true"); ap.add_argument("--test", action="store_true"); ap.add_argument("--selftest", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--tani", action="store_true"); ap.add_argument("--topla", action="store_true"); ap.add_argument("--test", action="store_true"); ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if a.tani: raise SystemExit(0 if tani() else 2)
     if a.selftest: selftest()
     if a.topla: topla()
     if a.test: test()
