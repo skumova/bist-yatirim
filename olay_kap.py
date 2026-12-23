@@ -176,8 +176,11 @@ def olaylari_cikar(H: pd.DataFrame) -> pd.DataFrame:
     H["k"] = H["konu"].map(sade); H["m"] = (H["konu"].fillna("") + " " + H["ozet"].fillna("")).map(sade)
     maske = {
         "BEDELSIZ": H.k.str.contains("sermaye artirim") & H.m.str.contains("bedelsiz"),
-        "GERI_ALIM_PROGRAMI": H.m.str.contains("geri al") & H.m.str.contains("program") & ~H.k.str.contains("geri alinan pay"),
-        "GERI_ALIM_ISLEMI": H.k.str.contains("geri alinan pay"),
+        # KAP'ın yeni formu ("Payların Geri Alınmasına İlişkin Bildirim") hem program kararını hem işlemi taşır:
+        # program = karar/başlatma/onay dili geçen; geri kalanı işlem sayılır.
+        "GERI_ALIM_PROGRAMI": H.m.str.contains("geri al") & H.m.str.contains("program") & H.m.str.contains("baslat|onay|karar"),
+        "GERI_ALIM_ISLEMI": (H.k.str.contains("geri alinan pay") | H.k.str.contains("paylarin geri alinmasi"))
+                            & ~(H.m.str.contains("program") & H.m.str.contains("baslat|onay|karar")),
         "KAR_PAYI": H.k.str.contains("kar payi dagitim"),
     }
     bosluk = {"BEDELSIZ": 120, "GERI_ALIM_PROGRAMI": 180, "GERI_ALIM_ISLEMI": 30, "KAR_PAYI": 300}
