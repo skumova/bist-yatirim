@@ -21,9 +21,9 @@ on:
   workflow_dispatch:
     inputs:
       mod:
-        description: "tarama = mail at · deneme = mail atma · dogrulama = gerçek veri + permütasyon testi (mail yok)"
+        description: "tarama = mail at · deneme = mail atma"
         type: choice
-        options: [tarama, deneme, dogrulama]
+        options: [tarama, deneme]
         default: tarama
       tarih:
         description: "Geçmiş kapanışa göre tara (YYYY-AA-GG, yalnız deneme modunda; boş = son kapanış)"
@@ -80,7 +80,7 @@ jobs:
         run: pip install --quiet -r requirements.txt
 
       - name: ALIM taraması
-        if: steps.kontrol.outputs.atla != 'true' && env.MOD != 'dogrulama'
+        if: steps.kontrol.outputs.atla != 'true'
         run: |
           set -o pipefail
           # Cuma kapanışı raporu ya da elle 'deneme': sonuna haftalık portföy bölümü eklenir
@@ -94,10 +94,9 @@ jobs:
       - name: Yayın defterini depoya işle (istatistik modeli seçimleri)
         if: success() && steps.kontrol.outputs.atla != 'true' && env.MOD == 'tarama'
         run: |
-          [ -f data/lab/yayin_gecmisi.csv ] || exit 0
           git config user.name "bist-lab"
           git config user.email "bist-lab@users.noreply.github.com"
-          git add data/lab/yayin_gecmisi.csv
+          git add data/lab/yayin_gecmisi.csv data/ileri/ 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "lab: yayın defteri ${{ steps.kontrol.outputs.kapanis }}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
@@ -109,7 +108,7 @@ jobs:
           script: |
             const fs = require('fs');
             const rapor = fs.readFileSync('rapor.md', 'utf8');
-            const n = (rapor.match(/^### /gm) || []).length;
+            const n = +((rapor.match(/<!-- aday: (\d+) -->/) || [0, 0])[1]);
             // Başlık tarihi = raporun gerçek veri günü ("— GG.AA.YYYY kapanışına göre"); tatilde farklı olabilir
             const m = rapor.match(/(\d{2})\.(\d{2})\.(\d{4}) kapanışına göre/);
             const kap = m ? `${m[3]}-${m[2]}-${m[1]}` : '${{ steps.kontrol.outputs.kapanis }}';
@@ -121,17 +120,11 @@ jobs:
             }
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
-              title: n ? `BIST alım raporu — ${kap} kapanışı — ${n} alım adayı (izleme)` : `BIST alım raporu — ${kap} kapanışı — alım yok`,
+              title: n ? `BIST alım raporu — ${kap} kapanışı — izleme listesi ${n} hisse + BIST-TREND` : `BIST alım raporu — ${kap} kapanışı — liste yok`,
               body: rapor + `\n\n@${context.repo.owner}`,
               assignees: [context.repo.owner],
             });
 
-      - name: Doğrulama (gerçek veri · permütasyon · Monte Carlo kalibrasyonu)
-        if: env.MOD == 'dogrulama'
-        run: |
-          set -o pipefail
-          python bist_alim.py --backtest --bar 1500 | tee dogrulama.txt
-          { echo '```'; cat dogrulama.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Hata bildirimi
         if: failure() && env.MOD == 'tarama'

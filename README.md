@@ -10,12 +10,11 @@ Rapor GitHub Issue olarak açılır ve depo sahibine atanır; GitHub e-postayı 
 
 GitHub'ın zamanlayıcısı saatlerce gecikebildiği için tarama kapanıştan hemen sonra başlar ve gece boyunca yedek denemeler yapılır. Böylece mail ertesi sabah seans açılmadan önce gelir. Aynı kapanış için rapor zaten açıldıysa yedek tetiklemeler hiçbir şey yapmadan biter.
 
-## Alım listesi (`bist_alim.py`)
-- **Setup'lar:** Likidite süpürme + geri alım, BOS → Fibonacci OTE + dolmamış FVG geri çekilmesi, BANKER.
-- **Her hisse için:** Net ALIŞ ve en fazla alış fiyatı, yapısal STOP, HEDEF 1 (likidite tepesi), HEDEF 2 (Fibonacci 1,272), lot.
-- **Olasılıklar:** GARCH(1,1)-t + Monte Carlo (5000 senaryo, 15 gün) ile H1/H2/stop olasılıkları ve beklenen R.
-- **Doğrulama (11.12.2026, 604 hisse, 5 yıl, 300 permütasyon):** Hiçbir setup'ın giriş günü, aynı stop/hedef geometrisiyle rastgele bir günde girmekten anlamlı olarak iyi değil. Monte Carlo olasılıkları ise kalibre çıktı. Liste bu yüzden **izleme / paper-trade** amaçlıdır.
-- **Yeniden sınamak için:** Actions → BIST sabah alım listesi → Run workflow → `mod = dogrulama`.
+## Günlük rapor (`bist_alim.py`)
+> **23.12.2026:** Eski setup'lar (Likidite süpürme, BOS→OTE+FVG, BANKER) 604 hisse · 5 yıl · 300 permütasyonluk testte rastgele günden iyi çıkmadı → kodları silindi, [`ELENENLER.md`](ELENENLER.md)'ye işlendi, tekrar denenmez.
+
+- **İstatistik Lab listesi:** En yüksek skorlu 10 hisse, seviyeler (2·ATR stop/hedef) ve GARCH-MC olasılığı. Sıralama gücü kanıtlı (IC t≈4,9), ama portföy testi (`bist_portfoy.py`) geçmedi → **izleme** listesi.
+- **🧭 BIST-TREND ileri test (`bist_ileri.py`):** XU100 trendi (SMA20/50/100/200 oylaması) × oynaklık hedefi ile "ne kadar hissede, ne kadar nakitte" kararı; sepet = Lab ilk 10. 23.12.2026'da ön-kayıtla kilitlendi (`data/ileri/bist_trend_spec.json`), karar 30.06.2027. Günlük kayıt `data/ileri/bist_trend_defter.csv`; karne raporda.
 
 ## Haftalık bölüm (`haftalik_rapor.py`)
 `data/yatirim_plani.json` dosyasından:
@@ -35,7 +34,6 @@ Hisse seçimi ve ağırlıklar yatırımcıya aittir. Bu araç bilgi verir, yat�
 ## Modlar (Actions → Run workflow)
 - `tarama`: Mail atar.
 - `deneme`: Mail atmaz, haftalık bölüm dahil raporu üretir.
-- `dogrulama`: Gerçek veriyle backtest, permütasyon testi ve Monte Carlo kalibrasyonu.
 
 ## Veri
 - **Fiyatlar:** tvDatafeed (`skumova/tvdatafeed` fork'u), `exchange="BIST"`

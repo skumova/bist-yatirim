@@ -1,0 +1,45 @@
+name: BIST lab portföy testi (tek seferlik)
+
+# Lab skorunun gerçek, maliyetli, ilk-10 hisselik bir portföyde ne kazandırdığını walk-forward ölçer.
+# tetik/portfoy.txt değişince ya da elle çalışır. Sonuç data/lab/portfoy_testi.md'ye işlenir ve Issue (e-posta) olarak gelir.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: portfoy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet -r requirements.txt
+      - name: Self-test
+        run: python bist_portfoy.py --selftest | tail -5
+      - name: Portföy testi (gerçek veri)
+        run: |
+          set -o pipefail
+          python bist_portfoy.py --calistir --bar 1500 | tee portfoy.txt
+          cat data/lab/portfoy_testi.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Sonucu depoya işle
+        run: |
+          git config user.name "bist-lab"; git config user.email "bist-lab@users.noreply.github.com"
+          git add data/lab/portfoy_testi.md data/lab/portfoy_testi.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "portföy testi $(TZ=Europe/Istanbul date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+      - name: E-posta (Issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { cat data/lab/portfoy_testi.md; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "📊 BIST lab portföy testi — $(head -1 data/lab/portfoy_testi.md | sed 's/.*— //')" --assignee "${{ github.repository_owner }}" --body-file govde.md

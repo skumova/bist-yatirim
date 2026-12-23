@@ -1,0 +1,57 @@
+{
+ "_aciklama": "KESİN ELENENLER (BIST) — dürüst testte başarısız olan stratejiler. Tekrar denenmez; aynı fikir ancak yeni ön-kayıt + Sertan onayıyla.",
+ "guncelleme": "2026-12-23",
+ "elenenler": [
+  {
+   "ad": "Sabah alım setup'ı: SUPURME (likidite süpürme + geri alım)",
+   "tarih": "2026-12-11",
+   "neden": "604 hisse · 5 yıl · 300 permütasyon: p=0,82; ort. 0,078R < rastgele gün 0,116R."
+  },
+  {
+   "ad": "Sabah alım setup'ı: OTE_FVG (BOS → Fibonacci OTE + FVG)",
+   "tarih": "2026-12-11",
+   "neden": "p=1,0; ort. −0,021R < rastgele 0,070R."
+  },
+  {
+   "ad": "Sabah alım setup'ı: BANKER (dövülmüş + CMF>0, 1·ATR stop)",
+   "tarih": "2026-12-11",
+   "neden": "p=0,69; ort. 0,000R < rastgele 0,052R. (Colab'daki DERİN_DEĞER+BANKER konviksiyon sinyali ayrı; bu, sabah listesi uyarlaması.)"
+  },
+  {
+   "ad": "Lab ilk-10 portföyü (her 10 günde yeniden dengelenen, nakitsiz)",
+   "spec_hash": "d80450562def",
+   "tarih": "2026-12-23",
+   "neden": "Walk-forward 2024-04 → 2026-11: yıllık −%1,4 (kıyas −%11,3), fazla getiri t=0,98, iki yarıda tutarsız. Sıralama gücü var ama tek başına kazanç sistemi değil."
+  },
+  {
+   "ad": "VOLTRAN (Donchian sıkışma + RSI/MFI)",
+   "tarih": "2026-07-14",
+   "neden": "Colab: t=1,02, yarılar tutarsız."
+  },
+  {
+   "ad": "OMURGA (kanıtlı bileşenlerin bileşik kapısı)",
+   "tarih": "2026-07-14",
+   "neden": "Colab: excess −0,28pp, t=−0,64."
+  },
+  {
+   "ad": "YUKSEK52_YAKINLIK",
+   "tarih": "2026-07-14",
+   "neden": "Colab: t=1,66, kapı geçilemedi."
+  },
+  {
+   "ad": "IBS_DONUS",
+   "tarih": "2026-07-14",
+   "neden": "Colab: excess negatif, t=−1,47."
+  },
+  {
+   "ad": "SGZ (sektör-göreli 10g mean-reversion)",
+   "tarih": "2026-07-17",
+   "neden": "Colab: anlamlı NEGATİF (t −2,6 / −3,3)."
+  },
+  {
+   "ad": "KIRILIM (+ 2026-07-07'de elenen 11 sinyal)",
+   "tarih": "2026-07-07",
+   "neden": "Colab dürüst backtest: rastgele girişten iyi değil."
+  }
+ ]
+}
