@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T21:27+00:00",
+ "guncelleme": "2026-12-23T00:43+00:00",
  "tarih": "2026-12-23",
  "rejim": {
   "ad": "NÖTR",
@@ -1253,58 +1253,64 @@
    },
    {
     "tarih": "2026-12-21",
-    "xu100_usd": 215.671,
+    "xu100_usd": 215.7603,
     "skor": 1
    },
    {
     "tarih": "2026-12-22",
-    "xu100_usd": 212.3983,
+    "xu100_usd": 212.2698,
     "skor": 1
    }
   ]
  },
  "iz": {
-  "tur_cmf20": 0.1935429276419014,
+  "tur_cmf20": 0.19354355522616276,
   "tur_20g_%": -8.224155748908224,
-  "tur_hacim_z": -0.23800035073654774,
+  "tur_hacim_z": -0.23799753273039034,
   "tur_eem_20g_%": -6.378601639784143,
-  "usdtry_20g_%": 1.6495482780043424,
+  "usdtry_20g_%": 1.6104007846372115,
   "sepet": [
    {
     "hisse": "ASELS",
-    "agirlik": 14.32,
+    "agirlik": 14.38,
     "getiri_20g_%": 11.7,
     "cmf20": -0.062
    },
    {
     "hisse": "TUPRS",
-    "agirlik": 11.89,
+    "agirlik": 11.92,
     "getiri_20g_%": 10.1,
     "cmf20": -0.112
    },
    {
     "hisse": "BIMAS",
-    "agirlik": 10.83,
+    "agirlik": 10.95,
     "getiri_20g_%": 6.4,
     "cmf20": -0.082
    },
    {
     "hisse": "THYAO",
-    "agirlik": 4.86,
+    "agirlik": 4.85,
     "getiri_20g_%": 4.1,
     "cmf20": -0.061
    },
    {
     "hisse": "KCHOL",
-    "agirlik": 4.56,
+    "agirlik": 4.53,
     "getiri_20g_%": -5.3,
     "cmf20": -0.237
    },
    {
     "hisse": "AKBNK",
-    "agirlik": 3.44,
+    "agirlik": 3.52,
     "getiri_20g_%": -9.9,
     "cmf20": -0.168
+   },
+   {
+    "hisse": "YKBNK",
+    "agirlik": 3.38,
+    "getiri_20g_%": -12.0,
+    "cmf20": -0.213
    },
    {
     "hisse": "EREGL",
@@ -1319,22 +1325,16 @@
     "cmf20": -0.045
    },
    {
-    "hisse": "YKBNK",
-    "agirlik": 3.33,
-    "getiri_20g_%": -12.0,
-    "cmf20": -0.213
+    "hisse": "ISCTR",
+    "agirlik": 2.57,
+    "getiri_20g_%": -8.7,
+    "cmf20": -0.248
    },
    {
     "hisse": "ASTOR",
-    "agirlik": 2.62,
+    "agirlik": 2.34,
     "getiri_20g_%": -12.2,
     "cmf20": -0.207
-   },
-   {
-    "hisse": "ISCTR",
-    "agirlik": 2.52,
-    "getiri_20g_%": -8.7,
-    "cmf20": -0.248
    },
    {
     "hisse": "TAVHL",
@@ -1344,7 +1344,7 @@
    },
    {
     "hisse": "PGSUS",
-    "agirlik": 1.53,
+    "agirlik": 1.55,
     "getiri_20g_%": 6.9,
     "cmf20": -0.085
    },
@@ -1367,22 +1367,22 @@
     "cmf20": 0.123
    },
    {
-    "hisse": "YGGYO",
+    "hisse": "ENERY",
     "agirlik": 1.32,
+    "getiri_20g_%": 13.4,
+    "cmf20": 0.28
+   },
+   {
+    "hisse": "YGGYO",
+    "agirlik": 1.3,
     "getiri_20g_%": -7.7,
     "cmf20": -0.284
    },
    {
     "hisse": "AEFES",
-    "agirlik": 1.27,
+    "agirlik": 1.25,
     "getiri_20g_%": -8.4,
     "cmf20": -0.211
-   },
-   {
-    "hisse": "ENERY",
-    "agirlik": 1.26,
-    "getiri_20g_%": 13.4,
-    "cmf20": 0.28
    },
    {
     "hisse": "EKGYO",
@@ -1398,13 +1398,13 @@
    },
    {
     "hisse": "TRALT",
-    "agirlik": 1.1,
+    "agirlik": 1.09,
     "getiri_20g_%": -5.7,
     "cmf20": -0.192
    },
    {
     "hisse": "ENJSA",
-    "agirlik": 1.04,
+    "agirlik": 1.05,
     "getiri_20g_%": -2.7,
     "cmf20": -0.104
    },
@@ -1416,24 +1416,24 @@
    },
    {
     "hisse": "RYGYO",
-    "agirlik": 0.88,
+    "agirlik": 0.89,
     "getiri_20g_%": -8.3,
     "cmf20": -0.17
    }
   ],
   "artan": {
-   "RYGYO": 0.88,
-   "TUPRS": 0.79,
-   "BIMAS": 0.18,
+   "RYGYO": 0.89,
+   "TUPRS": 0.82,
+   "BIMAS": 0.3,
    "TCELL": 0.12,
-   "ASTOR": 0.06
+   "PGSUS": 0.07
   },
   "azalan": {
    "SASA": -0.89,
-   "YKBNK": -0.12,
-   "TRALT": -0.12,
-   "ASELS": -0.1,
-   "ENERY": -0.09
+   "ASTOR": -0.22,
+   "TRALT": -0.13,
+   "TAVHL": -0.09,
+   "EREGL": -0.08
   },
   "kaynak": "stockanalysis",
   "msci": {
@@ -1703,14 +1703,14 @@
   },
   {
    "senaryo": "Kur şoku: USDTRY +%15",
-   "portfoy_%": -1.0,
-   "tl": -999.0,
+   "portfoy_%": -1.2,
+   "tl": -1150.0,
    "en_cok_etkilenen": "TUPRS %-7,8"
   },
   {
    "senaryo": "Orta Doğu / petrol +%30",
    "portfoy_%": -1.7,
-   "tl": -1711.0,
+   "tl": -1709.0,
    "en_cok_etkilenen": "THYAO %-5,2"
   },
   {
