@@ -1,2 +1,1 @@
-2026-12-23T14:01 olay_kap başladı (run 51350511029)
-2026-12-23T14:02 olay_kap bitti: failure
+2026-12-23T14:41 olay_kap başladı (run 51358886776)
