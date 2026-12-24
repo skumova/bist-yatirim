@@ -1,0 +1,26 @@
+name: Veri keşfi (elle)
+
+# Geliştirme aracı: depodaki bir Python betiğini GitHub ortamında çalıştırır (dış veri kaynaklarına
+# erişimi denemek için). Mail atmaz, depoya bir şey yazmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      betik:
+        description: "Çalıştırılacak betik (ör. arac/veri_kesif.py)"
+        type: string
+        default: arac/veri_kesif.py
+
+permissions:
+  contents: read
+
+jobs:
+  kesif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet -r requirements.txt isyatirimhisse scikit-learn
+      - run: python "${{ github.event.inputs.betik }}"
