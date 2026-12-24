@@ -1,0 +1,32 @@
+name: Karne (elle güncelle)
+
+# data/karne.md'yi şimdi yeniden üretip depoya işler (her akşamki rapor da günceller).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karne
+  cancel-in-progress: false
+
+jobs:
+  karne:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet -r requirements.txt
+      - run: python bist_karne.py
+      - name: Depoya işle
+        run: |
+          git config user.name "bist-lab"
+          git config user.email "bist-lab@users.noreply.github.com"
+          git add data/karne.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "karne $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done
