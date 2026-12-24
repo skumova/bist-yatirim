@@ -1,0 +1,44 @@
+name: Temel veri toplayıcı (İş Yatırım mali tablolar)
+
+# İş Yatırım mali tablolarını (çeyreklik) ve günlük piyasa değerini artımlı olarak toplar,
+# data/temel/ altına işler. İlk çalıştırma birkaç saat sürer (kaldığı yerden devam eder);
+# sonrakiler yalnız yeni çeyrekleri/günleri çeker. Mail atmaz.
+
+on:
+  schedule:
+    - cron: "11 1 * * 0"     # Pazar 04:11 TR (haftalık güncelleme)
+  workflow_dispatch:
+    inputs:
+      sure_dk:
+        description: "En fazla kaç dakika çalışsın"
+        type: string
+        default: "300"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: temel-veri
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas requests
+      - name: Topla
+        run: python temel_veri.py --topla --sure-dk "${{ github.event.inputs.sure_dk || '300' }}" --is-parcacigi 4
+      - name: Depoya işle
+        if: always()
+        run: |
+          git config user.name "bist-temel"
+          git config user.email "bist-temel@users.noreply.github.com"
+          git add data/temel
+          git diff --cached --quiet && exit 0
+          git commit -qm "temel veri $(TZ=Europe/Istanbul date +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 8; done
