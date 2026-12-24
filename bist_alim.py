@@ -219,6 +219,14 @@ def main() -> None:
         else:
             veri = _yarim_bari_at(veri)
         md = rapor(veri, defter=not a.tarih)
+        if not a.tarih:                      # karne: yayınlanmış seçimlerin gerçekleşen sonucu
+            try:
+                import bist_karne as KR  # noqa: PLC0415
+                k = KR.karne(veri, KR.xu100_indir(), kisa=not a.haftalik)
+                if k:
+                    md += "\n\n---\n\n" + k
+            except Exception as e:  # noqa: BLE001
+                md += f"\n\n---\n_Karne üretilemedi: {e}_"
         if a.haftalik:
             from haftalik_rapor import bolum_md  # noqa: PLC0415
             try:

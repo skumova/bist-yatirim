@@ -93,7 +93,7 @@ jobs:
         run: |
           git config user.name "bist-lab"
           git config user.email "bist-lab@users.noreply.github.com"
-          git add data/lab/yayin_gecmisi.csv data/ileri/ 2>/dev/null || true
+          for f in data/lab/yayin_gecmisi.csv data/ileri data/karne.md; do [ -e "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -qm "lab: yayın defteri ${{ steps.kontrol.outputs.kapanis }}"
           for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done

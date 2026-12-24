@@ -412,6 +412,18 @@ def main() -> None:
             json.dump(sonuc, fh, ensure_ascii=False, indent=1, default=str)
         with open(RAPOR, "w", encoding="utf-8") as fh:
             fh.write(md)
+        # Model gelişim günlüğü (karne bunu haftadan haftaya gösterir)
+        satir = pd.DataFrame([{"tarih": sonuc["tarih"][:10], "durum": sonuc["durum"], "n_kriter": len(sonuc["isaret"]),
+                               "skor_t_sinav": sonuc.get("skor_t_sinav", np.nan),
+                               "ust_dilim_net": sonuc.get("ust_dilim_net_fazla", np.nan),
+                               "perm_p": sonuc.get("perm_p", np.nan),
+                               "canli_ort": (sonuc.get("canli") or {}).get("ort", np.nan),
+                               "kriterler": " ".join(f"{k}{'+' if v > 0 else '-'}" for k, v in sonuc["isaret"].items())}])
+        yol = f"{LAB}/lab_gecmisi.csv"
+        if os.path.exists(yol):
+            eski = pd.read_csv(yol)
+            satir = pd.concat([eski[eski["tarih"] != satir["tarih"].iloc[0]], satir], ignore_index=True)
+        satir.to_csv(yol, index=False)
         print(md)
     else:
         ap.print_help()
