@@ -14,10 +14,7 @@ on:
   schedule:
     - cron: "37 15 * * 1-5"   # 18:37 TR (kapanış sonrası)
     - cron: "13 17 * * 1-5"   # 20:13 TR (yedek)
-    - cron: "7 19 * * 1-5"    # 22:07 TR (yedek)
-    - cron: "41 21 * * 1-5"   # 00:41 TR (yedek)
     - cron: "23 0 * * 2-6"    # 03:23 TR (yedek)
-    - cron: "47 2 * * 2-6"    # 05:47 TR (yedek)
   workflow_dispatch:
     inputs:
       mod:

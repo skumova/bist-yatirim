@@ -11,7 +11,6 @@ on:
   schedule:
     - cron: "7 16 * * 1-5"    # 19:07 TR günlük
     - cron: "37 17 * * 1-5"   # 20:37 TR yedek
-    - cron: "7 19 * * 1-5"    # 22:07 TR yedek
     - cron: "37 20 * * 1-5"   # 23:37 TR yedek
     - cron: "17 17 * * 0"     # 20:17 TR Pazar haftalık
   workflow_dispatch:
