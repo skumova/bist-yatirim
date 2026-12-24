@@ -1,13 +1,19 @@
 {
-  "tarih": "2026-12-14",
-  "aciklama": "Başlangıç ağırlıkları (elle). Yalnızca onaylanan Pull Request ile değişir.",
+  "tarih": "2026-12-19",
+  "aciklama": "Walk-forward öğrenme önerisi (PR ile onaylandı).",
   "agirliklar": {
-    "cmf": 0.25,
-    "obv": 0.15,
-    "sessiz": 0.1,
-    "balina": 0.15,
-    "dagitim": 0.15,
-    "rs60": 0.15,
-    "ma50": 0.05
+    "cmf": 0.274,
+    "obv": 0.075,
+    "sessiz": 0.0817,
+    "balina": 0.075,
+    "dagitim": 0.2095,
+    "rs60": 0.1732,
+    "ma50": 0.1117
+  },
+  "kanit": {
+    "donem": 26,
+    "sabit_fazla_%": 1.48,
+    "uyarlanan_fazla_%": 1.93,
+    "fark_t": 1.62
   }
 }
