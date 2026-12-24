@@ -1,0 +1,625 @@
+kod,sektor,alt_sektor
+A1CAP,Finance,Investment Managers
+A1YEN,Utilities,Alternative Power Generation
+AAGYO,Finance,Real Estate Development
+ACSEL,Process Industries,Chemicals: Specialty
+ADEL,Consumer Durables,Recreational Products
+ADESE,Finance,Real Estate Development
+ADGYO,Finance,Financial Conglomerates
+AEFES,Consumer Non-Durables,Beverages: Non-Alcoholic
+AFYON,Non-Energy Minerals,Construction Materials
+AGESA,Finance,Life/Health Insurance
+AGHOL,Consumer Non-Durables,Beverages: Non-Alcoholic
+AGROT,Technology Services,Packaged Software
+AGYO,Finance,Real Estate Investment Trusts
+AHGAZ,Utilities,Gas Distributors
+AHSGY,Finance,Real Estate Development
+AKBNK,Finance,Regional Banks
+AKCNS,Non-Energy Minerals,Construction Materials
+AKENR,Utilities,Electric Utilities
+AKFGY,Finance,Real Estate Investment Trusts
+AKFIS,Industrial Services,Engineering & Construction
+AKFYE,Utilities,Alternative Power Generation
+AKGRT,Finance,Multi-Line Insurance
+AKHAN,Process Industries,Agricultural Commodities/Milling
+AKMGY,Finance,Real Estate Investment Trusts
+AKSA,Process Industries,Textiles
+AKSEN,Utilities,Electric Utilities
+AKSGY,Finance,Real Estate Investment Trusts
+AKSUE,Utilities,Alternative Power Generation
+AKYHO,Commercial Services,Miscellaneous Commercial Services
+ALARK,Finance,Real Estate Development
+ALBRK,Finance,Major Banks
+ALBTN,Non-Energy Minerals,Construction Materials
+ALCAR,Producer Manufacturing,Building Products
+ALCTL,Electronic Technology,Telecommunications Equipment
+ALFAS,Utilities,Alternative Power Generation
+ALGYO,Finance,Real Estate Investment Trusts
+ALKA,Process Industries,Pulp & Paper
+ALKIM,Process Industries,Pulp & Paper
+ALKLC,Consumer Non-Durables,Food: Meat/Fish/Dairy
+ALTIN,,
+ALTNY,Electronic Technology,Aerospace & Defense
+ALVES,Producer Manufacturing,Electrical Products
+ANELE,Industrial Services,Engineering & Construction
+ANGEN,Health Technology,Biotechnology
+ANHYT,Finance,Life/Health Insurance
+ANSGR,Finance,Property/Casualty Insurance
+ARASE,Utilities,Electric Utilities
+ARCLK,Consumer Durables,Electronics/Appliances
+ARDYZ,Technology Services,Packaged Software
+ARENA,Distribution Services,Electronics Distributors
+ARFYE,Utilities,Alternative Power Generation
+ARMGD,Consumer Non-Durables,Food: Major Diversified
+ARSAN,Process Industries,Textiles
+ARTMS,Retail Trade,Specialty Stores
+ARZUM,Distribution Services,Wholesale Distributors
+ASELS,Electronic Technology,Aerospace & Defense
+ASGYO,Finance,Real Estate Development
+ASTOR,Producer Manufacturing,Electrical Products
+ASUZU,Consumer Durables,Motor Vehicles
+ATAGY,Finance,Real Estate Investment Trusts
+ATAKP,Consumer Non-Durables,Food: Specialty/Candy
+ATATP,Technology Services,Packaged Software
+ATATR,Consumer Services,Other Consumer Services
+ATEKS,Process Industries,Textiles
+ATLAS,Miscellaneous,Investment Trusts/Mutual Funds
+ATSYH,Miscellaneous,Investment Trusts/Mutual Funds
+AVGYO,Finance,Real Estate Investment Trusts
+AVHOL,Health Services,Hospital/Nursing Management
+AVOD,Consumer Non-Durables,Food: Specialty/Candy
+AVPGY,Finance,Real Estate Development
+AYCES,Consumer Services,Hotels/Resorts/Cruise lines
+AYDEM,Utilities,Alternative Power Generation
+AYEN,Utilities,Electric Utilities
+AYES,Producer Manufacturing,Metal Fabrication
+AYGAZ,Utilities,Gas Distributors
+AZTEK,Distribution Services,Electronics Distributors
+BAGFS,Process Industries,Chemicals: Agricultural
+BAHKM,Process Industries,Industrial Specialties
+BAKAB,Process Industries,Containers/Packaging
+BALAT,Producer Manufacturing,Auto Parts: OEM
+BALSU,Consumer Non-Durables,Food: Specialty/Candy
+BANVT,Process Industries,Agricultural Commodities/Milling
+BARMA,Process Industries,Containers/Packaging
+BASCM,Non-Energy Minerals,Construction Materials
+BASGZ,Utilities,Gas Distributors
+BAYRK,Consumer Non-Durables,Apparel/Footwear
+BEGYO,Finance,Real Estate Development
+BERA,Producer Manufacturing,Industrial Conglomerates
+BESLR,Consumer Non-Durables,Food: Specialty/Candy
+BESTE,Utilities,Alternative Power Generation
+BETAE,Producer Manufacturing,Electrical Products
+BEYAZ,Retail Trade,Specialty Stores
+BFREN,Producer Manufacturing,Auto Parts: OEM
+BIENY,Non-Energy Minerals,Construction Materials
+BIGCH,Consumer Services,Restaurants
+BIGEN,Utilities,Electric Utilities
+BIGTK,Consumer Services,Publishing: Books/Magazines
+BIMAS,Retail Trade,Food Retail
+BINBN,Commercial Services,Commercial Printing/Forms
+BINHO,Technology Services,Packaged Software
+BIOEN,Utilities,Electric Utilities
+BIZIM,Retail Trade,Food Retail
+BJKAS,Consumer Services,Movies/Entertainment
+BKRGY,Finance,Real Estate Development
+BLCYT,Process Industries,Textiles
+BLUME,Consumer Services,Hotels/Resorts/Cruise lines
+BMSCH,Producer Manufacturing,Metal Fabrication
+BMSTL,Producer Manufacturing,Metal Fabrication
+BNTAS,Process Industries,Containers/Packaging
+BOBET,Non-Energy Minerals,Construction Materials
+BORLS,Finance,Finance/Rental/Leasing
+BORSK,Process Industries,Agricultural Commodities/Milling
+BOSSA,Process Industries,Textiles
+BRISA,Consumer Durables,Automotive Aftermarket
+BRKO,Consumer Durables,Home Furnishings
+BRKSN,Process Industries,Containers/Packaging
+BRKVY,Finance,Investment Managers
+BRLSM,Non-Energy Minerals,Other Metals/Minerals
+BRMEN,Process Industries,Textiles
+BRSAN,Non-Energy Minerals,Steel
+BRYAT,Miscellaneous,Miscellaneous
+BSOKE,Non-Energy Minerals,Construction Materials
+BTCIM,Non-Energy Minerals,Construction Materials
+BUCIM,Non-Energy Minerals,Steel
+BULGS,Finance,Financial Conglomerates
+BURCE,Non-Energy Minerals,Steel
+BURVA,Producer Manufacturing,Industrial Machinery
+BVSAN,Producer Manufacturing,Trucks/Construction/Farm Machinery
+BYDNR,Consumer Services,Restaurants
+CANTE,Utilities,Electric Utilities
+CASA,Distribution Services,Wholesale Distributors
+CATES,Utilities,Electric Utilities
+CCOLA,Consumer Non-Durables,Beverages: Non-Alcoholic
+CELHA,Non-Energy Minerals,Steel
+CEMAS,Non-Energy Minerals,Steel
+CEMTS,Non-Energy Minerals,Steel
+CEMZY,Consumer Non-Durables,Food: Specialty/Candy
+CEOEM,Consumer Services,Movies/Entertainment
+CGCAM,Consumer Durables,Home Furnishings
+CIMSA,Non-Energy Minerals,Construction Materials
+CITAS,Retail Trade,Food Retail
+CLEBI,Transportation,Other Transportation
+CMBTN,Non-Energy Minerals,Construction Materials
+CMENT,Non-Energy Minerals,Construction Materials
+CONSE,Utilities,Electric Utilities
+COSMO,Distribution Services,Wholesale Distributors
+CRDFA,Finance,Finance/Rental/Leasing
+CRFSA,Retail Trade,Food Retail
+CUSAN,Non-Energy Minerals,Aluminum
+CVKMD,Non-Energy Minerals,Other Metals/Minerals
+CWENE,Electronic Technology,Semiconductors
+DAGI,Consumer Non-Durables,Apparel/Footwear
+DAPGM,Finance,Real Estate Development
+DARDL,Consumer Non-Durables,Food: Meat/Fish/Dairy
+DCTTR,Distribution Services,Wholesale Distributors
+DENGE,Finance,Investment Managers
+DERHL,Consumer Non-Durables,Apparel/Footwear
+DERIM,Consumer Non-Durables,Apparel/Footwear
+DESA,Consumer Non-Durables,Apparel/Footwear
+DESPC,Distribution Services,Electronics Distributors
+DEVA,Health Technology,Pharmaceuticals: Major
+DGATE,Distribution Services,Electronics Distributors
+DGGYO,Finance,Real Estate Investment Trusts
+DGNMO,Consumer Durables,Home Furnishings
+DIRIT,Process Industries,Textiles
+DITAS,Producer Manufacturing,Auto Parts: OEM
+DMLKT,Finance,Real Estate Investment Trusts
+DMRGD,Consumer Non-Durables,Food: Specialty/Candy
+DMSAS,Producer Manufacturing,Metal Fabrication
+DNISI,Process Industries,Industrial Specialties
+DOAS,Retail Trade,Specialty Stores
+DOCO,Consumer Services,Restaurants
+DOFER,Non-Energy Minerals,Steel
+DOFRB,Producer Manufacturing,Industrial Machinery
+DOGUB,Non-Energy Minerals,Construction Materials
+DOHOL,Retail Trade,Specialty Stores
+DOKTA,Producer Manufacturing,Auto Parts: OEM
+DSTKF,Finance,Finance/Rental/Leasing
+DUNYH,Consumer Non-Durables,Food: Specialty/Candy
+DURDO,Process Industries,Containers/Packaging
+DURKN,Consumer Non-Durables,Food: Specialty/Candy
+DYOBY,Process Industries,Industrial Specialties
+DZGYO,Finance,Real Estate Investment Trusts
+EBEBK,Retail Trade,Apparel/Footwear Retail
+ECILC,Health Technology,Pharmaceuticals: Major
+ECOGR,Utilities,Alternative Power Generation
+ECZYT,Finance,Financial Conglomerates
+EDATA,Commercial Services,Miscellaneous Commercial Services
+EDIP,Finance,Real Estate Development
+EFOR,Consumer Non-Durables,Food: Major Diversified
+EGEEN,Producer Manufacturing,Auto Parts: OEM
+EGEGY,Finance,Real Estate Development
+EGEPO,Health Services,Hospital/Nursing Management
+EGGUB,Process Industries,Chemicals: Agricultural
+EGPRO,Process Industries,Industrial Specialties
+EGSER,Producer Manufacturing,Building Products
+EKDMR,Non-Energy Minerals,Steel
+EKGYO,Finance,Real Estate Investment Trusts
+EKIM,Finance,Finance/Rental/Leasing
+EKIZ,Process Industries,Agricultural Commodities/Milling
+EKOS,Producer Manufacturing,Electrical Products
+EKSUN,Process Industries,Agricultural Commodities/Milling
+ELITE,Consumer Non-Durables,Food: Specialty/Candy
+EMKEL,Producer Manufacturing,Industrial Machinery
+EMNIS,Process Industries,Containers/Packaging
+EMPAE,Electronic Technology,Electronic Production Equipment
+ENDAE,Finance,Financial Conglomerates
+ENERY,Utilities,Gas Distributors
+ENJSA,Utilities,Electric Utilities
+ENKAI,Industrial Services,Engineering & Construction
+ENPRA,Finance,Regional Banks
+ENSRI,Consumer Non-Durables,Consumer Sundries
+ENTRA,Utilities,Alternative Power Generation
+EPLAS,Producer Manufacturing,Miscellaneous Manufacturing
+ERBOS,Non-Energy Minerals,Steel
+ERCB,Non-Energy Minerals,Steel
+EREGL,Non-Energy Minerals,Steel
+ERSU,Consumer Non-Durables,Beverages: Non-Alcoholic
+ESCAR,Finance,Finance/Rental/Leasing
+ESCOM,Electronic Technology,Computer Processing Hardware
+ESEN,Utilities,Electric Utilities
+ETILR,Consumer Services,Restaurants
+ETYAT,Finance,Investment Managers
+EUHOL,Finance,Investment Banks/Brokers
+EUKYO,Finance,Investment Banks/Brokers
+EUPWR,Producer Manufacturing,Electrical Products
+EUREN,Producer Manufacturing,Building Products
+EUYO,Finance,Investment Banks/Brokers
+EYGYO,Finance,Real Estate Development
+FADE,Consumer Non-Durables,Food: Major Diversified
+FENER,Consumer Services,Movies/Entertainment
+FLAP,Consumer Services,Other Consumer Services
+FMIZP,Producer Manufacturing,Auto Parts: OEM
+FONET,Technology Services,Packaged Software
+FORMT,Non-Energy Minerals,Forest Products
+FORTE,Technology Services,Packaged Software
+FRIGO,Consumer Non-Durables,Food: Specialty/Candy
+FRMPL,Producer Manufacturing,Miscellaneous Manufacturing
+FROTO,Consumer Durables,Motor Vehicles
+FZLGY,Consumer Durables,Homebuilding
+GARAN,Finance,Major Banks
+GARFA,Finance,Finance/Rental/Leasing
+GATEG,Commercial Services,Miscellaneous Commercial Services
+GEDIK,Finance,Investment Banks/Brokers
+GEDZA,Process Industries,Industrial Specialties
+GENIL,Health Technology,Pharmaceuticals: Major
+GENKM,Process Industries,Chemicals: Specialty
+GENTS,Producer Manufacturing,Office Equipment/Supplies
+GEREL,Producer Manufacturing,Electrical Products
+GESAN,Electronic Technology,Electronic Equipment/Instruments
+GIPTA,Producer Manufacturing,Office Equipment/Supplies
+GLBMD,Finance,Investment Banks/Brokers
+GLCVY,Finance,Financial Conglomerates
+GLRMK,Industrial Services,Engineering & Construction
+GLRYH,Finance,Investment Managers
+GLYHO,Finance,Investment Banks/Brokers
+GMTAS,Retail Trade,Food Retail
+GOKNR,Consumer Non-Durables,Food: Specialty/Candy
+GOLDA,Consumer Non-Durables,Food: Specialty/Candy
+GOLTS,Non-Energy Minerals,Construction Materials
+GOODY,Consumer Durables,Automotive Aftermarket
+GOZDE,Finance,Investment Banks/Brokers
+GRNYO,Finance,Investment Managers
+GRSEL,Consumer Services,Other Consumer Services
+GRTHO,Distribution Services,Wholesale Distributors
+GSDDE,Transportation,Marine Shipping
+GSDHO,Transportation,Marine Shipping
+GSRAY,Consumer Services,Movies/Entertainment
+GUBRF,Process Industries,Chemicals: Specialty
+GUNDG,Consumer Non-Durables,Food: Meat/Fish/Dairy
+GWIND,Utilities,Alternative Power Generation
+GZNMI,Consumer Services,Other Consumer Services
+HALKB,Finance,Major Banks
+HATEK,Process Industries,Textiles
+HATSN,Producer Manufacturing,Trucks/Construction/Farm Machinery
+HDFGS,Finance,Investment Managers
+HEDEF,Finance,Financial Conglomerates
+HEKTS,Process Industries,Chemicals: Major Diversified
+HKTM,Producer Manufacturing,Industrial Machinery
+HLGYO,Finance,Real Estate Investment Trusts
+HOROZ,Transportation,Air Freight/Couriers
+HRKET,Transportation,Trucking
+HTTBT,Technology Services,Packaged Software
+HUBVC,Finance,Investment Managers
+HUNER,Utilities,Alternative Power Generation
+HURGZ,Consumer Services,Publishing: Newspapers
+ICBCT,Finance,Major Banks
+ICUGS,Finance,Investment Managers
+IDGYO,Finance,Real Estate Investment Trusts
+IEYHO,Process Industries,Containers/Packaging
+IHAAS,Commercial Services,Miscellaneous Commercial Services
+IHEVA,Consumer Durables,Electronics/Appliances
+IHGZT,Consumer Services,Publishing: Newspapers
+IHLAS,Finance,Real Estate Development
+IHLGM,Finance,Real Estate Development
+IHYAY,Consumer Services,Media Conglomerates
+IMASM,Producer Manufacturing,Industrial Machinery
+INDES,Distribution Services,Electronics Distributors
+INFO,Finance,Investment Banks/Brokers
+INGRM,Distribution Services,Electronics Distributors
+INTEK,Process Industries,Industrial Specialties
+INTEM,Producer Manufacturing,Building Products
+INTET,Electronic Technology,Electronic Production Equipment
+INVEO,Finance,Investment Managers
+INVES,Finance,Financial Conglomerates
+ISBIR,Process Industries,Textiles
+ISBTR,Finance,Major Banks
+ISCTR,Finance,Major Banks
+ISDMR,Non-Energy Minerals,Steel
+ISFIN,Finance,Finance/Rental/Leasing
+ISGYO,Finance,Real Estate Investment Trusts
+ISKPL,Producer Manufacturing,Miscellaneous Manufacturing
+ISMEN,Finance,Investment Banks/Brokers
+ISSEN,Process Industries,Textiles
+ISVEA,Producer Manufacturing,Building Products
+IZENR,Utilities,Alternative Power Generation
+IZFAS,Producer Manufacturing,Miscellaneous Manufacturing
+IZINV,Consumer Non-Durables,Food: Meat/Fish/Dairy
+IZMDC,Non-Energy Minerals,Steel
+JANTS,Producer Manufacturing,Auto Parts: OEM
+KAPLM,Process Industries,Containers/Packaging
+KARCL,Non-Energy Minerals,Steel
+KAREL,Electronic Technology,Telecommunications Equipment
+KARSN,Producer Manufacturing,Trucks/Construction/Farm Machinery
+KARTN,Process Industries,Containers/Packaging
+KATMR,Producer Manufacturing,Trucks/Construction/Farm Machinery
+KAYSE,Health Technology,Biotechnology
+KBORU,Producer Manufacturing,Miscellaneous Manufacturing
+KCAER,Non-Energy Minerals,Steel
+KCHOL,Energy Minerals,Oil Refining/Marketing
+KENT,Consumer Non-Durables,Food: Specialty/Candy
+KERVN,Consumer Services,Hotels/Resorts/Cruise lines
+KFEIN,Technology Services,Packaged Software
+KGYO,Finance,Real Estate Development
+KIMMR,Retail Trade,Food Retail
+KLGYO,Finance,Real Estate Investment Trusts
+KLKIM,Process Industries,Chemicals: Major Diversified
+KLMSN,Producer Manufacturing,Industrial Machinery
+KLNMA,Finance,Investment Banks/Brokers
+KLRHO,Consumer Non-Durables,Food: Major Diversified
+KLSER,Producer Manufacturing,Building Products
+KLSYN,Consumer Durables,Home Furnishings
+KLYPV,Producer Manufacturing,Electrical Products
+KMPUR,Producer Manufacturing,Industrial Conglomerates
+KNFRT,Consumer Non-Durables,Food: Specialty/Candy
+KOCMT,Non-Energy Minerals,Steel
+KONKA,Process Industries,Containers/Packaging
+KONTR,Utilities,Electric Utilities
+KONYA,Non-Energy Minerals,Construction Materials
+KOPOL,Process Industries,Textiles
+KORDS,Process Industries,Textiles
+KOTON,Consumer Non-Durables,Apparel/Footwear
+KPEKS,Process Industries,Industrial Specialties
+KRDMA,Non-Energy Minerals,Steel
+KRDMB,Non-Energy Minerals,Steel
+KRDMD,Non-Energy Minerals,Steel
+KRGYO,Finance,Real Estate Investment Trusts
+KRONT,Communications,Major Telecommunications
+KRPLS,Consumer Non-Durables,Household/Personal Care
+KRSTL,Consumer Non-Durables,Beverages: Non-Alcoholic
+KRTEK,Process Industries,Textiles
+KRVGD,Consumer Non-Durables,Food: Specialty/Candy
+KSTUR,Consumer Services,Hotels/Resorts/Cruise lines
+KTLEV,Finance,Finance/Rental/Leasing
+KTSKR,Process Industries,Agricultural Commodities/Milling
+KUTPO,Consumer Durables,Home Furnishings
+KUVVA,Consumer Durables,Other Consumer Specialties
+KUYAS,Finance,Real Estate Development
+KZBGY,Finance,Real Estate Investment Trusts
+KZGYO,Finance,Real Estate Investment Trusts
+LIDER,Finance,Finance/Rental/Leasing
+LIDFA,Finance,Finance/Rental/Leasing
+LILAK,Consumer Non-Durables,Household/Personal Care
+LINK,Technology Services,Information Technology Services
+LKMNH,Health Services,Medical/Nursing Services
+LMKDC,Non-Energy Minerals,Construction Materials
+LOGO,Technology Services,Information Technology Services
+LRSHO,Consumer Non-Durables,Food: Major Diversified
+LUKSK,Process Industries,Agricultural Commodities/Milling
+LXGYO,Finance,Real Estate Investment Trusts
+LYDHO,Utilities,Alternative Power Generation
+LYDYE,Consumer Non-Durables,Food: Specialty/Candy
+MAALT,Consumer Services,Hotels/Resorts/Cruise lines
+MACKO,Commercial Services,Advertising/Marketing Services
+MAGEN,Utilities,Alternative Power Generation
+MAKIM,Electronic Technology,Computer Communications
+MAKTK,Producer Manufacturing,Industrial Machinery
+MANAS,Producer Manufacturing,Industrial Machinery
+MARBL,Non-Energy Minerals,Construction Materials
+MARMR,Finance,Real Estate Development
+MARTI,Consumer Services,Hotels/Resorts/Cruise lines
+MASFN,Industrial Services,Engineering & Construction
+MAVI,Consumer Non-Durables,Apparel/Footwear
+MCARD,Commercial Services,Miscellaneous Commercial Services
+MEDTR,Health Technology,Medical Specialties
+MEGAP,Process Industries,Textiles
+MEGMT,Non-Energy Minerals,Other Metals/Minerals
+MEKAG,Producer Manufacturing,Industrial Machinery
+MEPET,Retail Trade,Specialty Stores
+MERCN,Process Industries,Industrial Specialties
+MERIT,Consumer Services,Hotels/Resorts/Cruise lines
+MERKO,Consumer Non-Durables,Food: Specialty/Candy
+METEN,Utilities,Alternative Power Generation
+METRO,Consumer Non-Durables,Food: Meat/Fish/Dairy
+MEYSU,Consumer Non-Durables,Food: Major Diversified
+MGROS,Retail Trade,Food Retail
+MHRGY,Finance,Real Estate Development
+MIATK,Technology Services,Information Technology Services
+MMCAS,Transportation,Air Freight/Couriers
+MNDRS,Consumer Non-Durables,Apparel/Footwear
+MNDTR,Process Industries,Containers/Packaging
+MOBTL,Distribution Services,Electronics Distributors
+MOGAN,Utilities,Alternative Power Generation
+MOPAS,Retail Trade,Department Stores
+MPARK,Health Services,Hospital/Nursing Management
+MRGYO,Finance,Real Estate Investment Trusts
+MRSHL,Process Industries,Industrial Specialties
+MSGYO,Finance,Real Estate Development
+MTRKS,Technology Services,Data Processing Services
+MTRYO,Miscellaneous,Investment Trusts/Mutual Funds
+MZHLD,Producer Manufacturing,Miscellaneous Manufacturing
+NATEN,Industrial Services,Engineering & Construction
+NETAS,Technology Services,Information Technology Services
+NETCD,Technology Services,Packaged Software
+NETGL,Producer Manufacturing,Miscellaneous Manufacturing
+NIBAS,Industrial Services,Engineering & Construction
+NTGAZ,Utilities,Gas Distributors
+NTHOL,Consumer Services,Hotels/Resorts/Cruise lines
+NUGYO,Finance,Real Estate Investment Trusts
+NUHCM,Non-Energy Minerals,Construction Materials
+OBAMS,Consumer Non-Durables,Food: Specialty/Candy
+OBASE,Technology Services,Packaged Software
+ODAS,Utilities,Electric Utilities
+ODINE,Technology Services,Packaged Software
+OFSYM,Process Industries,Agricultural Commodities/Milling
+ONCSM,Health Technology,Pharmaceuticals: Major
+ONRYT,Electronic Technology,Computer Communications
+ORCAY,Consumer Non-Durables,Food: Major Diversified
+ORGE,Industrial Services,Engineering & Construction
+ORMA,Non-Energy Minerals,Forest Products
+ORZAX,Health Technology,Pharmaceuticals: Other
+OSMEN,Finance,Investment Managers
+OSTIM,Miscellaneous,Investment Trusts/Mutual Funds
+OTKAR,Consumer Durables,Motor Vehicles
+OTTO,Process Industries,Agricultural Commodities/Milling
+OYAKC,Non-Energy Minerals,Construction Materials
+OYAYO,Finance,Investment Managers
+OYLUM,Consumer Non-Durables,Food: Specialty/Candy
+OYYAT,Finance,Financial Conglomerates
+OZATD,Producer Manufacturing,Trucks/Construction/Farm Machinery
+OZGYO,Finance,Real Estate Investment Trusts
+OZKGY,Finance,Real Estate Investment Trusts
+OZRDN,Process Industries,Containers/Packaging
+OZSUB,Process Industries,Agricultural Commodities/Milling
+OZYSR,Producer Manufacturing,Metal Fabrication
+PAGYO,Finance,Real Estate Investment Trusts
+PAHOL,Miscellaneous,Miscellaneous
+PAMEL,Utilities,Electric Utilities
+PAPIL,Electronic Technology,Electronic Equipment/Instruments
+PARSN,Producer Manufacturing,Auto Parts: OEM
+PASEU,Transportation,Railroads
+PATEK,Technology Services,Information Technology Services
+PCILT,Commercial Services,Advertising/Marketing Services
+PEKGY,Finance,Real Estate Investment Trusts
+PENGD,Consumer Non-Durables,Food: Specialty/Candy
+PENTA,Distribution Services,Electronics Distributors
+PETKM,Process Industries,Chemicals: Specialty
+PETUN,Consumer Non-Durables,Food: Meat/Fish/Dairy
+PGSUS,Transportation,Airlines
+PINSU,Consumer Non-Durables,Beverages: Non-Alcoholic
+PKART,Commercial Services,Commercial Printing/Forms
+PKENT,Consumer Services,Hotels/Resorts/Cruise lines
+PLTUR,Transportation,Other Transportation
+PNLSN,Non-Energy Minerals,Construction Materials
+PNSUT,Consumer Non-Durables,Food: Meat/Fish/Dairy
+POLHO,Process Industries,Industrial Specialties
+POLTK,Process Industries,Chemicals: Specialty
+PRDGS,Finance,Investment Managers
+PRKAB,Producer Manufacturing,Electrical Products
+PRKME,Non-Energy Minerals,Other Metals/Minerals
+PRZMA,Commercial Services,Commercial Printing/Forms
+PSDTC,Process Industries,Textiles
+PSGYO,Finance,Real Estate Investment Trusts
+QNBFK,Finance,Finance/Rental/Leasing
+QNBTR,Finance,Major Banks
+QUAGR,Non-Energy Minerals,Construction Materials
+QUICK,Finance,Multi-Line Insurance
+RALYH,Industrial Services,Engineering & Construction
+RAYSG,Finance,Multi-Line Insurance
+REEDR,Technology Services,Information Technology Services
+RGYAS,Finance,Real Estate Development
+RNPOL,Producer Manufacturing,Miscellaneous Manufacturing
+RODRG,Consumer Non-Durables,Apparel/Footwear
+RTALB,Health Technology,Medical Specialties
+RUBNS,Process Industries,Textiles
+RUZYE,Process Industries,Agricultural Commodities/Milling
+RYGYO,Finance,Real Estate Investment Trusts
+RYSAS,Transportation,Air Freight/Couriers
+SAFKR,Producer Manufacturing,Industrial Machinery
+SAHOL,Finance,Regional Banks
+SAMAT,Commercial Services,Commercial Printing/Forms
+SANEL,Producer Manufacturing,Electrical Products
+SANFM,Process Industries,Industrial Specialties
+SANKO,Process Industries,Textiles
+SARAE,Producer Manufacturing,Electrical Products
+SARKY,Producer Manufacturing,Electrical Products
+SASA,Process Industries,Textiles
+SAYAS,Producer Manufacturing,Electrical Products
+SDTTR,Electronic Technology,Aerospace & Defense
+SEGMN,Consumer Non-Durables,Food: Specialty/Candy
+SEGYO,Finance,Real Estate Investment Trusts
+SEKFK,Finance,Finance/Rental/Leasing
+SEKUR,Process Industries,Containers/Packaging
+SELEC,Distribution Services,Medical Distributors
+SELVA,Consumer Non-Durables,Food: Specialty/Candy
+SERNT,Producer Manufacturing,Building Products
+SEYKM,Health Technology,Medical Specialties
+SILVR,Producer Manufacturing,Building Products
+SISE,Consumer Durables,Home Furnishings
+SKBNK,Finance,Regional Banks
+SKTAS,Process Industries,Textiles
+SKYLP,Commercial Services,Miscellaneous Commercial Services
+SKYMD,Finance,Investment Banks/Brokers
+SMART,Technology Services,Packaged Software
+SMRTG,Electronic Technology,Semiconductors
+SMRVA,Commercial Services,Miscellaneous Commercial Services
+SNGYO,Finance,Real Estate Investment Trusts
+SNICA,Producer Manufacturing,Industrial Machinery
+SNPAM,Process Industries,Textiles
+SODSN,Process Industries,Chemicals: Specialty
+SOHOE,Utilities,Alternative Power Generation
+SOKE,Process Industries,Agricultural Commodities/Milling
+SOKM,Retail Trade,Food Retail
+SONME,Process Industries,Textiles
+SRVGY,Finance,Real Estate Investment Trusts
+SSAAT,Consumer Durables,Other Consumer Specialties
+SUMAS,Process Industries,Containers/Packaging
+SUNTK,Consumer Non-Durables,Apparel/Footwear
+SURGY,Finance,Real Estate Investment Trusts
+SUWEN,Retail Trade,Internet Retail
+SVGYO,Finance,Real Estate Development
+TABGD,Consumer Services,Restaurants
+TARKM,Process Industries,Chemicals: Agricultural
+TATEN,Utilities,Alternative Power Generation
+TATGD,Consumer Non-Durables,Food: Specialty/Candy
+TAVHL,Transportation,Other Transportation
+TBORG,Consumer Non-Durables,Beverages: Alcoholic
+TCELL,Communications,Wireless Telecommunications
+TCKRC,Producer Manufacturing,Metal Fabrication
+TDGYO,Finance,Real Estate Investment Trusts
+TEHOL,Finance,Real Estate Investment Trusts
+TEKTU,Consumer Services,Hotels/Resorts/Cruise lines
+TEZOL,Consumer Non-Durables,Household/Personal Care
+TGSAS,Distribution Services,Wholesale Distributors
+THYAO,Transportation,Airlines
+TKFEN,Industrial Services,Engineering & Construction
+TKNKA,Producer Manufacturing,Miscellaneous Manufacturing
+TKNSA,Retail Trade,Electronics/Appliance Stores
+TLMAN,Transportation,Marine Shipping
+TMPOL,Process Industries,Chemicals: Specialty
+TMSN,Producer Manufacturing,Trucks/Construction/Farm Machinery
+TNZTP,Health Services,Medical/Nursing Services
+TOASO,Consumer Durables,Motor Vehicles
+TRALT,Non-Energy Minerals,Precious Metals
+TRCAS,Utilities,Electric Utilities
+TRENJ,Energy Minerals,Integrated Oil
+TRGYO,Finance,Real Estate Investment Trusts
+TRILC,Health Technology,Pharmaceuticals: Major
+TRMET,Non-Energy Minerals,Precious Metals
+TSGYO,Finance,Real Estate Investment Trusts
+TSKB,Finance,Investment Banks/Brokers
+TSPOR,Consumer Services,Movies/Entertainment
+TTKOM,Communications,Major Telecommunications
+TTRAK,Producer Manufacturing,Trucks/Construction/Farm Machinery
+TUCLK,Non-Energy Minerals,Aluminum
+TUKAS,Consumer Non-Durables,Food: Specialty/Candy
+TUPRS,Energy Minerals,Oil Refining/Marketing
+TUREX,Finance,Finance/Rental/Leasing
+TURGG,Finance,Real Estate Development
+TURSG,Finance,Multi-Line Insurance
+UCAYM,Industrial Services,Engineering & Construction
+UFUK,Finance,Finance/Rental/Leasing
+ULAS,Consumer Services,Hotels/Resorts/Cruise lines
+ULKER,Consumer Non-Durables,Food: Specialty/Candy
+ULUFA,Finance,Finance/Rental/Leasing
+ULUSE,Producer Manufacturing,Electrical Products
+ULUUN,Process Industries,Agricultural Commodities/Milling
+UNLU,Finance,Investment Managers
+USAK,Producer Manufacturing,Building Products
+USHOL,Distribution Services,Wholesale Distributors
+VAKBN,Finance,Major Banks
+VAKFA,Finance,Finance/Rental/Leasing
+VAKFN,Finance,Finance/Rental/Leasing
+VAKKO,Consumer Non-Durables,Apparel/Footwear
+VANGD,Distribution Services,Food Distributors
+VBTYZ,Technology Services,Packaged Software
+VERUS,Finance,Investment Managers
+VESBE,Consumer Durables,Electronics/Appliances
+VESTL,Consumer Durables,Electronics/Appliances
+VEYAS,Utilities,Electric Utilities
+VKFYO,Finance,Investment Managers
+VKGYO,Finance,Real Estate Investment Trusts
+VKING,Consumer Non-Durables,Household/Personal Care
+VRGYO,Finance,Real Estate Development
+VSNMD,Non-Energy Minerals,Construction Materials
+YAPRK,Process Industries,Agricultural Commodities/Milling
+YATAS,Distribution Services,Wholesale Distributors
+YAYLA,Industrial Services,Engineering & Construction
+YBTAS,Non-Energy Minerals,Construction Materials
+YEOTK,Utilities,Alternative Power Generation
+YESIL,Miscellaneous,Investment Trusts/Mutual Funds
+YGGYO,Finance,Real Estate Investment Trusts
+YIGIT,Producer Manufacturing,Electrical Products
+YKBNK,Finance,Major Banks
+YKSLN,Distribution Services,Wholesale Distributors
+YONGA,Consumer Durables,Home Furnishings
+YUNSA,Process Industries,Textiles
+YYAPI,Industrial Services,Engineering & Construction
+YYLGD,Process Industries,Agricultural Commodities/Milling
+ZEDUR,Consumer Services,Other Consumer Services
+ZERGY,Finance,Real Estate Development
+ZGYO,Finance,Real Estate Development
+ZOREN,Utilities,Electric Utilities
+ZRGYO,Finance,Real Estate Investment Trusts
