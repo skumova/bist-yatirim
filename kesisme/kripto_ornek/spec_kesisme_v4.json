@@ -1,0 +1,17 @@
+{
+ "surum": "KESISME-12S-v4",
+ "tarih": "2026-12-25",
+ "onay": "Sertan 25.12.2026: en dogru sekli bul, taramayi ona gore revize et",
+ "kural": {
+  "dilim": "12h",
+  "etiket": "turuncu (linreg high/low 300), gosterge oturmus (ilk 10 mum haric)",
+  "giris": "turuncudan sonraki 30 mumda, yeni yesil gelmeden, SMA20 ustunde ilk kapanis (turuncu mumu dahil)",
+  "hacim": "20 mum ortalamasi gunluk < 2 milyon $",
+  "ele": "turuncu yeni bir buyuk mumla gelmisse (yeni_mum)"
+ },
+ "islem": "sonraki mum acilisi; stop 3xATR14 (%5-%25); hedef 1R yarisi, stop girise; kalan 3ATR izleyen stop; en cok 90 mum; yon basina %0,25",
+ "kontrol": "ayni an, hacmi en yakin 5 coin",
+ "gecmis": "269 islem, kazanan %70, net %5,18, benzer coin %1,17, t 2,7; 5 yilin 5'inde arti. SONRADAN secildi: 70 hucre icinden sansla bu kadar iyi cikma olasiligi ~%21 -> kanit degil",
+ "kapi_ileri": "kilit_ms sonrasi sinyaller: n>=30, net>0, fark>0, t>=2,0 -> AL listesine girebilir; o zamana kadar IZLE",
+ "kilit_ms": 1798186326980
+}

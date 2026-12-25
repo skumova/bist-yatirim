@@ -1,0 +1,9 @@
+{"surum":"KESISME-HARITA-v3","tarih":"2026-12-25","sonuc_gorulmeden_yazildi":true,"onay":"Sertan 25.12.2026 10:56: hangi dilimde/hangi sartta basarili, nerede yaniliyor; tum spot USDT; taramayi buna gore revize et",
+"formul":"KESISME: acik kaynak LRC_SH (linreg high/low 300; crossover=turuncu, crossunder=yesil). TSI: cift EMA(9,3) momentum + linreg 10 (INIT 0,2678 birebir)",
+"dilimler":["1h","2h","3h","4h","6h","8h","12h","1d","3d"],"veri":"1h 2022-01'den, 1d 2020-01'den, digerleri bunlardan toplanir; delist dahil",
+"giris":{"T0":"turuncu kapanisi","T1":"turuncudan sonra 30 mumda SMA20 ustunde ilk kapanis","T2":"silkeleme: turuncudan sonra 30 mumda dip turuncu mumunun dibinin altina iner, sonra turuncu kapanisinin ustunde kapanir","Y0":"yesil kapanisi"},
+"islem":"v2 ile ayni","kontrol":"ayni dilim, ayni an, hacmi en yakin 5 coin",
+"yeni_kosullar":"baska dilimde 7 gunde turuncu, 4 SAR birlesmesi, LRC alt/ust bant disi, eski pump buyuklugu, dogru TSI",
+"dogrulanmis_etki":"T0'da kosul: iki donemde (ilk %60/son %40) ayni yon, |t|>=2, dilim bandi icinde BH q<0,10",
+"ogrenme":"bant bazinda (kisa 1-3h, orta 4-12h, uzun 1-3d) havuz, R birimi, v2'nin yuruyen sinavi; kapi: n>=60, net>0, fark>0, t>=2,4, iki yarida net>0",
+"karar":"kapiyi gecen bant yoksa AL yok; tarama yalniz dogrulanmis bozan kosullari isaretler. Gecse bile canli defterde 30 sinyal gerekir"}
