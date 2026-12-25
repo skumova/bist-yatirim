@@ -1,2 +1,3 @@
-tarih,durum,n_kriter,skor_t_sinav,ust_dilim_net,perm_p,canli_ort,kriterler
-2026-12-22,AKTİF,10,4.897098616555098,0.008355638691368543,0.005988023952095809,,hacim_soku- piyango+ dusuk_beta+ atr_yuzde- ucuzluk- illikidite- cmf_20+ ozgun_vol+ dusuk_vol+ zirveye_yakin+
+tarih,durum,n_kriter,skor_t_sinav,ust_dilim_net,perm_p,canli_ort,kriterler,ml_ust_dilim,ml_t
+2026-12-22,AKTİF,10,4.897098616555098,0.008355638691368543,0.005988023952095809,,hacim_soku- piyango+ dusuk_beta+ atr_yuzde- ucuzluk- illikidite- cmf_20+ ozgun_vol+ dusuk_vol+ zirveye_yakin+,,
+2026-12-25,AKTİF,22,4.155474140240659,0.010043033516339868,0.007984031936127744,,ceyrek_kar_ivme+ cmf_20+ hacim_soku- ozkaynak_karlilik+ dusuk_beta+ atr_yuzde- piyango+ satis_piyasa+ zirveye_yakin+ ucuzluk- ciro_trend- brut_marj+ mom_6_1+ defter_piyasa+ ozgun_vol+ marj_iyilesme+ mom_12_1+ kar_buyume+ sektor_ici_ucuzluk+ dusuk_vol+ illikidite- kazanc_getirisi+,0.006690036634244749,5.03997380507159

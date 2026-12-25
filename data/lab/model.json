@@ -1,220 +1,372 @@
 {
- "tarih": "2026-12-22 18:56",
+ "tarih": "2026-12-25 15:58",
  "ogren": [
-  "2023-01-18",
-  "2025-05-06"
+  "2023-01-23",
+  "2025-05-09"
  ],
  "sinav": [
-  "2025-05-21",
-  "2026-11-24"
+  "2025-05-26",
+  "2026-11-27"
  ],
- "n_hisse": 536,
+ "n_hisse": 534,
  "isaret": {
+  "ceyrek_kar_ivme": 1,
+  "cmf_20": 1,
   "hacim_soku": -1,
-  "piyango": 1,
+  "ozkaynak_karlilik": 1,
   "dusuk_beta": 1,
   "atr_yuzde": -1,
+  "piyango": 1,
+  "satis_piyasa": 1,
+  "zirveye_yakin": 1,
   "ucuzluk": -1,
-  "illikidite": -1,
-  "cmf_20": 1,
+  "ciro_trend": -1,
+  "brut_marj": 1,
+  "mom_6_1": 1,
+  "defter_piyasa": 1,
   "ozgun_vol": 1,
+  "marj_iyilesme": 1,
+  "mom_12_1": 1,
+  "kar_buyume": 1,
+  "sektor_ici_ucuzluk": 1,
   "dusuk_vol": 1,
-  "zirveye_yakin": 1
+  "illikidite": -1,
+  "kazanc_getirisi": 1
  },
  "durum": "AKTİF",
  "ozellik_tablosu": [
   {
    "ozellik": "mom_12_1",
-   "IC_ogren": 0.0176,
-   "t_ogren": 1.2505,
-   "IC_sinav": 0.0392,
-   "t_sinav": 1.8092,
-   "secildi": ""
+   "IC_ogren": 0.0313,
+   "t_ogren": 2.2709,
+   "IC_sinav": 0.0355,
+   "t_sinav": 1.647,
+   "secildi": "+"
   },
   {
    "ozellik": "mom_6_1",
-   "IC_ogren": 0.0299,
-   "t_ogren": 1.7739,
-   "IC_sinav": 0.0366,
-   "t_sinav": 1.7462,
-   "secildi": ""
+   "IC_ogren": 0.0344,
+   "t_ogren": 2.5901,
+   "IC_sinav": 0.018,
+   "t_sinav": 0.7012,
+   "secildi": "+"
   },
   {
    "ozellik": "mom_3",
-   "IC_ogren": -0.0087,
-   "t_ogren": -0.4628,
-   "IC_sinav": 0.0511,
-   "t_sinav": 2.225,
+   "IC_ogren": 0.0022,
+   "t_ogren": 0.1174,
+   "IC_sinav": 0.0486,
+   "t_sinav": 1.731,
    "secildi": ""
   },
   {
    "ozellik": "donus_5",
-   "IC_ogren": 0.0248,
-   "t_ogren": 1.4678,
-   "IC_sinav": -0.0227,
-   "t_sinav": -1.1387,
+   "IC_ogren": 0.0055,
+   "t_ogren": 0.3256,
+   "IC_sinav": -0.0193,
+   "t_sinav": -0.8533,
    "secildi": ""
   },
   {
    "ozellik": "donus_21",
-   "IC_ogren": -0.0016,
-   "t_ogren": -0.0858,
-   "IC_sinav": -0.0388,
-   "t_sinav": -1.7654,
+   "IC_ogren": -0.0116,
+   "t_ogren": -0.6534,
+   "IC_sinav": -0.0401,
+   "t_sinav": -1.4356,
    "secildi": ""
   },
   {
    "ozellik": "dusuk_vol",
-   "IC_ogren": 0.1039,
-   "t_ogren": 4.7916,
-   "IC_sinav": 0.0852,
-   "t_sinav": 3.0209,
+   "IC_ogren": 0.1058,
+   "t_ogren": 4.6795,
+   "IC_sinav": 0.0908,
+   "t_sinav": 2.9503,
    "secildi": "+"
   },
   {
    "ozellik": "dusuk_beta",
-   "IC_ogren": 0.0734,
-   "t_ogren": 3.3007,
-   "IC_sinav": 0.0563,
-   "t_sinav": 2.6608,
+   "IC_ogren": 0.0726,
+   "t_ogren": 3.6229,
+   "IC_sinav": 0.0566,
+   "t_sinav": 2.1786,
    "secildi": "+"
   },
   {
    "ozellik": "ozgun_vol",
-   "IC_ogren": 0.0881,
-   "t_ogren": 4.2867,
-   "IC_sinav": 0.0758,
-   "t_sinav": 2.6512,
+   "IC_ogren": 0.0887,
+   "t_ogren": 4.2714,
+   "IC_sinav": 0.0795,
+   "t_sinav": 2.6357,
    "secildi": "+"
   },
   {
    "ozellik": "carpiklik",
-   "IC_ogren": -0.0254,
-   "t_ogren": -1.7428,
-   "IC_sinav": -0.022,
-   "t_sinav": -1.3218,
+   "IC_ogren": -0.0218,
+   "t_ogren": -1.8345,
+   "IC_sinav": -0.0162,
+   "t_sinav": -1.0148,
    "secildi": ""
   },
   {
    "ozellik": "piyango",
-   "IC_ogren": 0.0733,
-   "t_ogren": 4.2656,
-   "IC_sinav": 0.0813,
-   "t_sinav": 3.8913,
+   "IC_ogren": 0.0611,
+   "t_ogren": 3.3704,
+   "IC_sinav": 0.0845,
+   "t_sinav": 4.2422,
    "secildi": "+"
   },
   {
    "ozellik": "zirveye_yakin",
-   "IC_ogren": 0.0706,
-   "t_ogren": 3.3191,
-   "IC_sinav": 0.1042,
-   "t_sinav": 4.0748,
+   "IC_ogren": 0.0835,
+   "t_ogren": 4.0465,
+   "IC_sinav": 0.095,
+   "t_sinav": 3.1509,
    "secildi": "+"
   },
   {
    "ozellik": "dibe_uzak",
-   "IC_ogren": 0.001,
-   "t_ogren": 0.056,
-   "IC_sinav": 0.0196,
-   "t_sinav": 0.8684,
+   "IC_ogren": 0.0091,
+   "t_ogren": 0.5806,
+   "IC_sinav": 0.0128,
+   "t_sinav": 0.4743,
    "secildi": ""
   },
   {
    "ozellik": "illikidite",
-   "IC_ogren": -0.0452,
-   "t_ogren": -2.5688,
-   "IC_sinav": -0.0889,
-   "t_sinav": -3.5863,
+   "IC_ogren": -0.0499,
+   "t_ogren": -2.5099,
+   "IC_sinav": -0.0899,
+   "t_sinav": -3.2106,
    "secildi": "−"
   },
   {
    "ozellik": "hacim_soku",
-   "IC_ogren": -0.049,
-   "t_ogren": -3.1411,
-   "IC_sinav": -0.0653,
-   "t_sinav": -3.8487,
+   "IC_ogren": -0.0747,
+   "t_ogren": -5.7901,
+   "IC_sinav": -0.0516,
+   "t_sinav": -2.8088,
    "secildi": "−"
   },
   {
    "ozellik": "ciro_trend",
-   "IC_ogren": -0.0311,
-   "t_ogren": -1.8556,
-   "IC_sinav": -0.0066,
-   "t_sinav": -0.334,
-   "secildi": ""
+   "IC_ogren": -0.0291,
+   "t_ogren": -1.9188,
+   "IC_sinav": -0.0029,
+   "t_sinav": -0.136,
+   "secildi": "−"
   },
   {
    "ozellik": "rsi_14",
-   "IC_ogren": -0.0032,
-   "t_ogren": -0.1567,
-   "IC_sinav": 0.0431,
-   "t_sinav": 2.0443,
+   "IC_ogren": 0.0059,
+   "t_ogren": 0.3038,
+   "IC_sinav": 0.0383,
+   "t_sinav": 1.4678,
    "secildi": ""
   },
   {
    "ozellik": "cmf_20",
-   "IC_ogren": 0.0454,
-   "t_ogren": 2.3732,
-   "IC_sinav": 0.0463,
-   "t_sinav": 2.7146,
+   "IC_ogren": 0.0504,
+   "t_ogren": 2.9384,
+   "IC_sinav": 0.05,
+   "t_sinav": 2.2749,
    "secildi": "+"
   },
   {
    "ozellik": "ucuzluk",
-   "IC_ogren": -0.0454,
-   "t_ogren": -2.1054,
-   "IC_sinav": -0.0781,
-   "t_sinav": -3.2002,
+   "IC_ogren": -0.0555,
+   "t_ogren": -2.8072,
+   "IC_sinav": -0.069,
+   "t_sinav": -2.3696,
    "secildi": "−"
   },
   {
    "ozellik": "trend_200",
-   "IC_ogren": 0.0191,
-   "t_ogren": 0.9683,
-   "IC_sinav": 0.0708,
-   "t_sinav": 2.8468,
+   "IC_ogren": 0.0294,
+   "t_ogren": 1.6088,
+   "IC_sinav": 0.0633,
+   "t_sinav": 2.0839,
    "secildi": ""
   },
   {
    "ozellik": "atr_yuzde",
-   "IC_ogren": -0.0946,
-   "t_ogren": -4.3498,
-   "IC_sinav": -0.1097,
-   "t_sinav": -3.6657,
+   "IC_ogren": -0.1064,
+   "t_ogren": -4.8356,
+   "IC_sinav": -0.1129,
+   "t_sinav": -3.3279,
    "secildi": "−"
   },
   {
    "ozellik": "gun_ici_guc",
-   "IC_ogren": 0.0087,
-   "t_ogren": 0.4967,
-   "IC_sinav": 0.0325,
-   "t_sinav": 1.9207,
+   "IC_ogren": 0.0198,
+   "t_ogren": 1.275,
+   "IC_sinav": 0.0374,
+   "t_sinav": 2.0716,
    "secildi": ""
   },
   {
    "ozellik": "yukari_gun_orani",
-   "IC_ogren": 0.0278,
-   "t_ogren": 1.6198,
-   "IC_sinav": 0.0369,
-   "t_sinav": 2.231,
+   "IC_ogren": 0.0297,
+   "t_ogren": 1.8577,
+   "IC_sinav": 0.0448,
+   "t_sinav": 2.093,
    "secildi": ""
+  },
+  {
+   "ozellik": "kazanc_getirisi",
+   "IC_ogren": 0.0671,
+   "t_ogren": 4.3904,
+   "IC_sinav": 0.0665,
+   "t_sinav": 3.3995,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "defter_piyasa",
+   "IC_ogren": 0.0377,
+   "t_ogren": 2.5405,
+   "IC_sinav": 0.0104,
+   "t_sinav": 0.4234,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "satis_piyasa",
+   "IC_ogren": 0.0429,
+   "t_ogren": 2.3603,
+   "IC_sinav": 0.0036,
+   "t_sinav": 0.1456,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "ozkaynak_karlilik",
+   "IC_ogren": 0.0449,
+   "t_ogren": 2.9857,
+   "IC_sinav": 0.0574,
+   "t_sinav": 3.2394,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "kar_buyume",
+   "IC_ogren": 0.0456,
+   "t_ogren": 3.0274,
+   "IC_sinav": 0.0346,
+   "t_sinav": 2.5191,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "ceyrek_kar_ivme",
+   "IC_ogren": 0.0499,
+   "t_ogren": 4.2964,
+   "IC_sinav": 0.0385,
+   "t_sinav": 2.9995,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "satis_buyume",
+   "IC_ogren": 0.0172,
+   "t_ogren": 1.2749,
+   "IC_sinav": 0.0442,
+   "t_sinav": 3.3728,
+   "secildi": ""
+  },
+  {
+   "ozellik": "brut_marj",
+   "IC_ogren": 0.0302,
+   "t_ogren": 2.5103,
+   "IC_sinav": 0.0263,
+   "t_sinav": 1.9521,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "marj_iyilesme",
+   "IC_ogren": 0.0261,
+   "t_ogren": 2.075,
+   "IC_sinav": -0.0045,
+   "t_sinav": -0.3521,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "net_borc_ozkaynak",
+   "IC_ogren": 0.0103,
+   "t_ogren": 0.9084,
+   "IC_sinav": -0.0092,
+   "t_sinav": -0.6651,
+   "secildi": ""
+  },
+  {
+   "ozellik": "tahakkuk",
+   "IC_ogren": -0.0155,
+   "t_ogren": -1.3207,
+   "IC_sinav": -0.0073,
+   "t_sinav": -0.5624,
+   "secildi": ""
+  },
+  {
+   "ozellik": "sektor_mom_63",
+   "IC_ogren": 0.0001,
+   "t_ogren": 0.0065,
+   "IC_sinav": 0.0302,
+   "t_sinav": 1.9949,
+   "secildi": ""
+  },
+  {
+   "ozellik": "sektor_mom_126",
+   "IC_ogren": 0.0113,
+   "t_ogren": 0.8035,
+   "IC_sinav": 0.0175,
+   "t_sinav": 0.9183,
+   "secildi": ""
+  },
+  {
+   "ozellik": "sektor_ici_goreli",
+   "IC_ogren": 0.0044,
+   "t_ogren": 0.2537,
+   "IC_sinav": 0.0388,
+   "t_sinav": 1.4191,
+   "secildi": ""
+  },
+  {
+   "ozellik": "sektor_ici_ucuzluk",
+   "IC_ogren": 0.048,
+   "t_ogren": 3.8834,
+   "IC_sinav": 0.0578,
+   "t_sinav": 3.1711,
+   "secildi": "+"
   }
  ],
- "skor_IC_sinav": 0.1384143360834197,
- "skor_t_sinav": 4.897098616555098,
- "ust_dilim_net_fazla": 0.008355638691368543,
- "ust_dilim_t": 1.3918308714451604,
- "ust_dilim_isabet": 0.5128205128205128,
- "perm_p": 0.005988023952095809,
+ "skor_IC_sinav": 0.12664416595118758,
+ "skor_t_sinav": 4.155474140240659,
+ "ust_dilim_net_fazla": 0.010043033516339868,
+ "ust_dilim_t": 1.5224951664127266,
+ "ust_dilim_isabet": 0.5641025641025641,
+ "perm_p": 0.007984031936127744,
  "yillik": {
   "2025": {
    "n": 16,
-   "ort": 0.001524818679134897
+   "ort": 0.003058971851906449
   },
   "2026": {
    "n": 23,
-   "ort": 0.013107513482487598
+   "ort": 0.014901511195945724
   }
+ },
+ "ml": {
+  "IC": 0.13341742248840055,
+  "t": 5.03997380507159,
+  "ust_dilim": 0.006690036634244749,
+  "ust_dilim_t": 1.081061440562461,
+  "isabet": 0.5384615384615384,
+  "perm_p": 0.04318936877076412,
+  "n_tarih": 39,
+  "onem": {
+   "atr_yuzde": 0.011952587833043463,
+   "hacim_soku": 0.011412915194934925,
+   "zirveye_yakin": 0.010555491803563669,
+   "dusuk_beta": 0.010071283486893826,
+   "donus_5": 0.008532918049705204,
+   "kazanc_getirisi": 0.007552816660760057,
+   "ceyrek_kar_ivme": 0.0066987012907669214,
+   "dusuk_vol": 0.006245250103172895
+  },
+  "gecti": true
  },
  "canli": {}
 }
