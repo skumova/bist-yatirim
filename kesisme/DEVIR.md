@@ -1,4 +1,7 @@
 # BIST KESİŞME TARAMASI — devir notu (25.12.2026)
+
+> **KAPANDI (25.12.2026, Sertan):** KESİŞME BIST'te alım sinyali olarak kullanılmayacak, tarama kurulmadı. 966 turuncu bulundu, 832'si test edildi. Yeniden açmak için yeni spec ve Sertan'ın onayı gerekir. Aşağısı arşivdir.
+
 **Amaç (Sertan):** KESİŞME etiketinin BIST'te hangi zaman diliminde ve hangi şartlarda tuttuğunu, nerede yanıldığını bulmak; taramayı yalnız en iyi dilime göre yapıp en uygun hisseyi sade ve anlaşılır vermek. Bu sohbet yalnız BIST içindir; kripto kesişme taraması ayrı sohbette ve skumova/kripto-dalga-lab deposunda sürer, burada değiştirilmez.
 **Durum (25.12.2026):** Ölçüldü (spec_kesisme_bist_v1.json, hash 59f9d470a807; 623 hisse, 5 dilim). HİÇBİR dilim kapıyı geçmedi → spec gereği tarama KURULMADI, AL yok. Çalışma `kesisme-bist` dalında.
 - Etiket BIST'te çok seyrek: TL fiyat yükseldikçe mumlar büyür, fark sıfırın altına inmez. THYAO, ASELS, GARAN gibi büyüklerde indirilen geçmişte hiç turuncu yok.
@@ -35,8 +38,7 @@ ogren.py: formül, işlem kuralı, 37 şart, haftalık kümelenmiş t, yürüyen
 Hiçbir dilim geçmedi (t eşiği 2,7). Etiket artmadı, azaldı: 4s 175 yerine 71, günlük 25, haftalık 0. 4s + düşük ciro 24 işlem, net %+1,87, benzer hisse %−0,80, t 0,9. Kod: kesisme/arastir2.py.
 
 ## Sıradaki
-1. Formül günlükte doğrulandı; test yenilenmeyecek.
-2. KESİŞME BIST'te sinyal olarak kullanılmaz; istenirse 4s + düşük ciro yalnız kâğıt üzerinde izlenir (yeni spec + onay).
+Yok, konu kapandı.
 
 ## Kurallar
 Sertan'la sade Türkçe, kısa rapor; elenenler raporda görünmez. ELENENLER.md / elenenler.json'a bak, elenen tekrar denenmez. Sonucu gördükten sonra kural değiştirilmez; yeni fikir = yeni spec + onay. Canlı sınavı geçmeden "al" denmez, işlem emri verilmez. Mevcut BIST işleri (lab, bist_ileri, balina, sabah-alim) değiştirilmez.
