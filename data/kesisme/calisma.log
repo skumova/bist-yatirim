@@ -330,3 +330,72 @@ süre 0.2 dk
 83    1g  SMRVA 2026-12-24 09:00:00       3.03       3.7050    42.175136   0.667737    yesil                 NaT       NaN                NaN      NaN     NaN
 84    1g  TEKTU 2026-12-24 09:00:00       2.97       3.2385    12.356844   0.345104  turuncu 2026-11-30 09:00:00      18.0               17.0    False   False
 85    1g  YYAPI 2026-12-24 09:00:00       0.39       0.4190     0.952766   0.043339    yesil                 NaT       NaN                NaN      NaN     NaN
+spec 1478ffd393f1
+1 saatlik: 619 olay, tavanda alınamayan 89 · 0.1 dk
+2 saatlik: 143 olay, tavanda alınamayan 40 · 0.1 dk
+4 saatlik: 219 olay, tavanda alınamayan 37 · 0.1 dk
+Günlük: 77 olay, tavanda alınamayan 8 · 0.2 dk
+Haftalık: 0 olay, tavanda alınamayan 0 · 0.2 dk
+turuncu (hisse sayısı): {'1s': (196, 77), '2s': (46, 26), '4s': (71, 38), '1g': (25, 16), '1h': (0, 0)}
+
+== A: ana hipotez (T1 + düşük ciro + yeni mum değil)
+1 saatlik                        n=10 hisse=10 küme=7 kazanan%30 net+1.18 ortanca-0.84 benzer+1.31 xu-0.29 t+0.09 ilk/son+1.7/+0.7 enYıl%50 
+2 saatlik                        n=16 hisse=11 küme=14 kazanan%56 net+1.38 ortanca+3.11 benzer+1.24 xu+0.06 t-0.16 ilk/son+6.5/-3.7 enYıl%44 
+4 saatlik                        n=24 hisse=18 küme=17 kazanan%50 net+1.87 ortanca-0.69 benzer-0.80 xu+1.18 t+0.93 ilk/son-0.8/+4.5 enYıl%58 
+Günlük                           n=9 hisse=8 küme=7 kazanan%11 net-7.28 ortanca-9.46 benzer+0.69 xu+2.88 t-1.88 ilk/son-10.8/-4.5 enYıl%33 
+Haftalık                         n=0
+
+== B: dilim × giriş
+1s T0                            n=196 hisse=77 küme=46 kazanan%36 net-3.44 ortanca-5.67 benzer-0.87 xu+0.39 t-2.19 ilk/son-1.4/-5.4 enYıl%35 
+1s T1                            n=160 hisse=70 küme=45 kazanan%37 net-1.06 ortanca-5.50 benzer-0.19 xu+0.36 t-1.42 ilk/son+0.2/-2.3 enYıl%36 
+1s T2                            n=64 hisse=43 küme=29 kazanan%52 net+1.49 ortanca+1.52 benzer-0.38 xu+0.62 t+0.44 ilk/son+1.5/+1.5 enYıl%38 
+1s Y0                            n=199 hisse=79 küme=45 kazanan%40 net-8.38 ortanca-5.50 benzer-3.63 xu-0.51 t-1.95 ilk/son+0.1/-16.8 enYıl%35 
+2s T0                            n=46 hisse=26 küme=38 kazanan%39 net+0.30 ortanca-5.18 benzer-1.24 xu-0.44 t+0.32 ilk/son+3.5/-2.9 enYıl%39 
+2s T1                            n=34 hisse=21 küme=29 kazanan%44 net+2.79 ortanca-2.33 benzer+0.27 xu-0.37 t+0.31 ilk/son-0.1/+5.7 enYıl%32 
+2s T2                            n=13 hisse=11 küme=13 kazanan%38 net+1.02 ortanca-4.91 benzer+0.59 xu+2.53 t-0.40 ilk/son-4.4/+5.6 enYıl%38 
+2s Y0                            n=50 hisse=31 küme=39 kazanan%34 net-10.65 ortanca-4.87 benzer-4.38 xu+0.27 t-1.24 ilk/son+4.0/-25.3 enYıl%48 
+4s T0                            n=71 hisse=38 küme=31 kazanan%54 net+1.48 ortanca+2.71 benzer+0.09 xu+1.44 t+1.03 ilk/son-0.6/+3.5 enYıl%44 
+4s T1                            n=52 hisse=34 küme=29 kazanan%56 net+2.11 ortanca+3.67 benzer+1.37 xu+1.53 t+0.85 ilk/son-1.3/+5.5 enYıl%46 
+4s T2                            n=21 hisse=19 küme=17 kazanan%38 net-1.71 ortanca-5.50 benzer+1.10 xu+0.13 t-0.81 ilk/son-0.3/-3.0 enYıl%48 
+4s Y0                            n=75 hisse=42 küme=34 kazanan%48 net-3.14 ortanca-2.39 benzer+0.13 xu+1.23 t-0.35 ilk/son-1.7/-4.6 enYıl%37 
+1g T0                            n=25 hisse=16 küme=17 kazanan%32 net+2.77 ortanca-9.51 benzer+3.04 xu+1.90 t+0.18 ilk/son-7.1/+11.9 enYıl%20 
+1g T1                            n=18 hisse=13 küme=11 kazanan%33 net-3.82 ortanca-8.70 benzer+4.21 xu+3.56 t-2.05 ilk/son-5.2/-2.4 enYıl%22 
+1g T2                            n=6 hisse=6 küme=5 kazanan%17 net-1.88 ortanca-7.00 benzer-5.32 xu+3.04 t+0.88 ilk/son-8.7/+5.0 enYıl%33 
+1g Y0                            n=28 hisse=18 küme=18 kazanan%43 net-1.76 ortanca-5.70 benzer+1.08 xu+1.19 t-0.68 ilk/son-1.5/-2.0 enYıl%18 
+1h T0                            n=0
+1h T1                            n=0
+1h T2                            n=0
+1h Y0                            n=0
+aile p: {'1s T0': 1.0, '1s T1': 1.0, '1s T2': 0.8875, '1s Y0': 1.0, '4s T0': 0.6285, '4s Y0': 1.0}
+
+== C: öğrenme
+kısa (1-2 saat) görülmemiş       n=31 hisse=28 küme=14 kazanan%26 net-3.04 ortanca-5.89 benzer-4.19 xu-0.97 t+0.60 ilk/son-1.3/-4.7 enYıl%61 
+  şimdiki: Y0: turuncu, yeni bir büyük mumla gelmiş + fiyat 20'lik ortalamanın üstünde + XU100 50 günlük ortalamasının üstünde
+    2025-07-25 yok
+    2025-10-24 Y0: turuncu, yeni bir büyük mumla gelmiş + fiyat 20'lik ortalamanın üstünde
+    2026-01-23 Y0: yeşil evre en az 20 mum sürmüş + fiyat 20'lik ortalamanın üstünde
+    2026-04-24 Y0: yeşil evre en az 20 mum sürmüş + fiyat 20'lik ortalamanın üstünde
+    2026-07-24 Y0: turuncu, yeni bir büyük mumla gelmiş + fiyat 20'lik ortalamanın üstünde
+    2026-10-23 Y0: turuncu, yeni bir büyük mumla gelmiş + fiyat 20'lik ortalamanın üstünde + XU100 50 günlük ortalamasının üstünde
+     yeni_mum         n=192 var/yok -0.90/-9.76 t+2.2 q=0.44 ilk/son +0.73/+2.12
+     eski_mum         n=50 var/yok -9.76/-0.90 t-2.2 q=0.44 ilk/son -0.73/-2.12
+     ust200           n=100 var/yok -0.78/-4.10 t+1.9 q=0.59 ilk/son +0.85/+0.08
+     guclu_govde      n=79 var/yok -0.88/-3.63 t+1.5 q=0.64 ilk/son +0.07/+0.81
+     dip_bolgesi      n=99 var/yok -5.22/-1.00 t-1.4 q=0.64 ilk/son -0.97/-0.11
+     yesil_uzun       n=185 var/yok -0.96/-8.46 t+1.4 q=0.64 ilk/son +0.63/+0.96
+     ust_lrc          n=131 var/yok -0.78/-5.04 t+1.4 q=0.64 ilk/son +0.45/+0.63
+     buyuk_mum        n=97 var/yok -1.11/-3.81 t+1.3 q=0.64 ilk/son +0.11/+0.91
+     tepe_bolgesi     n=69 var/yok -0.32/-3.69 t+1.1 q=0.64 ilk/son +0.42/+0.08
+     hacim_yuksek     n=57 var/yok -1.50/-3.11 t+1.1 q=0.64 ilk/son -0.12/+0.84
+     mum_yesil        n=95 var/yok -1.89/-3.27 t+1.1 q=0.64 ilk/son +0.09/+0.59
+     sar_alt          n=99 var/yok -0.46/-4.30 t+1.0 q=0.64 ilk/son +0.22/+0.43
+orta (4 saat) görülmemiş         n=3 hisse=3 küme=3 kazanan%0 net-6.00 ortanca-5.97 benzer-4.45 xu-0.01 t-0.81 ilk/son-6.5/-5.7 enYıl%100 
+  şimdiki: Y0: dipler yükseliyor
+    2025-08-06 yok
+    2025-11-05 yok
+    2026-02-04 yok
+    2026-05-06 Y0: dipler yükseliyor
+    2026-08-05 Y0: dipler yükseliyor
+    2026-11-04 Y0: dipler yükseliyor
+uzun (günlük-haftalık) olay yetersiz 77
+süre 0.2 dk
