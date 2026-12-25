@@ -1,0 +1,46 @@
+name: KESİŞME (BIST)
+
+# KESİŞME araştırması. tetik/kesisme.txt dosyasının ilk satırındaki betiği çalıştırır. E-posta atmaz.
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["tetik/kesisme.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kesisme
+  cancel-in-progress: true
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet numpy pandas git+https://github.com/skumova/tvdatafeed.git
+      - uses: actions/cache@v4
+        with:
+          path: kesisme_veri
+          key: kesisme-veri-${{ github.run_id }}
+          restore-keys: kesisme-veri-
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail; mkdir -p data/kesisme
+          for b in $(head -n 1 tetik/kesisme.txt); do
+            case "$b" in *[!a-z0-9_]*) echo "geçersiz betik adı"; exit 1;; esac
+            python "kesisme/$b.py" 2>&1 | tee -a data/kesisme/calisma.log
+          done
+      - name: Sonucu depoya işle
+        if: always()
+        run: |
+          git config user.name "bist-lab"; git config user.email "bist-lab@users.noreply.github.com"
+          git add -A data/kesisme; git diff --cached --quiet && exit 0
+          git commit -qm "kesisme sonuç $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
