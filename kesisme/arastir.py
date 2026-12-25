@@ -22,7 +22,8 @@ def hazirla(a, tf):
     if n >= N: f[N-1:] = np.correlate(h - l, W, "valid"); lrc[N-1:] = np.correlate(c, W, "valid"); f[abs(f) < 1e-9 * c] = 0
     pc = np.r_[c[0], c[:-1]]; tr = np.maximum(h - l, np.maximum(abs(h - pc), abs(l - pc))); g = gun(t); q = c * v
     y = np.r_[True, g[1:] != g[:-1]]; ref = pd.Series(np.where(y, pc, np.nan)).ffill().values                # önceki işlem gününün kapanışı
-    return dict(t=t, g=g, key=g if tf in ("1g", "1h") else t, o=o, h=h, l=l, c=c, q=q, f=f, lrc=lrc, ref=ref, s20=ort(c, 20), s50=ort(c, 50), s200=ort(c, 200), atr=ort(tr, 14), q20=ort(q, 20),
+    bosluk = np.cumsum(np.r_[False, (o[1:] / c[:-1] < .7) | (o[1:] / c[:-1] > 1.4)])                        # düzeltilmemiş bölünme/bedelsiz
+    return dict(bosluk=bosluk, t=t, g=g, key=g if tf in ("1g", "1h") else t, o=o, h=h, l=l, c=c, q=q, f=f, lrc=lrc, ref=ref, s20=ort(c, 20), s50=ort(c, 50), s200=ort(c, 200), atr=ort(tr, 14), q20=ort(q, 20),
                 taban=(h == l) & (c / ref - 1 <= -.045), alinmaz=(o / ref - 1 >= .09) | ((h == l) & (c / ref - 1 >= .045)), tf=tf)
 def olaylar(d):
     f = d["f"]; n = len(f); ev = []
@@ -43,7 +44,7 @@ def olaylar(d):
                 if t1 is not None: ev.append((i, y, "T1", t1))
                 if t2 is not None: ev.append((i, y, "T2", t2))
         onc = i
-    return ev
+    return [z for z in ev if d["bosluk"][z[3]] == d["bosluk"][max(0, z[0] - N)]]
 def islem(d, i):
     """i kapanınca i+1 açılışında alım → (net, en yüksek artış, çıkış mumu, risk); alınamıyor ya da sonucu belli değilse None"""
     n = len(d["c"]); U = UFUK[d["tf"]]
@@ -61,7 +62,7 @@ def islem(d, i):
         z = max(z, c)
         if yari: st = max(st, z - 3 * A)
         if k >= son - 1: x = c; sure = True; break
-    if x is None or (sure and i + 1 + U > n): return None
+    if x is None or (sure and i + 1 + U > n) or d["bosluk"][k] != d["bosluk"][i]: return None
     return g + (.5 if yari else 1.) * (x / E - 1) - 2 * MAL, d["h"][i+1:max(k, i + 1) + 1].max() / E - 1, k, m
 def sar(h, l, a0, am):
     up = True; s, ep, af = l[0], h[0], a0
