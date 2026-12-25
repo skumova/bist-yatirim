@@ -1,0 +1,117 @@
+evren: 623 hisse · 10g ort. ciro (milyon TL) dilimleri: {0.05: 0.9, 0.25: 6.4, 0.5: 19.4, 0.75: 57.7, 0.95: 674.7}
+you are using nologin method, data you access may be limited
+XU100  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.8s · hacimsiz 6 · h==l 1 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+XU100  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.1s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+XU100  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 956 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+XU100  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.9s · hacimsiz 4 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+XU100  1h istenen 5000 gelen 2117 · 1986-02-03 07:00 → 2026-12-21 06:00 · 0.7s · hacimsiz 99 · h==l 167 · bozuk 0 · büyük boşluk 7 ['1987-08-10 %26', '1987-11-16 %30', '1988-07-11 %25', '1989-02-27 %25'] · turuncu 0: []
+THYAO  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 864 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+   son mum saatleri (UTC): ['06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00']
+                         symbol    open    high    low   close     volume
+datetime                                                                 
+2026-12-25 06:00:00  BIST:THYAO  340.50  340.50  340.5  340.50    58908.0
+2026-12-25 07:00:00  BIST:THYAO  340.50  341.00  337.5  338.25  1450264.0
+2026-12-25 08:00:00  BIST:THYAO  338.25  338.25  337.5  338.25   192040.0
+THYAO  1s istenen 20000 gelen 7431 · 2024-01-02 06:00 → 2026-12-25 08:00 · 1.1s · hacimsiz 0 · h==l 1245 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+THYAO  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.8s · hacimsiz 0 · h==l 4 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+   son mum saatleri (UTC): ['06:00', '08:00', '10:00', '12:00', '14:00']
+                         symbol    open    high     low   close     volume
+datetime                                                                  
+2026-12-24 14:00:00  BIST:THYAO  339.50  340.25  338.25  340.25  2442274.0
+2026-12-25 06:00:00  BIST:THYAO  340.50  341.00  337.50  338.25  1509172.0
+2026-12-25 08:00:00  BIST:THYAO  338.25  338.25  337.50  338.25   192040.0
+THYAO  2s istenen 20000 gelen 6206 · 2022-01-03 06:00 → 2026-12-25 08:00 · 1.0s · hacimsiz 0 · h==l 10 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+THYAO  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 0 · h==l 7 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+   son mum saatleri (UTC): ['06:00', '10:00', '14:00']
+                         symbol    open    high     low   close     volume
+datetime                                                                  
+2026-12-24 10:00:00  BIST:THYAO  339.25  340.50  335.75  339.50  7527381.0
+2026-12-24 14:00:00  BIST:THYAO  339.50  340.25  338.25  340.25  2442274.0
+2026-12-25 06:00:00  BIST:THYAO  340.50  341.00  337.50  338.25  1701212.0
+THYAO  4s istenen 20000 gelen 5215 · 2020-01-02 06:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 7 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+THYAO  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 5 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+   son mum saatleri (UTC): ['06:00', '06:30']
+                         symbol    open    high     low   close      volume
+datetime                                                                   
+2026-12-23 06:00:00  BIST:THYAO  335.25  343.00  335.25  339.00  27053848.0
+2026-12-24 06:00:00  BIST:THYAO  342.75  344.75  335.75  340.25  21096601.0
+2026-12-25 06:00:00  BIST:THYAO  340.50  341.00  337.50  338.00   1701219.0
+THYAO  1g istenen 20000 gelen 8333 · 1993-08-11 06:00 → 2026-12-25 06:00 · 1.1s · hacimsiz 19 · h==l 32 · bozuk 0 · büyük boşluk 1 ['2000-03-24 %48'] · turuncu 0: []
+THYAO  1h istenen 5000 gelen 1729 · 1993-08-09 06:00 → 2026-12-21 06:00 · 1.0s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+   son mum saatleri (UTC): ['06:00']
+                         symbol    open    high     low   close       volume
+datetime                                                                    
+2026-12-07 06:00:00  BIST:THYAO  315.75  334.00  306.75  334.00  156922541.0
+2026-12-14 06:00:00  BIST:THYAO  332.50  340.25  326.25  337.75  142340599.0
+2026-12-21 06:00:00  BIST:THYAO  340.00  344.75  332.00  338.00   91019024.0
+THYAO  1h istenen 20000 gelen 1729 · 1993-08-09 06:00 → 2026-12-21 06:00 · 0.6s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASELS  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 1.0s · hacimsiz 0 · h==l 843 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASELS  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.3s · hacimsiz 0 · h==l 2 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASELS  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 0 · h==l 2 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASELS  1g istenen 5000 gelen 5000 · 2007-01-15 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 5 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASELS  1h istenen 5000 gelen 1731 · 1993-08-02 06:00 → 2026-12-21 06:00 · 0.6s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GARAN  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 1.0s · hacimsiz 0 · h==l 914 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GARAN  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.4s · hacimsiz 0 · h==l 9 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GARAN  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.1s · hacimsiz 0 · h==l 19 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GARAN  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.7s · hacimsiz 0 · h==l 7 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GARAN  1h istenen 5000 gelen 1866 · 1990-12-31 07:00 → 2026-12-21 06:00 · 0.8s · hacimsiz 136 · h==l 1 · bozuk 0 · büyük boşluk 1 ['1992-03-30 %82'] · turuncu 0: []
+SASA   1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 894 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SASA   2s istenen 5000 gelen 5000 · 2022-12-15 14:00 → 2026-12-25 08:00 · 1.2s · hacimsiz 0 · h==l 25 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SASA   4s istenen 5000 gelen 5000 · 2020-04-09 14:00 → 2026-12-25 06:00 · 1.1s · hacimsiz 0 · h==l 41 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SASA   1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 7 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SASA   1h istenen 5000 gelen 1565 · 1996-10-28 07:00 → 2026-12-21 06:00 · 0.8s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EREGL  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 854 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EREGL  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.1s · hacimsiz 0 · h==l 5 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EREGL  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 0 · h==l 8 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EREGL  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 6 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EREGL  1h istenen 5000 gelen 1730 · 1993-08-16 06:00 → 2026-12-21 06:00 · 0.9s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+KCHOL  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 895 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+KCHOL  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.1s · hacimsiz 0 · h==l 10 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+KCHOL  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 0 · h==l 7 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+KCHOL  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 7 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+KCHOL  1h istenen 5000 gelen 1866 · 1990-12-31 07:00 → 2026-12-21 06:00 · 0.9s · hacimsiz 2 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+BIMAS  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 890 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+BIMAS  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.0s · hacimsiz 0 · h==l 6 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+BIMAS  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 0 · h==l 5 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+BIMAS  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 5 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+BIMAS  1h istenen 5000 gelen 1119 · 2005-07-11 06:00 → 2026-12-21 06:00 · 0.7s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+TUPRS  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 886 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+TUPRS  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.2s · hacimsiz 0 · h==l 8 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+TUPRS  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 1.1s · hacimsiz 0 · h==l 6 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+TUPRS  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 6 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+TUPRS  1h istenen 5000 gelen 1844 · 1991-05-27 06:00 → 2026-12-21 06:00 · 0.8s · hacimsiz 0 · h==l 1 · bozuk 0 · büyük boşluk 1 ['1993-09-27 %-30'] · turuncu 0: []
+GUBRF  1s istenen 5000 gelen 5000 · 2024-12-19 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 972 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GUBRF  2s istenen 5000 gelen 5000 · 2022-12-14 06:00 → 2026-12-25 08:00 · 1.2s · hacimsiz 0 · h==l 77 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GUBRF  4s istenen 5000 gelen 5000 · 2020-04-07 14:00 → 2026-12-25 06:00 · 1.0s · hacimsiz 0 · h==l 68 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GUBRF  1g istenen 5000 gelen 5000 · 2007-01-30 07:00 → 2026-12-25 06:00 · 0.8s · hacimsiz 0 · h==l 16 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GUBRF  1h istenen 5000 gelen 1732 · 1993-08-02 06:00 → 2026-12-21 06:00 · 0.9s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SMRTG  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 1.0s · hacimsiz 0 · h==l 1013 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SMRTG  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 1.2s · hacimsiz 0 · h==l 60 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SMRTG  4s istenen 5000 gelen 3548 · 2022-03-24 06:00 → 2026-12-25 06:00 · 1.2s · hacimsiz 0 · h==l 101 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SMRTG  1g istenen 5000 gelen 1190 · 2022-03-24 06:00 → 2026-12-25 06:00 · 0.6s · hacimsiz 0 · h==l 9 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+SMRTG  1h istenen 5000 gelen 249 · 2022-03-21 06:00 → 2026-12-21 06:00 · 0.7s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASTOR  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.9s · hacimsiz 0 · h==l 948 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASTOR  2s istenen 5000 gelen 4890 · 2023-01-18 06:00 → 2026-12-25 08:00 · 1.4s · hacimsiz 0 · h==l 97 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASTOR  4s istenen 5000 gelen 2932 · 2023-01-18 06:00 → 2026-12-25 06:00 · 0.9s · hacimsiz 0 · h==l 62 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASTOR  1g istenen 5000 gelen 984 · 2023-01-18 06:00 → 2026-12-25 06:00 · 0.6s · hacimsiz 0 · h==l 12 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+ASTOR  1h istenen 5000 gelen 206 · 2023-01-16 06:00 → 2026-12-21 06:00 · 0.3s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+MEGAP  1s istenen 5000 gelen 5000 · 2023-10-10 10:00 → 2026-12-21 15:00 · 0.6s · hacimsiz 0 · h==l 3348 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+MEGAP  2s istenen 5000 gelen 5000 · 2022-06-13 06:00 → 2026-12-21 14:00 · 0.6s · hacimsiz 0 · h==l 2027 · bozuk 0 · büyük boşluk 0 [] · turuncu 4: ['2024-12-04 14:00', '2026-06-16 14:00', '2026-06-17 14:00', '2026-06-29 14:00']
+MEGAP  4s istenen 5000 gelen 5000 · 2020-03-19 06:00 → 2026-12-21 14:00 · 0.5s · hacimsiz 0 · h==l 1313 · bozuk 0 · büyük boşluk 0 [] · turuncu 2: ['2025-01-06 06:00', '2025-01-06 14:00']
+MEGAP  1g istenen 5000 gelen 3615 · 2012-06-28 06:00 → 2026-12-21 06:00 · 0.5s · hacimsiz 0 · h==l 62 · bozuk 0 · büyük boşluk 0 [] · turuncu 1: ['2025-08-21 06:00']
+MEGAP  1h istenen 5000 gelen 755 · 2012-06-25 06:00 → 2026-12-21 06:00 · 0.4s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+OSMEN  1s istenen 5000 gelen 5000 · 2024-12-24 08:00 → 2026-12-25 08:00 · 0.4s · hacimsiz 0 · h==l 1032 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+OSMEN  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 0.6s · hacimsiz 0 · h==l 87 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+OSMEN  4s istenen 5000 gelen 5000 · 2020-04-09 10:00 → 2026-12-25 06:00 · 0.5s · hacimsiz 0 · h==l 201 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+OSMEN  1g istenen 5000 gelen 3178 · 2012-05-28 06:00 → 2026-12-25 06:00 · 0.4s · hacimsiz 0 · h==l 433 · bozuk 0 · büyük boşluk 1 ['2013-08-14 %-23'] · turuncu 4: ['2019-03-29 06:00', '2019-06-19 06:00', '2019-08-15 06:00', '2019-08-26 06:00']
+OSMEN  1h istenen 5000 gelen 725 · 2012-05-28 06:00 → 2026-12-21 06:00 · 0.5s · hacimsiz 0 · h==l 42 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GEDIK  1s istenen 5000 gelen 5000 · 2024-12-24 09:00 → 2026-12-25 08:00 · 0.4s · hacimsiz 0 · h==l 1104 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GEDIK  2s istenen 5000 gelen 5000 · 2022-12-19 06:00 → 2026-12-25 08:00 · 0.7s · hacimsiz 0 · h==l 69 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GEDIK  4s istenen 5000 gelen 5000 · 2020-04-10 14:00 → 2026-12-25 06:00 · 0.5s · hacimsiz 0 · h==l 67 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GEDIK  1g istenen 5000 gelen 4063 · 2010-07-29 06:00 → 2026-12-25 06:00 · 0.4s · hacimsiz 37 · h==l 268 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+GEDIK  1h istenen 5000 gelen 856 · 2010-07-26 06:00 → 2026-12-21 06:00 · 0.3s · hacimsiz 0 · h==l 3 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EUREN  1s istenen 5000 gelen 5000 · 2024-12-23 07:00 → 2026-12-25 08:00 · 0.4s · hacimsiz 0 · h==l 956 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EUREN  2s istenen 5000 gelen 5000 · 2022-12-15 14:00 → 2026-12-25 08:00 · 0.6s · hacimsiz 0 · h==l 26 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EUREN  4s istenen 5000 gelen 3395 · 2022-06-08 06:00 → 2026-12-25 06:00 · 0.7s · hacimsiz 0 · h==l 30 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
+EUREN  1g istenen 5000 gelen 1140 · 2022-06-08 06:00 → 2026-12-25 06:00 · 0.2s · hacimsiz 0 · h==l 4 · bozuk 0 · büyük boşluk 0 [] · turuncu 1: ['2026-11-10 06:00']
+EUREN  1h istenen 5000 gelen 238 · 2022-06-06 06:00 → 2026-12-21 06:00 · 0.2s · hacimsiz 0 · h==l 0 · bozuk 0 · büyük boşluk 0 [] · turuncu 0: []
