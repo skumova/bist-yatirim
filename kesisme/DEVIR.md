@@ -6,7 +6,7 @@
 - Kripto kuralı (T1 + düşük ciro + yeni mum değil): 4s 43 işlem, net %+3,55, benzer hisse %−0,78, t 1,9 (en iyi 3 işlem hariç %+1,3); 2s 43 işlem, %+4,26 / %+1,52, t 1,6; günlük 79 işlem, benzer hisseden KÖTÜ (t −1,7); 1s fark yok. Örnek 60'ın altında, kanıt değil. 4s'te yılda ~7 sinyal gelir → 30 canlı sinyal ~4 yıl.
 - 4s'te şartsız turuncuda doğrulanan etkiler: düşük ciro iyi; büyük mum ve SAR'ın fiyat altında olması kötü.
 - Haftalıktaki yüksek ortalama tek hisseden (EMNIS 2020, +%1.203); dikkate alınmaz.
-- TradingView göstergesiyle birebir eşleştirme YAPILAMADI (gün içi ücretli plan, gösterge hesap istiyor). Sertan bakacak: GZNMI günlük 07.12.2026, BORLS günlük 25.11.2026, SVGYO 4s 24.12.2026 17:00 turuncu olmalı.
+- TradingView eşleştirmesi YAPILDI (Sertan'ın kendi grafiği, günlük, 25.12.2026): GZNMI, BORLS, TEKTU, EUREN, KLRHO, KONTR, SMRVA, YYAPI etiketleri renk, sıra ve (grafikten okunabildiği kadar, ~1 mum) tarih olarak hesapla aynı; THYAO ve ASELS'te görünen dönemde etiket yok. 4 saatlik doğrulanamadı: hesap Basic plan, gün içi kapalı.
 - Kodlar: kesisme/veri.py (indir + say), arastir.py (test), durum.py (güncel etiketler); tetik/kesisme.txt ilk satırına betik adı yazılınca .github/workflows/kesisme.yml koşar. Sonuçlar data/kesisme/.
 
 ## Kesinleşen formüller (TradingView değerleriyle birebir)
@@ -35,8 +35,8 @@ ogren.py: formül, işlem kuralı, 37 şart, haftalık kümelenmiş t, yürüyen
 Hiçbir dilim geçmedi (t eşiği 2,7). Etiket artmadı, azaldı: 4s 175 yerine 71, günlük 25, haftalık 0. 4s + düşük ciro 24 işlem, net %+1,87, benzer hisse %−0,80, t 0,9. Kod: kesisme/arastir2.py.
 
 ## Sıradaki
-1. Etiketleri Sertan'ın TradingView oturumunda göstergeyle karşılaştırmak (giriş onayı bekleniyor; oturumsuz gösterge eklenemiyor).
-2. Etiketler tutarsa: KESİŞME BIST'te sinyal olarak kullanılmaz; istenirse 4s + düşük ciro yalnız kâğıt üzerinde izlenir (yeni spec + onay).
+1. Formül günlükte doğrulandı; test yenilenmeyecek.
+2. KESİŞME BIST'te sinyal olarak kullanılmaz; istenirse 4s + düşük ciro yalnız kâğıt üzerinde izlenir (yeni spec + onay).
 
 ## Kurallar
 Sertan'la sade Türkçe, kısa rapor; elenenler raporda görünmez. ELENENLER.md / elenenler.json'a bak, elenen tekrar denenmez. Sonucu gördükten sonra kural değiştirilmez; yeni fikir = yeni spec + onay. Canlı sınavı geçmeden "al" denmez, işlem emri verilmez. Mevcut BIST işleri (lab, bist_ileri, balina, sabah-alim) değiştirilmez.
