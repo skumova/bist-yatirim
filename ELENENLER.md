@@ -21,6 +21,7 @@ Dürüst testte (ön-kayıtlı, maliyetli, rastgele girişe/permütasyona karş�
 | 2026-12-23 | OLAY-KAP-v1: Pay geri alım işlemi (spec 17c5cd50ff86) | KAP olay testi: 1.082 olay, 20 gün: piyasaya göre %+0,02, t 0,04 — fark yok. |
 | 2026-12-23 | OLAY-KAP-v1: Kâr payı dağıtımı (spec 17c5cd50ff86) | KAP olay testi: 2.347 olay, 10 gün: piyasaya göre %−0,68, t −2,7. |
 | 2026-12-25 | KESİŞME-BIST-v1: turuncu/yeşil etiket (TL mum boyu, linreg 300), 1s-2s-4s-günlük-haftalık (spec 59f9d470a807) | 623 hisse, 5 dilim × 4 giriş: hiçbiri kapıyı geçmedi (en iyi 4s turuncu t 2,0, aile p 0,22). Günlükte benzer hisseden kötü (t −2,2). 4s + düşük ciro umut verici ama 43 işlem, yetersiz. |
+| 2026-12-25 | KESİŞME-BIST-v2: aynı etiket, mum boyu yüzdeyle (spec 1478ffd393f1) | 623 hisse: hiçbir dilim kapıyı geçmedi; en iyi 4s turuncu 71 işlem, t 1,0, aile p 0,63. Etiket v1'den de seyrek. |
 
 ## Çalışan / izlenen
 

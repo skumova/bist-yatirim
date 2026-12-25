@@ -78,6 +78,12 @@
    "spec_hash": "59f9d470a807",
    "tarih": "2026-12-25",
    "neden": "623 hisse, 5 dilim × 4 giriş: hiçbiri kapıyı geçmedi (en iyi 4s turuncu t 2,0, aile p 0,22). Günlükte benzer hisseden kötü (t −2,2). 4s + düşük ciro umut verici ama 43 işlem, yetersiz."
+  },
+  {
+   "ad": "KESİŞME-BIST-v2: aynı etiket, mum boyu yüzdeyle",
+   "spec_hash": "1478ffd393f1",
+   "tarih": "2026-12-25",
+   "neden": "623 hisse: hiçbir dilim kapıyı geçmedi; en iyi 4s turuncu 71 işlem, t 1,0, aile p 0,63. Etiket v1'den de seyrek."
   }
  ]
 }

@@ -31,9 +31,12 @@ ogren.py: formül, işlem kuralı, 37 şart, haftalık kümelenmiş t, yürüyen
 - Hacim eşiği 2M$ değildir; TL ve zamana göre değişen yüzdelik dilim kullan.
 - TL enflasyonu her alımı iyi gösterir → aynı an, benzer hacimli hisse ve XU100 ile kıyasla. Borsadan çıkan hisseler evrende yoksa bunu raporda söyle (sonuç iyimser olur).
 
-## Sıradaki (Sertan'ın onayını bekler)
-1. Öneri: mum boyunu TL yerine YÜZDE ile hesaplayan sürüm (linreg((yüksek−düşük)/kapanış, 300)). TL enflasyonu etkisini kaldırır, büyük hisselerde de etiket verebilir. Yeni fikir = yeni spec (v2), sonuç görülmeden kilitlenir. Grafikteki göstergeyle aynı etiketi vermez.
-2. Ya da 4s + düşük ciro kuralını yalnız kâğıt üzerinde izlemek (yavaş birikir).
+## v2: yüzdeli mum boyu (25.12.2026, spec 1478ffd393f1)
+Hiçbir dilim geçmedi (t eşiği 2,7). Etiket artmadı, azaldı: 4s 175 yerine 71, günlük 25, haftalık 0. 4s + düşük ciro 24 işlem, net %+1,87, benzer hisse %−0,80, t 0,9. Kod: kesisme/arastir2.py.
+
+## Sıradaki
+1. Etiketleri Sertan'ın TradingView oturumunda göstergeyle karşılaştırmak (giriş onayı bekleniyor; oturumsuz gösterge eklenemiyor).
+2. Etiketler tutarsa: KESİŞME BIST'te sinyal olarak kullanılmaz; istenirse 4s + düşük ciro yalnız kâğıt üzerinde izlenir (yeni spec + onay).
 
 ## Kurallar
 Sertan'la sade Türkçe, kısa rapor; elenenler raporda görünmez. ELENENLER.md / elenenler.json'a bak, elenen tekrar denenmez. Sonucu gördükten sonra kural değiştirilmez; yeni fikir = yeni spec + onay. Canlı sınavı geçmeden "al" denmez, işlem emri verilmez. Mevcut BIST işleri (lab, bist_ileri, balina, sabah-alim) değiştirilmez.
