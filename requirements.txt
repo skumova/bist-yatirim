@@ -4,3 +4,4 @@ arch
 git+https://github.com/skumova/tvdatafeed.git
 lxml
 kap-client==1.1.1
+scikit-learn

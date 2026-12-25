@@ -39,6 +39,7 @@ import numpy as np
 import pandas as pd
 
 from bist_veri import CFG as BK, atr, cmf, likidite_maskesi, rsi, tech_cheapness, veri_getir
+from temel_ozellik import ACIKLAMA_SEKTOR, ACIKLAMA_TEMEL, temel_paneller
 
 UFUK = 10
 MALIYET_GIDIS_DONUS = 0.0026
@@ -71,7 +72,11 @@ ACIKLAMA = {
     "gun_ici_guc": "kapanışın gün içi aralıktaki yeri (5g ort.)",
     "yukari_gun_orani": "son 21 günde yükselen gün oranı",
 }
+TEKNIK = list(ACIKLAMA)
+ACIKLAMA.update(ACIKLAMA_TEMEL)
+ACIKLAMA.update(ACIKLAMA_SEKTOR)
 OZELLIKLER = list(ACIKLAMA)
+GRUP = {k: ("Teknik" if k in TEKNIK else "Temel" if k in ACIKLAMA_TEMEL else "Sektör") for k in OZELLIKLER}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -121,6 +126,7 @@ def ozellikler(veri: dict[str, pd.DataFrame], P: dict[str, pd.DataFrame]) -> dic
         tek["atr_yuzde"][s] = atr(d, BK.atr_len) / d["close"]
     for k, v in tek.items():
         f[k] = pd.DataFrame(v).reindex(index=idx, columns=C.columns)
+    f.update(temel_paneller(idx, C.columns, C))           # bilanço (yayın gecikmeli) + sektör
     return {k: f[k].replace([np.inf, -np.inf], np.nan) for k in OZELLIKLER}
 
 
@@ -255,8 +261,79 @@ def lab(veri: dict[str, pd.DataFrame]) -> tuple[dict, str]:
                       "yillik": {int(y): {"n": int(r["size"]), "ort": float(r["mean"])} for y, r in yillik.iterrows()}})
         if sonuc["skor_t_sinav"] > 2 and ud.mean() > 0 and p < 0.05:
             sonuc["durum"] = "AKTİF"
+    try:
+        sonuc["ml"] = ml_sinav(F, Y, U, tarihler, kes)
+    except Exception as e:                                # ML çökse de lab sonucu yayınlanır
+        sonuc["ml"] = {"hata": str(e)[:200]}
     sonuc["canli"] = defter_degerlendir(P, U)
     return sonuc, rapor_md(sonuc, tablo)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# MAKİNE ÖĞRENMESİ RAKİBİ — tüm kriterleri (teknik+temel+sektör) birlikte, ileriye yürüyen
+# ─────────────────────────────────────────────────────────────────────────────
+ML_GAP = 2            # eğitim ile tahmin arasında boşluk (adım = 10 gün → 20 gün; hedef sızıntısı yok)
+ML_YENILE = 6         # her 6 adımda (≈60 iş günü) yeniden eğit
+
+
+def _ml_tablo(F, Y, U, tarihler):
+    satir = []
+    for t in tarihler:
+        m = U.loc[t] & Y.loc[t].notna()
+        if m.sum() < 30:
+            continue
+        X = pd.DataFrame({k: F[k].loc[t][m].rank(pct=True) for k in OZELLIKLER})
+        X["_y"] = Y.loc[t][m].rank(pct=True)
+        X["_ham"] = Y.loc[t][m]
+        X["_t"] = t
+        satir.append(X)
+    return pd.concat(satir) if satir else pd.DataFrame()
+
+
+def ml_sinav(F, Y, U, tarihler, kes) -> dict:
+    """Sınav dönemindeki her tarihte yalnız ÖNCEKİ verilerle eğitilmiş gradyan artırma modeli.
+    Ölçüt eşitlikçi modelle aynı: IC t, en iyi %10 dilimin maliyet sonrası fazla getirisi, permütasyon."""
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    D = _ml_tablo(F, Y, U, tarihler)
+    if D.empty:
+        return {}
+    sira_t = {t: i for i, t in enumerate(tarihler)}
+    D["_i"] = D["_t"].map(sira_t)
+    sinav = tarihler[kes:]
+    tahmin, model, son_egitim = [], None, -10 ** 9
+    for t in sinav:
+        i = sira_t[t]
+        if model is None or i - son_egitim >= ML_YENILE:
+            E = D[D["_i"] <= i - ML_GAP]
+            model = HistGradientBoostingRegressor(max_iter=200, learning_rate=0.05, max_leaf_nodes=15,
+                                                  min_samples_leaf=200, l2_regularization=1.0, random_state=0)
+            kol = [k for k in OZELLIKLER if E[k].notna().mean() > 0.05]    # verisi olmayan kriter dışarıda
+            model.fit(E[kol], E["_y"])
+            son_egitim = i
+        T = D[D["_t"] == t]
+        if len(T):
+            tahmin.append(pd.Series(model.predict(T[kol]), index=T.index, name=t))
+    S = pd.DataFrame({s.name: s for s in tahmin}).T.reindex(columns=Y.columns)
+    S.index = pd.DatetimeIndex(S.index)
+    st = [t for t in sinav if t in S.index]
+    ic = ic_serisi(S.reindex(Y.index), Y, U, st)
+    ud = ust_dilim(S.reindex(Y.index), Y, U, st)
+    p = permutasyon_p(S.reindex(Y.index), Y, U, st, ud.mean(), n=300)
+    # Son model: hangi kriterler ağır basıyor (permütasyon önemi, son eğitim kümesinde)
+    onem = {}
+    try:
+        from sklearn.inspection import permutation_importance
+        E = D[D["_i"] <= sira_t[st[-1]] - ML_GAP]
+        E = E.sample(n=min(20000, len(E)), random_state=0)
+        r = permutation_importance(model, E[kol], E["_y"], n_repeats=3, random_state=0)
+        onem = dict(sorted(zip(kol, r.importances_mean), key=lambda kv: -kv[1])[:8])
+    except Exception:
+        pass
+    sonuc = {"IC": float(ic.mean()), "t": _t(ic), "ust_dilim": float(ud.mean()), "ust_dilim_t": _t(ud),
+             "isabet": float((ud > 0).mean()), "perm_p": p, "n_tarih": len(st),
+             "onem": {k: float(v) for k, v in onem.items()}}
+    sonuc["gecti"] = bool(sonuc["t"] > 2 and sonuc["ust_dilim"] > 0 and p < 0.05)
+    return sonuc
 
 
 def _yuzde(x, d=2):
@@ -279,9 +356,19 @@ def rapor_md(s: dict, tablo: pd.DataFrame) -> str:
                      " · ".join(f"{y}: {_yuzde(v['ort'])} (n={v['n']})" for y, v in s["yillik"].items()))
     else:
         l.append("Öğrenme döneminde çoklu test düzeltmesinden geçen kriter yok.")
-    l.append("\n| Kriter | IC öğrenme | t | IC sınav | t | Seçildi |\n|---|---|---|---|---|---|")
+    ml = s.get("ml") or {}
+    if ml.get("n_tarih"):
+        l.append(f"\n**🤖 Makine öğrenmesi rakibi (tüm {len(OZELLIKLER)} kriter, ileriye yürüyen):** "
+                 f"{'✅ GEÇTİ' if ml['gecti'] else '🧪 geçmedi'} · IC t={ml['t']:+.2f} · en iyi %10 dilim "
+                 f"{_yuzde(ml['ust_dilim'])} / 10 gün (t={ml['ust_dilim_t']:+.2f}, isabet %{ml['isabet'] * 100:.0f}) · "
+                 f"permütasyon p={ml['perm_p']:.3f}")
+        if ml.get("onem"):
+            l.append("En etkili kriterler: " + ", ".join(ACIKLAMA[k] for k in ml["onem"]))
+    elif ml.get("hata"):
+        l.append(f"\n_ML rakibi çalışmadı: {ml['hata']}_")
+    l.append("\n| Grup | Kriter | IC öğrenme | t | IC sınav | t | Seçildi |\n|---|---|---|---|---|---|---|")
     for k, r in tablo.sort_values("t_ogren", key=np.abs, ascending=False).iterrows():
-        l.append(f"| {ACIKLAMA[k]} | {r['IC_ogren']:+.3f} | {r['t_ogren']:+.2f} | {r['IC_sinav']:+.3f} | "
+        l.append(f"| {GRUP[k]} | {ACIKLAMA[k]} | {r['IC_ogren']:+.3f} | {r['t_ogren']:+.2f} | {r['IC_sinav']:+.3f} | "
                  f"{r['t_sinav']:+.2f} | {r['secildi']} |")
     c = s.get("canli") or {}
     l.append(f"\n**Canlı (yayınlanmış seçimler, gerçekleşen):** "
@@ -418,6 +505,8 @@ def main() -> None:
                                "ust_dilim_net": sonuc.get("ust_dilim_net_fazla", np.nan),
                                "perm_p": sonuc.get("perm_p", np.nan),
                                "canli_ort": (sonuc.get("canli") or {}).get("ort", np.nan),
+                               "ml_ust_dilim": (sonuc.get("ml") or {}).get("ust_dilim", np.nan),
+                               "ml_t": (sonuc.get("ml") or {}).get("t", np.nan),
                                "kriterler": " ".join(f"{k}{'+' if v > 0 else '-'}" for k, v in sonuc["isaret"].items())}])
         yol = f"{LAB}/lab_gecmisi.csv"
         if os.path.exists(yol):

@@ -1,6 +1,6 @@
 name: İstatistik lab (haftalık yeniden sınama)
 
-# Her CUMARTESİ: 22 istatistiksel/teknik kriteri tüm BIST verisiyle yeniden sınar
+# Her CUMARTESİ: 37 teknik + temel (bilanço) + sektör kriterini ve ML modelini tüm BIST verisiyle yeniden sınar
 # (öğrenme %60 / sınav %40, Benjamini-Hochberg, permütasyon), birleşik modeli günceller
 # ve yayınlanmış seçimlerin gerçekleşen sonuçlarını ölçer. Sonuç data/lab/ altına işlenir;
 # günlük alım raporu bu modeli kullanır. Mail atmaz (sonuç günlük raporun başında görünür).
