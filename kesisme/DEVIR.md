@@ -1,6 +1,13 @@
 # BIST KESİŞME TARAMASI — devir notu (25.12.2026)
 **Amaç (Sertan):** KESİŞME etiketinin BIST'te hangi zaman diliminde ve hangi şartlarda tuttuğunu, nerede yanıldığını bulmak; taramayı yalnız en iyi dilime göre yapıp en uygun hisseyi sade ve anlaşılır vermek. Bu sohbet yalnız BIST içindir; kripto kesişme taraması ayrı sohbette ve skumova/kripto-dalga-lab deposunda sürer, burada değiştirilmez.
-**Durum:** BIST'te HENÜZ HİÇBİR ŞEY ÖLÇÜLMEDİ. Kriptodaki sonuç (12 saat + düşük hacim) BIST için geçerli sayılmaz.
+**Durum (25.12.2026):** Ölçüldü (spec_kesisme_bist_v1.json, hash 59f9d470a807; 623 hisse, 5 dilim). HİÇBİR dilim kapıyı geçmedi → spec gereği tarama KURULMADI, AL yok. Çalışma `kesisme-bist` dalında.
+- Etiket BIST'te çok seyrek: TL fiyat yükseldikçe mumlar büyür, fark sıfırın altına inmez. THYAO, ASELS, GARAN gibi büyüklerde indirilen geçmişte hiç turuncu yok.
+- Veri: 1s 2024'ten, 2s 2022'den, 4s 2020'den, günlük ve haftalık çok daha eskiden. Düzeltilmemiş bölünme az (dilim başına 2-14), bu pencereler atılıyor.
+- Kripto kuralı (T1 + düşük ciro + yeni mum değil): 4s 43 işlem, net %+3,55, benzer hisse %−0,78, t 1,9 (en iyi 3 işlem hariç %+1,3); 2s 43 işlem, %+4,26 / %+1,52, t 1,6; günlük 79 işlem, benzer hisseden KÖTÜ (t −1,7); 1s fark yok. Örnek 60'ın altında, kanıt değil. 4s'te yılda ~7 sinyal gelir → 30 canlı sinyal ~4 yıl.
+- 4s'te şartsız turuncuda doğrulanan etkiler: düşük ciro iyi; büyük mum ve SAR'ın fiyat altında olması kötü.
+- Haftalıktaki yüksek ortalama tek hisseden (EMNIS 2020, +%1.203); dikkate alınmaz.
+- TradingView göstergesiyle birebir eşleştirme YAPILAMADI (gün içi ücretli plan, gösterge hesap istiyor). Sertan bakacak: GZNMI günlük 07.12.2026, BORLS günlük 25.11.2026, SVGYO 4s 24.12.2026 17:00 turuncu olmalı.
+- Kodlar: kesisme/veri.py (indir + say), arastir.py (test), durum.py (güncel etiketler); tetik/kesisme.txt ilk satırına betik adı yazılınca .github/workflows/kesisme.yml koşar. Sonuçlar data/kesisme/.
 
 ## Kesinleşen formüller (TradingView değerleriyle birebir)
 - Mavi = linreg(high,300,0), kırmızı = linreg(low,300,0). 🟠 turuncu: mavi kırmızıyı yukarı keser; 🟢 yeşil: aşağı keser. Yani fark = linreg(high−low,300): yön değil, mum boyu. Açık kod: tr.tradingview.com/chart/BTCUSDT/1kI49IEe/
@@ -24,10 +31,9 @@ ogren.py: formül, işlem kuralı, 37 şart, haftalık kümelenmiş t, yürüyen
 - Hacim eşiği 2M$ değildir; TL ve zamana göre değişen yüzdelik dilim kullan.
 - TL enflasyonu her alımı iyi gösterir → aynı an, benzer hacimli hisse ve XU100 ile kıyasla. Borsadan çıkan hisseler evrende yoksa bunu raporda söyle (sonuç iyimser olur).
 
-## Sıradaki
-1. Veri keşfi: dilim başına mum sayısı ve düzeltme kontrolü. 2-3 hisse için etiketi Sertan'ın TradingView grafiğiyle eşleştir.
-2. Sonucu görmeden spec yaz (kapılar kripto v3 ile aynı mantıkta), bütün hisselerde koş.
-3. En iyi dilim + şart → kuralı kilitle, canlı defter başlat, sade tarama raporu.
+## Sıradaki (Sertan'ın onayını bekler)
+1. Öneri: mum boyunu TL yerine YÜZDE ile hesaplayan sürüm (linreg((yüksek−düşük)/kapanış, 300)). TL enflasyonu etkisini kaldırır, büyük hisselerde de etiket verebilir. Yeni fikir = yeni spec (v2), sonuç görülmeden kilitlenir. Grafikteki göstergeyle aynı etiketi vermez.
+2. Ya da 4s + düşük ciro kuralını yalnız kâğıt üzerinde izlemek (yavaş birikir).
 
 ## Kurallar
 Sertan'la sade Türkçe, kısa rapor; elenenler raporda görünmez. ELENENLER.md / elenenler.json'a bak, elenen tekrar denenmez. Sonucu gördükten sonra kural değiştirilmez; yeni fikir = yeni spec + onay. Canlı sınavı geçmeden "al" denmez, işlem emri verilmez. Mevcut BIST işleri (lab, bist_ileri, balina, sabah-alim) değiştirilmez.
