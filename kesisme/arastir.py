@@ -5,6 +5,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] 
 import numpy as np, pandas as pd
 from veri import SN, AD, ENDEKS, N, W, CIK, yukle
 SPEC = os.path.join(KOK, "kesisme", "spec_kesisme_bist_v1.json"); HASH = hashlib.sha256(open(SPEC, "rb").read()).hexdigest()[:12]
+YUZDE, KAPI_T, EK = False, 2.4, ""                                       # v2 (arastir2.py): mum boyu kapanışa oranla, t eşiği 2,7
 MAL, BEKLE, ISIN, GUN = .0025, 30, 10, 86400000; UFUK = {"1s": 90, "2s": 90, "4s": 90, "1g": 90, "1h": 26}; KUME = {"1s": 7, "2s": 7, "4s": 28, "1g": 56, "1h": 182}
 GIR = ["T0", "T1", "T2", "Y0"]; BANT = {"kısa (1-2 saat)": ["1s", "2s"], "orta (4 saat)": ["4s"], "uzun (günlük-haftalık)": ["1g", "1h"]}; BAS = pd.Timestamp("2010-01-01").value // 10**6
 KOSUL = {"yesil_uzun": "yeşil evre en az 20 mum sürmüş", "yesil_kisa": "yeşil evre 5 mumdan kısa", "yeni_mum": "turuncu, yeni bir büyük mumla gelmiş", "eski_mum": "turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş",
@@ -18,12 +19,12 @@ ort = lambda v, k: pd.Series(v).rolling(k).mean().values
 gun = lambda t: (np.asarray(t, "int64") + 3 * 3600000) // GUN                   # TR takvim günü
 
 def hazirla(a, tf):
-    t, o, h, l, c, v = a.T; n = len(c); t = t.astype("int64"); f = np.full(n, np.nan); lrc = np.full(n, np.nan)
-    if n >= N: f[N-1:] = np.correlate(h - l, W, "valid"); lrc[N-1:] = np.correlate(c, W, "valid"); f[abs(f) < 1e-9 * c] = 0
+    t, o, h, l, c, v = a.T; n = len(c); t = t.astype("int64"); r = (h - l) / c if YUZDE else h - l; f = np.full(n, np.nan); lrc = np.full(n, np.nan)
+    if n >= N: f[N-1:] = np.correlate(r, W, "valid"); lrc[N-1:] = np.correlate(c, W, "valid"); f[abs(f) < 1e-9 * (1 if YUZDE else c)] = 0
     pc = np.r_[c[0], c[:-1]]; tr = np.maximum(h - l, np.maximum(abs(h - pc), abs(l - pc))); g = gun(t); q = c * v
     y = np.r_[True, g[1:] != g[:-1]]; ref = pd.Series(np.where(y, pc, np.nan)).ffill().values                # önceki işlem gününün kapanışı
     bosluk = np.cumsum(np.r_[False, (o[1:] / c[:-1] < .7) | (o[1:] / c[:-1] > 1.4)])                        # düzeltilmemiş bölünme/bedelsiz
-    return dict(bosluk=bosluk, t=t, g=g, key=g if tf in ("1g", "1h") else t, o=o, h=h, l=l, c=c, q=q, f=f, lrc=lrc, ref=ref, s20=ort(c, 20), s50=ort(c, 50), s200=ort(c, 200), atr=ort(tr, 14), q20=ort(q, 20),
+    return dict(r=r, bosluk=bosluk, t=t, g=g, key=g if tf in ("1g", "1h") else t, o=o, h=h, l=l, c=c, q=q, f=f, lrc=lrc, ref=ref, s20=ort(c, 20), s50=ort(c, 50), s200=ort(c, 200), atr=ort(tr, 14), q20=ort(q, 20),
                 taban=(h == l) & (c / ref - 1 <= -.045), alinmaz=(o / ref - 1 >= .09) | ((h == l) & (c / ref - 1 >= .045)), tf=tf)
 def olaylar(d):
     f = d["f"]; n = len(f); ev = []
@@ -81,7 +82,7 @@ def tsi(c):
     m = pd.Series(c).diff().fillna(0); E = lambda x: x.ewm(span=9, adjust=False).mean().ewm(span=3, adjust=False).mean(); v = (E(m) / E(m.abs()).replace(0, np.nan)).fillna(0).values
     w = 1 / 10 + 4.5 * (np.arange(10) - 4.5) / 82.5; return v[-11:-1] @ w, v[-10:] @ w
 def yeni_mum(d, i):
-    r = d["h"] - d["l"]; return bool(W[-1] * (r[i] - r[max(0, i-20):i].mean()) >= -W[0] * (r[i-N] - r[i-N+1:i].mean()))
+    r = d["r"]; return bool(W[-1] * (r[i] - r[max(0, i-20):i].mean()) >= -W[0] * (r[i-N] - r[i-N+1:i].mean()))
 def kosullar(d, i, y, k, pz, sira):
     a = max(0, k - 299); o, h, l, c, q = (d[z][a:k+1] for z in "ohlcq"); R = h[-1] - l[-1]; A = d["atr"][k]; g = c[-1] > o[-1]; ust = h[-1] - max(o[-1], c[-1]); alt = min(o[-1], c[-1]) - l[-1]; yeni = yeni_mum(d, i)
     b = pd.Series(c[-120:]); bw = (b.rolling(20).std() / b.rolling(20).mean()).values; hi, lo = h[-50:].max(), l[-50:].min(); yer = (c[-1] - lo) / (hi - lo) if hi > lo else .5; ts = tsi(c); d1, d2 = l[-8:].min(), l[-35:-10].min(); sq = d["q20"][k-1]
@@ -129,7 +130,7 @@ def ozet(E):
     if len(E) == 0: return dict(n=0, gecti=False)
     ku = kume(E); _, ha = np.unique(ku, return_inverse=True); D = ((E.net - E.kon) / E.risk).values; a, b = E[E.t < E.t.median()], E[E.t >= E.t.median()]; yil = pd.to_datetime(E.t, unit="ms").dt.year
     o = dict(n=len(E), hisse=int(E.hisse.nunique()), kume=int(ha.max() + 1), kazanan=float((E.net > 0).mean() * 100), net=float(E.net.mean() * 100), ortanca=float(E.net.median() * 100), kon=float(E.kon.mean() * 100), xu=float(E.xu.mean() * 100), t=kt(D, ha), ilk=float(a.net.mean() * 100) if len(a) else 0., son=float(b.net.mean() * 100), fark_ilk=float((a.net - a.kon).mean() * 100) if len(a) else 0., fark_son=float((b.net - b.kon).mean() * 100), en_buyuk_yil_payi=float(yil.value_counts(normalize=True).max()))
-    iyi = o["net"] > 0 and o["net"] > o["kon"] and o["ilk"] > 0 and o["son"] > 0; o["gecti"] = bool(iyi and o["n"] >= 60 and o["t"] >= 2.4 and o["net"] > o["xu"]); o["izle"] = bool(iyi and o["n"] >= 60 and o["t"] >= 1); return o
+    iyi = o["net"] > 0 and o["net"] > o["kon"] and o["ilk"] > 0 and o["son"] > 0; o["gecti"] = bool(iyi and o["n"] >= 60 and o["t"] >= KAPI_T and o["net"] > o["xu"]); o["izle"] = bool(iyi and o["n"] >= 60 and o["t"] >= 1); return o
 def ogren(T, X, m):
     en = (1.5, None); ku = kume(T)
     for e in GIR:
@@ -174,7 +175,7 @@ def main():
     t0 = time.time(); p = lambda *a: print(*a, flush=True); p("spec", HASH); ham = yukle("1g"); G = {s: hazirla(a, "1g") for s, a in ham.items() if s not in ENDEKS and len(a) >= 60}; pz, gen = piyasa(G, hazirla(ham["XU100"], "1g")); R = []; X = []; O = dict(spec=HASH, genislik=float(gen[-1]), alinamayan={}, A={}, B={}, C={})
     for tf in SN:
         ham = yukle(tf); xu = hazirla(ham["XU100"], tf); V = {s: hazirla(a, tf) for s, a in ham.items() if s not in ENDEKS and len(a) >= 60}; r, x, al = tablo(V, xu, tf, pz); R += r; X += x; O["alinamayan"][tf] = al; p(f"{AD[tf]}: {len(r)} olay, tavanda alınamayan {al} · {(time.time()-t0)/60:.1f} dk")
-    T = pd.DataFrame(R, columns=KOL); X = np.array(X, bool).reshape(-1, len(ISIM)); T.assign(kosullar=["|".join(np.array(ISIM)[x]) for x in X]).to_csv(os.path.join(CIK, "olaylar.csv.gz"), index=False); K = lambda a: X[:, ISIM.index(a)]
+    T = pd.DataFrame(R, columns=KOL); E0 = T[T.giris == "T0"]; p("turuncu (hisse sayısı):", {tf: (int((E0.dilim == tf).sum()), int(E0[E0.dilim == tf].hisse.nunique())) for tf in SN}); X = np.array(X, bool).reshape(-1, len(ISIM)); T.assign(kosullar=["|".join(np.array(ISIM)[x]) for x in X]).to_csv(os.path.join(CIK, f"olaylar{EK}.csv.gz"), index=False); K = lambda a: X[:, ISIM.index(a)]
     yz = lambda ad, o: p(f"{ad:32s} n={o['n']}" + (f" hisse={o['hisse']} küme={o['kume']} kazanan%{o['kazanan']:.0f} net{o['net']:+.2f} ortanca{o['ortanca']:+.2f} benzer{o['kon']:+.2f} xu{o['xu']:+.2f} t{o['t']:+.2f} ilk/son{o['ilk']:+.1f}/{o['son']:+.1f} enYıl%{o['en_buyuk_yil_payi']*100:.0f} {'GEÇTİ' if o['gecti'] else 'izle' if o['izle'] else ''}" if o["n"] else ""))
     p("\n== A: ana hipotez (T1 + düşük ciro + yeni mum değil)")
     for tf in SN: o = O["A"][tf] = ozet(T[(T.dilim == tf) & (T.giris == "T1") & K("hacim_dusuk") & ~K("yeni_mum")]); yz(AD[tf], o)
@@ -191,5 +192,5 @@ def main():
         if m.sum() < 100: p(b, "olay yetersiz", int(m.sum())); continue
         t, x = T[m].reset_index(drop=True), X[m]; o, g = yuruyen(t, x); r = ogren(t, x, np.ones(len(t), bool)); et = etki(t, x); O["C"][b] = dict(sinav=o, secimler=g, simdiki=cumle(r), etki=et); yz(b + " görülmemiş", o); p("  şimdiki:", cumle(r)); [p("   ", *z) for z in g[-6:]]
         for z in et[:12]: p(f"   {'✔' if z['dogru'] else ' '} {z['kosul']:16s} n={z['n']} var/yok {z['net_var']:+.2f}/{z['net_yok']:+.2f} t{z['t']:+.1f} q={z['q']:.2f} ilk/son {z['ilk']:+.2f}/{z['son']:+.2f}")
-    json.dump(O, open(os.path.join(CIK, "sonuc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float); p(f"süre {(time.time()-t0)/60:.1f} dk")
+    json.dump(O, open(os.path.join(CIK, f"sonuc{EK}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float); p(f"süre {(time.time()-t0)/60:.1f} dk")
 if __name__ == "__main__": main()
