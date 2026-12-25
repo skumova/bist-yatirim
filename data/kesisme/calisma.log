@@ -144,3 +144,102 @@ Günlük: 623 hisse, mum sayısı ortanca 3523 (en az 71, en çok 8995), 312+ mu
 
 Haftalık: 623 hisse, mum sayısı ortanca 745 (en az 15, en çok 1866), 312+ mumu olan 387 · 2010 sonrası %30'dan büyük düşüş boşluğu: 2
   turuncu 66 · 54 hissede · farklı hafta 64 · yıllara göre {2005: 5, 2006: 5, 2007: 3, 2008: 3, 2010: 1, 2012: 1, 2013: 3, 2014: 3, 2015: 4, 2016: 11, 2017: 13, 2018: 7, 2019: 4, 2020: 3}
+spec 59f9d470a807
+1 saatlik: 791 olay, tavanda alınamayan 105 · 0.1 dk
+2 saatlik: 480 olay, tavanda alınamayan 75 · 0.1 dk
+4 saatlik: 472 olay, tavanda alınamayan 61 · 0.1 dk
+Günlük: 714 olay, tavanda alınamayan 19 · 0.2 dk
+Haftalık: 152 olay, tavanda alınamayan 7 · 0.2 dk
+
+== A: ana hipotez (T1 + düşük ciro + yeni mum değil)
+1 saatlik                        n=20 hisse=17 küme=15 kazanan%35 net+0.02 ortanca-1.43 benzer+0.86 xu+0.62 t-0.78 ilk/son+2.8/-2.7 enYıl%45 
+2 saatlik                        n=43 hisse=26 küme=32 kazanan%70 net+4.26 ortanca+4.15 benzer+1.52 xu+4.30 t+1.57 ilk/son+5.9/+2.7 enYıl%30 
+4 saatlik                        n=43 hisse=24 küme=26 kazanan%63 net+3.55 ortanca+4.28 benzer-0.78 xu+1.67 t+1.89 ilk/son+2.9/+4.1 enYıl%47 
+Günlük                           n=79 hisse=50 küme=51 kazanan%48 net+0.62 ortanca-5.50 benzer+3.03 xu+1.51 t-1.72 ilk/son-0.3/+1.5 enYıl%13 
+Haftalık                         n=20 hisse=16 küme=11 kazanan%70 net+80.25 ortanca+14.97 benzer+14.08 xu+5.99 t+1.14 ilk/son+11.8/+148.7 enYıl%35 
+
+== B: dilim × giriş
+1s T0                            n=256 hisse=105 küme=57 kazanan%39 net-2.60 ortanca-5.50 benzer-0.84 xu+0.43 t-2.16 ilk/son-0.1/-5.1 enYıl%43 
+1s T1                            n=196 hisse=95 küme=56 kazanan%40 net-0.65 ortanca-3.71 benzer-0.01 xu+0.51 t-0.99 ilk/son-0.1/-1.2 enYıl%37 
+1s T2                            n=83 hisse=59 küme=38 kazanan%53 net+0.16 ortanca+2.43 benzer-0.30 xu+0.47 t+0.42 ilk/son+1.8/-1.5 enYıl%42 
+1s Y0                            n=256 hisse=108 küme=58 kazanan%41 net-6.04 ortanca-4.56 benzer-2.74 xu-0.34 t-1.79 ilk/son+1.9/-14.0 enYıl%43 
+2s T0                            n=156 hisse=75 küme=84 kazanan%49 net-0.35 ortanca-1.02 benzer-0.95 xu+1.62 t+1.31 ilk/son+0.6/-1.3 enYıl%46 
+2s T1                            n=109 hisse=65 küme=68 kazanan%52 net-0.36 ortanca+2.00 benzer-0.65 xu+1.92 t+0.70 ilk/son+0.6/-1.3 enYıl%41 
+2s T2                            n=50 hisse=38 küme=41 kazanan%52 net+0.55 ortanca+1.74 benzer-0.87 xu+2.30 t+1.36 ilk/son-0.8/+1.9 enYıl%50 
+2s Y0                            n=165 hisse=77 küme=89 kazanan%47 net-1.91 ortanca-1.71 benzer-1.41 xu+1.43 t-0.10 ilk/son+1.0/-4.7 enYıl%45 
+4s T0                            n=147 hisse=74 küme=49 kazanan%54 net+0.11 ortanca+2.36 benzer-1.03 xu+1.04 t+2.02 ilk/son-0.1/+0.3 enYıl%36 
+4s T1                            n=107 hisse=67 küme=46 kazanan%52 net-0.26 ortanca+2.36 benzer-0.24 xu+1.62 t+0.82 ilk/son-0.9/+0.3 enYıl%36 
+4s T2                            n=43 hisse=36 küme=26 kazanan%63 net+3.36 ortanca+3.95 benzer+0.03 xu+1.42 t+1.50 ilk/son+6.3/+0.6 enYıl%40 
+4s Y0                            n=175 hisse=92 küme=54 kazanan%50 net-0.54 ortanca+0.52 benzer-0.33 xu+0.54 t-0.09 ilk/son-0.1/-1.0 enYıl%34 
+1g T0                            n=224 hisse=117 küme=74 kazanan%50 net+1.07 ortanca+2.27 benzer+2.94 xu+2.88 t-2.15 ilk/son-0.1/+2.3 enYıl%13 
+1g T1                            n=184 hisse=111 küme=68 kazanan%52 net+1.02 ortanca+2.66 benzer+2.86 xu+2.23 t-2.03 ilk/son-0.8/+2.8 enYıl%12 
+1g T2                            n=93 hisse=74 küme=53 kazanan%52 net+2.14 ortanca+2.62 benzer+1.28 xu+1.67 t+0.51 ilk/son-1.2/+5.5 enYıl%14 
+1g Y0                            n=213 hisse=119 küme=71 kazanan%50 net+0.52 ortanca+2.13 benzer+2.50 xu+1.59 t-1.84 ilk/son-1.4/+2.4 enYıl%13 
+1h T0                            n=49 hisse=41 küme=15 kazanan%67 net+39.34 ortanca+12.25 benzer+12.63 xu+7.79 t+1.10 ilk/son+9.3/+68.1 enYıl%27 
+1h T1                            n=47 hisse=40 küme=15 kazanan%66 net+39.02 ortanca+12.00 benzer+10.99 xu+6.07 t+1.13 ilk/son+9.6/+67.2 enYıl%26 
+1h T2                            n=21 hisse=21 küme=11 kazanan%52 net+2.49 ortanca+8.03 benzer+8.17 xu+4.97 t-0.95 ilk/son+7.6/-2.2 enYıl%38 
+1h Y0                            n=35 hisse=26 küme=13 kazanan%57 net+10.35 ortanca+11.07 benzer+5.24 xu+1.90 t+0.83 ilk/son-2.8/+22.7 enYıl%34 
+aile p: {'1s T0': 1.0, '1s T1': 1.0, '1s T2': 0.9915, '1s Y0': 1.0, '2s T0': 0.7845, '2s T1': 0.9645, '2s Y0': 1.0, '4s T0': 0.2185, '4s T1': 0.9385, '4s Y0': 1.0, '1g T0': 1.0, '1g T1': 1.0, '1g T2': 0.989, '1g Y0': 1.0}
+
+== C: öğrenme
+kısa (1-2 saat) görülmemiş       n=62 hisse=38 küme=28 kazanan%50 net-1.08 ortanca+0.30 benzer-3.65 xu-0.47 t+1.30 ilk/son+1.1/-3.3 enYıl%74 
+  şimdiki: Y0: dipler yükseliyor + düşük cirolu hisse (en alt üçte bir) + yükselen hisse oranı bir haftada artmış
+    2025-08-07 Y0: fiyat dar bantta sıkışmış + düşük cirolu hisse (en alt üçte bir)
+    2025-11-06 Y0: fiyat dar bantta sıkışmış + düşük cirolu hisse (en alt üçte bir)
+    2026-02-05 Y0: üst fitil kısa + fiyat 50 mumluk aralığın alt üçte birinde + fiyat LRC çizgisinin üstünde
+    2026-05-07 Y0: fiyat dar bantta sıkışmış + düşük cirolu hisse (en alt üçte bir)
+    2026-08-06 Y0: üst fitil kısa + fiyat 50 mumluk aralığın alt üçte birinde + fiyat LRC çizgisinin üstünde
+    2026-11-05 Y0: dipler yükseliyor + düşük cirolu hisse (en alt üçte bir) + yükselen hisse oranı bir haftada artmış
+     yesil_kisa       n=121 var/yok -0.31/-2.35 t+2.4 q=0.29 ilk/son +0.65/+0.37
+     yesil_uzun       n=235 var/yok -2.64/-0.56 t-2.4 q=0.29 ilk/son -0.50/-0.35
+     hacim_sakin      n=50 var/yok -6.53/-1.09 t-2.1 q=0.38 ilk/son +0.00/-0.88
+     piyasa_iyilesiyor n=226 var/yok -1.49/-2.06 t-1.6 q=0.84 ilk/son -0.17/-0.35
+     xu_ust200        n=268 var/yok -0.45/-4.17 t+1.5 q=0.89 ilk/son +0.00/+0.15
+     sikisma          n=138 var/yok -2.27/-1.48 t-1.1 q=1.00 ilk/son -0.04/-0.34
+     lrc_yukari       n=234 var/yok -2.04/-1.37 t-1.1 q=1.00 ilk/son +0.12/-0.40
+     tsi_arti         n=174 var/yok -1.09/-2.23 t-1.0 q=1.00 ilk/son -0.27/-0.19
+     ust50            n=164 var/yok -1.56/-1.87 t-0.8 q=1.00 ilk/son -0.24/-0.18
+     xu_hafta_arti    n=208 var/yok -0.79/-2.73 t-0.8 q=1.00 ilk/son -0.12/-0.27
+     sar_alt          n=168 var/yok -0.22/-2.80 t+0.7 q=1.00 ilk/son +0.12/+0.06
+     yukselen_dip     n=211 var/yok -1.25/-2.27 t-0.6 q=1.00 ilk/son -0.33/-0.04
+orta (4 saat) görülmemiş         n=22 hisse=13 küme=13 kazanan%55 net+0.28 ortanca+3.22 benzer-1.66 xu-0.61 t+0.97 ilk/son+4.8/-4.3 enYıl%41 
+  şimdiki: T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + düşük cirolu hisse (en alt üçte bir)
+    2025-07-31 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + düşük cirolu hisse (en alt üçte bir)
+    2025-10-30 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + düşük cirolu hisse (en alt üçte bir)
+    2026-01-29 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + düşük cirolu hisse (en alt üçte bir)
+    2026-04-30 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + düşük cirolu hisse (en alt üçte bir)
+    2026-07-30 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + dipler yükseliyor
+    2026-10-29 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + dipler yükseliyor
+   ✔ sar_alt          n=65 var/yok -1.91/+1.72 t-3.4 q=0.01 ilk/son -0.81/-0.66
+   ✔ buyuk_mum        n=41 var/yok -3.81/+1.63 t-2.9 q=0.04 ilk/son -0.67/-0.83
+   ✔ yavas_sar_alt    n=66 var/yok -0.95/+0.98 t-2.8 q=0.04 ilk/son -0.94/-0.19
+   ✔ hacim_dusuk      n=82 var/yok +2.03/-2.30 t+2.5 q=0.07 ilk/son +0.84/+0.68
+     sikisma          n=41 var/yok -2.01/+0.93 t-1.8 q=0.28 ilk/son -0.46/-0.45
+     hacim_sakin      n=40 var/yok +1.87/-0.54 t+1.3 q=0.58 ilk/son +0.03/+0.81
+     ust_fitil_yok    n=98 var/yok +0.49/-0.63 t+1.3 q=0.58 ilk/son +0.77/+0.04
+     yesil_kisa       n=56 var/yok -1.37/+1.03 t-1.2 q=0.58 ilk/son -0.08/-0.59
+     ust20            n=69 var/yok +0.11/+0.11 t-1.1 q=0.58 ilk/son -0.49/-0.05
+     tsi_arti         n=74 var/yok -0.56/+0.80 t-1.1 q=0.58 ilk/son -0.45/+0.02
+     piyasa_iyilesiyor n=79 var/yok -0.58/+0.92 t-1.0 q=0.58 ilk/son -0.37/-0.26
+     piyasa_genis     n=55 var/yok -0.23/+0.32 t-0.9 q=0.69 ilk/son -0.15/-0.31
+uzun (günlük-haftalık) görülmemiş n=20 hisse=17 küme=14 kazanan%45 net-0.98 ortanca-5.50 benzer+2.73 xu-1.01 t-1.03 ilk/son+0.5/-2.5 enYıl%35 
+  şimdiki: T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+    2025-08-04 T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+    2025-11-03 T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+    2026-02-02 T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+    2026-05-04 T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+    2026-08-03 T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+    2026-11-02 T0: yeşil evre en az 20 mum sürmüş + LRC çizgisi yukarı eğimli + hisselerin yarısından fazlası 50 günlük ortalamasının üstünde
+     buyuk_mum        n=75 var/yok +1.54/+10.37 t-2.0 q=0.70 ilk/son -0.22/-1.73
+     ust50            n=136 var/yok +15.80/+0.14 t+1.8 q=0.70 ilk/son +0.31/+1.51
+     sikisma          n=68 var/yok +0.13/+10.53 t-1.8 q=0.70 ilk/son -0.30/-1.26
+     dip_bolgesi      n=119 var/yok +0.74/+13.51 t-1.6 q=0.70 ilk/son -0.22/-1.43
+     xu_hafta_arti    n=144 var/yok +13.67/+1.54 t+1.6 q=0.70 ilk/son +0.45/+0.79
+     yukselen_dip     n=174 var/yok +11.71/+1.31 t+1.4 q=0.75 ilk/son -0.08/+1.60
+     trend            n=122 var/yok +14.04/+3.02 t+1.3 q=0.75 ilk/son +0.11/+1.67
+     piyasa_iyilesiyor n=130 var/yok +13.54/+2.85 t+1.3 q=0.75 ilk/son +0.33/+0.82
+     tepe_bolgesi     n=60 var/yok +28.74/+2.08 t+1.2 q=0.75 ilk/son +0.27/+2.35
+     yavas_sar_alt    n=132 var/yok +5.25/+10.46 t-1.0 q=0.76 ilk/son -0.02/-1.20
+     ust20            n=135 var/yok +14.41/+1.62 t+0.9 q=0.76 ilk/son +0.08/+0.92
+     tsi_donus        n=58 var/yok +1.81/+9.60 t-0.9 q=0.76 ilk/son -0.05/-0.74
+süre 0.2 dk
