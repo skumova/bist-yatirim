@@ -243,3 +243,90 @@ uzun (günlük-haftalık) görülmemiş n=20 hisse=17 küme=14 kazanan%45 net-0.
      ust20            n=135 var/yok +14.41/+1.62 t+0.9 q=0.76 ilk/son +0.08/+0.92
      tsi_donus        n=58 var/yok +1.81/+9.60 t-0.9 q=0.76 ilk/son -0.05/-0.74
 süre 0.2 dk
+   dilim  hisse                 son      fiyat        sma20     ciro_mTL  ciro_sira    durum             turuncu  mum_once  sma_ustu_mum_once yeni_mum sar_alt
+0     1s  ALVES 2026-12-25 09:00:00       0.30       0.3000     3.091646   0.158909    yesil                 NaT       NaN                NaN      NaN     NaN
+1     1s  ATEKS 2026-12-25 09:00:00      55.80      53.8450     0.512171   0.012841    yesil                 NaT       NaN                NaN      NaN     NaN
+2     1s  ATSYH 2026-12-25 09:00:00      69.00      62.1625     2.183932   0.109149    yesil                 NaT       NaN                NaN      NaN     NaN
+3     1s   AYES 2026-12-25 09:00:00       6.20       6.2510     2.185881   0.110754    yesil                 NaT       NaN                NaN      NaN     NaN
+4     1s  BALAT 2026-12-25 09:00:00      35.02      38.0390     1.570544   0.080257    yesil                 NaT       NaN                NaN      NaN     NaN
+5     1s  BARMA 2026-12-25 09:00:00       3.80       3.6630     1.851430   0.093098    yesil                 NaT       NaN                NaN      NaN     NaN
+6     1s  BASCM 2026-12-25 09:00:00       8.75       8.5930     0.712564   0.024077    yesil                 NaT       NaN                NaN      NaN     NaN
+7     1s   BRKO 2026-12-25 09:00:00       4.89       4.9670     2.180644   0.105939    yesil                 NaT       NaN                NaN      NaN     NaN
+8     1s  BRMEN 2026-12-25 09:00:00       4.40       4.0980     0.905892   0.040128    yesil                 NaT       NaN                NaN      NaN     NaN
+9     1s   CASA 2026-12-25 09:00:00      38.74      38.0010     0.835613   0.033708    yesil                 NaT       NaN                NaN      NaN     NaN
+10    1s  CMENT 2026-12-25 09:00:00     220.90     222.5250     1.033467   0.049759    yesil                 NaT       NaN                NaN      NaN     NaN
+11    1s  DIRIT 2026-12-25 09:00:00      15.16      15.2800     0.458348   0.011236    yesil                 NaT       NaN                NaN      NaN     NaN
+12    1s   EKIZ 2026-12-25 09:00:00      32.00      32.4140     0.738043   0.027287    yesil                 NaT       NaN                NaN      NaN     NaN
+13    1s  EMNIS 2026-12-25 09:00:00     125.70     128.1050     0.728720   0.025682    yesil                 NaT       NaN                NaN      NaN     NaN
+14    1s  ENPRA 2026-12-25 09:00:00      37.90      36.5270     1.747194   0.088283    yesil                 NaT       NaN                NaN      NaN     NaN
+15    1s  EUHOL 2026-12-25 09:00:00       3.99       3.9070     2.027410   0.097913    yesil                 NaT       NaN                NaN      NaN     NaN
+16    1s  GATEG 2026-12-25 09:00:00      68.00      71.3175     1.637280   0.081862    yesil                 NaT       NaN                NaN      NaN     NaN
+17    1s  GUNDG 2026-12-25 09:00:00      39.84      36.3310     5.036773   0.237560  turuncu 2026-12-24 12:00:00       4.0                0.0    False    True
+18    1s  INTEK 2026-12-25 09:00:00     181.60     192.4600     1.409894   0.073836    yesil                 NaT       NaN                NaN      NaN     NaN
+19    1s  ISBIR 2026-12-25 09:00:00      40.00      38.3410     2.174530   0.104334    yesil                 NaT       NaN                NaN      NaN     NaN
+20    1s  ISBTR 2026-12-24 17:00:00  363000.00  352902.3750     3.965603   0.200642    yesil                 NaT       NaN                NaN      NaN     NaN
+21    1s   KENT 2026-12-25 09:00:00     213.10     216.6500     1.242384   0.067416    yesil                 NaT       NaN                NaN      NaN     NaN
+22    1s  KERVN 2026-12-25 09:00:00       4.66       5.0790     2.291319   0.112360    yesil                 NaT       NaN                NaN      NaN     NaN
+23    1s  KLNMA 2026-12-25 09:00:00       5.65       5.6830     2.148522   0.101124    yesil                 NaT       NaN                NaN      NaN     NaN
+24    1s  KONTR 2026-12-25 09:00:00       1.68       1.7055     4.985582   0.232745    yesil                 NaT       NaN                NaN      NaN     NaN
+25    1s  KSTUR 2026-12-25 09:00:00    1400.00    1326.4500     0.847831   0.035313    yesil                 NaT       NaN                NaN      NaN     NaN
+26    1s  MEGAP 2026-12-21 18:00:00       0.85       0.8370     0.965212   0.043339    yesil                 NaT       NaN                NaN      NaN     NaN
+27    1s  MMCAS 2026-12-25 09:00:00      10.11      10.2005     0.527107   0.016051    yesil                 NaT       NaN                NaN      NaN     NaN
+28    1s   ORMA 2026-12-25 09:00:00     107.10     108.0300     0.439096   0.009631    yesil                 NaT       NaN                NaN      NaN     NaN
+29    1s  PEKGY 2026-12-25 09:00:00       0.79       0.7545    52.140453   0.756019    yesil                 NaT       NaN                NaN      NaN     NaN
+30    1s  QNBFK 2026-12-25 09:00:00      30.88      30.6440     0.667732   0.019262    yesil                 NaT       NaN                NaN      NaN     NaN
+31    1s  QNBTR 2026-12-25 09:00:00     132.40     129.1100     1.770020   0.089888    yesil                 NaT       NaN                NaN      NaN     NaN
+32    1s  RALYH 2026-12-25 09:00:00       3.85       3.8470    15.090917   0.468700    yesil                 NaT       NaN                NaN      NaN     NaN
+33    1s  SEKUR 2026-12-25 09:00:00       1.63       1.4090     1.148814   0.060995    yesil                 NaT       NaN                NaN      NaN     NaN
+34    1s  SNPAM 2026-12-25 09:00:00      13.04      13.1105     0.518706   0.014446    yesil                 NaT       NaN                NaN      NaN     NaN
+35    1s  SODSN 2026-12-25 09:00:00       5.30       5.2195     0.348343   0.008026    yesil                 NaT       NaN                NaN      NaN     NaN
+36    1s  SUMAS 2026-12-25 09:00:00     137.50     134.3150     0.783345   0.030498    yesil                 NaT       NaN                NaN      NaN     NaN
+37    1s  TRILC 2026-12-25 09:00:00       0.73       0.6250     2.963819   0.149278    yesil                 NaT       NaN                NaN      NaN     NaN
+38    1s  TUCLK 2026-12-25 09:00:00       0.72       0.7605     1.698522   0.083467    yesil                 NaT       NaN                NaN      NaN     NaN
+39    1s   USAK 2026-12-25 09:00:00       0.35       0.3460     2.694617   0.133226    yesil                 NaT       NaN                NaN      NaN     NaN
+40    1s  YBTAS 2026-12-25 09:00:00       8.90       8.9245     0.235630   0.001605    yesil                 NaT       NaN                NaN      NaN     NaN
+41    1s  YONGA 2026-12-25 09:00:00      23.56      23.6800     0.287009   0.006421    yesil                 NaT       NaN                NaN      NaN     NaN
+42    1s  YYAPI 2026-12-25 09:00:00       0.39       0.3965     1.153545   0.064205    yesil                 NaT       NaN                NaN      NaN     NaN
+43    2s  ALVES 2026-12-25 09:00:00       0.30       0.2990     2.561067   0.120385  turuncu 2026-12-24 17:00:00       1.0                1.0    False   False
+44    2s  BRMEN 2026-12-25 09:00:00       4.40       4.0950     0.558489   0.028892  turuncu 2026-12-21 11:00:00      15.0                5.0    False   False
+45    2s  GATEG 2026-12-25 09:00:00      68.00      72.7725     0.962975   0.041734  turuncu 2026-12-18 11:00:00      19.0                NaN    False   False
+46    2s  RALYH 2026-12-25 09:00:00       3.85       3.9440    10.621547   0.359551    yesil                 NaT       NaN                NaN      NaN     NaN
+47    2s  TUCLK 2026-12-25 09:00:00       0.72       0.7595     1.246173   0.069021    yesil                 NaT       NaN                NaN      NaN     NaN
+48    2s   USAK 2026-12-25 09:00:00       0.35       0.3460     1.971447   0.101124    yesil                 NaT       NaN                NaN      NaN     NaN
+49    4s  ALKLC 2026-12-24 17:00:00      24.56      26.1140    18.866354   0.473515    yesil                 NaT       NaN                NaN      NaN     NaN
+50    4s  ALVES 2026-12-24 17:00:00       0.30       0.3025     1.894850   0.104334    yesil                 NaT       NaN                NaN      NaN     NaN
+51    4s  ANELE 2026-12-24 17:00:00      11.37      12.0670    31.949728   0.619583    yesil                 NaT       NaN                NaN      NaN     NaN
+52    4s  BIGEN 2026-12-24 17:00:00      28.78      29.7860   129.073548   0.839486    yesil                 NaT       NaN                NaN      NaN     NaN
+53    4s  BIGTK 2026-12-24 17:00:00      37.70      37.9630    25.855692   0.560193    yesil                 NaT       NaN                NaN      NaN     NaN
+54    4s  DSTKF 2026-12-24 17:00:00     101.00     114.6500    47.953528   0.715891    yesil                 NaT       NaN                NaN      NaN     NaN
+55    4s  DUNYH 2026-12-24 17:00:00      10.48      10.7675    37.606134   0.669342    yesil                 NaT       NaN                NaN      NaN     NaN
+56    4s  EDATA 2026-12-24 17:00:00       3.19       3.3415    42.834253   0.696629    yesil                 NaT       NaN                NaN      NaN     NaN
+57    4s  GUNDG 2026-12-24 17:00:00      36.24      41.8570     4.321006   0.173355    yesil                 NaT       NaN                NaN      NaN     NaN
+58    4s  HEDEF 2026-12-24 17:00:00       4.78       5.2360  2534.542628   0.980738    yesil                 NaT       NaN                NaN      NaN     NaN
+59    4s  IEYHO 2026-12-24 17:00:00       6.98       8.0820   266.643973   0.905297  turuncu 2026-12-15 13:00:00      22.0               22.0    False    True
+60    4s  KTLEV 2026-12-24 17:00:00      11.55      10.9925  9068.514565   1.000000    yesil                 NaT       NaN                NaN      NaN     NaN
+61    4s  KUYAS 2026-12-24 17:00:00       7.76       8.6135    97.290073   0.815409  turuncu 2026-12-14 17:00:00      24.0               24.0    False   False
+62    4s  LIDER 2026-12-24 17:00:00       4.53       5.0455   150.182210   0.853933    yesil                 NaT       NaN                NaN      NaN     NaN
+63    4s  MAGEN 2026-12-24 17:00:00       1.83       2.0495   132.309227   0.845907    yesil                 NaT       NaN                NaN      NaN     NaN
+64    4s  MANAS 2026-12-24 17:00:00       4.45       4.7640    54.360599   0.735152  turuncu 2026-12-22 13:00:00       7.0                NaN    False   False
+65    4s  ODINE 2026-12-24 17:00:00      42.68      48.5155   954.389236   0.961477    yesil                 NaT       NaN                NaN      NaN     NaN
+66    4s  OZATD 2026-12-24 17:00:00      91.60      96.0025    99.107802   0.818620    yesil                 NaT       NaN                NaN      NaN     NaN
+67    4s  PASEU 2026-12-24 17:00:00      21.50      22.9410   313.230612   0.914928    yesil                 NaT       NaN                NaN      NaN     NaN
+68    4s  PEKGY 2026-12-24 17:00:00       0.75       0.8275    31.177705   0.608347    yesil                 NaT       NaN                NaN      NaN     NaN
+69    4s  PRZMA 2026-12-24 17:00:00       4.15       4.4645     2.763679   0.115570    yesil                 NaT       NaN                NaN      NaN     NaN
+70    4s  RALYH 2026-12-24 17:00:00       3.85       4.1260     9.523130   0.314607    yesil                 NaT       NaN                NaN      NaN     NaN
+71    4s  SVGYO 2026-12-24 17:00:00       2.70       2.5855    51.024289   0.725522  turuncu 2026-12-24 17:00:00       0.0                0.0    False    True
+72    4s  TEHOL 2026-12-24 17:00:00       2.12       2.2610    99.064577   0.817014    yesil                 NaT       NaN                NaN      NaN     NaN
+73    4s  TMPOL 2026-12-24 17:00:00      58.90      61.9300    57.157660   0.752809    yesil                 NaT       NaN                NaN      NaN     NaN
+74    4s   UFUK 2026-12-24 17:00:00      72.75      78.0575   105.720343   0.826645    yesil                 NaT       NaN                NaN      NaN     NaN
+75    4s   USAK 2026-12-24 17:00:00       0.35       0.3500     1.557683   0.094703    yesil                 NaT       NaN                NaN      NaN     NaN
+76    1g  ADESE 2026-12-24 09:00:00       0.41       0.4375    26.652865   0.553772    yesil                 NaT       NaN                NaN      NaN     NaN
+77    1g  BORLS 2026-12-24 09:00:00       1.21       1.3390    19.878694   0.475120  turuncu 2026-11-25 09:00:00      21.0                NaN    False   False
+78    1g  EMKEL 2026-12-24 09:00:00       4.33       4.9545    38.292975   0.645265    yesil                 NaT       NaN                NaN      NaN     NaN
+79    1g   ESEN 2026-12-24 09:00:00       1.45       1.6705    17.240624   0.436597    yesil                 NaT       NaN                NaN      NaN     NaN
+80    1g  GZNMI 2026-12-24 09:00:00      16.12      19.6975    64.065831   0.751204  turuncu 2026-12-07 09:00:00      13.0               13.0    False   False
+81    1g  KLRHO 2026-12-24 09:00:00       7.77       9.1375   102.640016   0.812199    yesil                 NaT       NaN                NaN      NaN     NaN
+82    1g  KONTR 2026-12-24 09:00:00       1.68       1.8330     4.564877   0.155698    yesil                 NaT       NaN                NaN      NaN     NaN
+83    1g  SMRVA 2026-12-24 09:00:00       3.03       3.7050    42.175136   0.667737    yesil                 NaT       NaN                NaN      NaN     NaN
+84    1g  TEKTU 2026-12-24 09:00:00       2.97       3.2385    12.356844   0.345104  turuncu 2026-11-30 09:00:00      18.0               17.0    False   False
+85    1g  YYAPI 2026-12-24 09:00:00       0.39       0.4190     0.952766   0.043339    yesil                 NaT       NaN                NaN      NaN     NaN
