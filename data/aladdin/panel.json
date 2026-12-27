@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-26T00:31+00:00",
- "tarih": "2026-12-26",
+ "guncelleme": "2026-12-27T21:31+00:00",
+ "tarih": "2026-12-28",
  "rejim": {
   "ad": "NÖTR",
   "skor": 1,
@@ -1268,7 +1268,7 @@
   "tur_20g_%": -4.247635425623386,
   "tur_hacim_z": -0.5219850582477769,
   "tur_eem_20g_%": -5.438043039838192,
-  "usdtry_20g_%": 1.7065720760666148,
+  "usdtry_20g_%": 1.6243766789295844,
   "sepet": [
    {
     "hisse": "ASELS",
@@ -1439,7 +1439,7 @@
   "msci": {
    "duyuru_yaklasik": "2027-02-09",
    "yururluk": "2027-02-26",
-   "gun_kaldi": 62
+   "gun_kaldi": 60
   }
  },
  "faktor_agirlik": {
@@ -1526,7 +1526,7 @@
    "hisse": "SAHOL",
    "sektor": "Finance",
    "agirlik_%": 7.1,
-   "skor": 0.78,
+   "skor": 0.77,
    "fk": 6.6,
    "roe": 6.1,
    "oynaklik_%": 34.9
@@ -1544,7 +1544,7 @@
    "hisse": "TCKRC",
    "sektor": "Producer Manufacturing",
    "agirlik_%": 5.8,
-   "skor": 0.87,
+   "skor": 0.86,
    "fk": 7.4,
    "roe": 38.7,
    "oynaklik_%": 62.9
@@ -1814,15 +1814,15 @@
  "faktor_kaniti": {
   "momentum": {
    "donem": 27,
-   "ic_ort": 0.035,
-   "t": 1.17,
-   "pozitif_%": 67.0
+   "ic_ort": 0.023,
+   "t": 0.73,
+   "pozitif_%": 56.0
   },
   "dusuk_oynaklik": {
    "donem": 27,
-   "ic_ort": 0.041,
-   "t": 0.89,
-   "pozitif_%": 52.0
+   "ic_ort": 0.074,
+   "t": 1.86,
+   "pozitif_%": 56.0
   }
  },
  "model_karne": []
