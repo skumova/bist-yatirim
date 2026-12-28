@@ -1,3 +1,4 @@
+import sys, os; sys.path.insert(0, os.getcwd())
 import pandas as pd, bist_karne as KR, varyant as V
 from bist_veri import veri_getir
 from bist_alim import _yarim_bari_at
