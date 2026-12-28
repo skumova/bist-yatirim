@@ -48,6 +48,17 @@ LAB = "data/lab"
 MODEL = f"{LAB}/model.json"
 RAPOR = f"{LAB}/lab_raporu.md"
 DEFTER = f"{LAB}/yayin_gecmisi.csv"
+MODEL_ADAY = f"{LAB}/model_aday.json"
+DONDUR = f"{LAB}/dondur.json"
+
+
+def dondurma() -> dict | None:
+    """data/lab/dondur.json varsa ve bitiş tarihi geçmediyse deneme dönemi bilgisi."""
+    if not os.path.exists(DONDUR):
+        return None
+    with open(DONDUR, encoding="utf-8") as fh:
+        d = json.load(fh)
+    return d if datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d") <= d["bitis"] else None
 
 ACIKLAMA = {
     "mom_12_1": "12 ay momentum (son ay hariç)",
@@ -434,12 +445,23 @@ def model_oku(yol: str | None = None) -> dict | None:
         return json.load(fh)
 
 
-def gunun_skorlari(veri: dict[str, pd.DataFrame], model: dict) -> pd.Series:
-    P = paneller(veri)
-    U = uygunluk(veri, P)
-    F = ozellikler(veri, P)
+_ONBELLEK: dict = {}
+
+
+def _hazirla(veri):
+    """Aynı veri için paneller/özellikler bir kez hesaplanır (günlük raporda birden çok skor çağrısı)."""
+    k = id(veri)
+    if _ONBELLEK.get("k") != k:
+        P = paneller(veri)
+        U = uygunluk(veri, P)
+        _ONBELLEK.update(k=k, v=(P, U, ozellikler(veri, P)))
+    return _ONBELLEK["v"]
+
+
+def gunun_skorlari(veri: dict[str, pd.DataFrame], model: dict, secim: str | None = None) -> pd.Series:
+    P, U, F = _hazirla(veri)
     S = birlesik_skor(F, {k: int(v) for k, v in model["isaret"].items()}, U)
-    if model.get("secim") == "notr":
+    if (secim or model.get("secim")) == "notr":
         S = notr_skor(S, buyukluk_grubu(P, U))
     son = S.index[-1]
     return S.loc[son].dropna().sort_values(ascending=False)
@@ -449,9 +471,7 @@ def gunun_potansiyel(veri: dict[str, pd.DataFrame], model: dict) -> pd.Series:
     pt = model.get("potansiyel") or {}
     if not pt.get("isaret"):
         return pd.Series(dtype=float)
-    P = paneller(veri)
-    U = uygunluk(veri, P)
-    F = ozellikler(veri, P)
+    P, U, F = _hazirla(veri)
     S = birlesik_skor(F, {k: int(v) for k, v in pt["isaret"].items()}, U)
     return S.iloc[-1].dropna().sort_values(ascending=False)
 
@@ -552,7 +572,14 @@ def main() -> None:
         veri = veri_getir(likit_filtre=False)
         sonuc, md = lab(veri)
         os.makedirs(LAB, exist_ok=True)
-        with open(MODEL, "w", encoding="utf-8") as fh:
+        hedef_yol = MODEL
+        dz = dondurma()
+        if dz:                       # deneme dönemi: günlük liste sabit modelle; yeni model gölgede bekler
+            hedef_yol = MODEL_ADAY
+            sonuc["golge"] = True
+            md = (f"> ❄️ **Deneme dönemi ({dz['bas']} → {dz['bitis']}):** günlük listeler {dz['model_tarih']} tarihli "
+                  f"SABİT modelle üretiliyor. Bu yeni sonuç gölge model olarak kaydedildi ve ayrı varyant olarak ölçülüyor.\n\n" + md)
+        with open(hedef_yol, "w", encoding="utf-8") as fh:
             json.dump(sonuc, fh, ensure_ascii=False, indent=1, default=str)
         with open(RAPOR, "w", encoding="utf-8") as fh:
             fh.write(md)

@@ -268,9 +268,15 @@ def main() -> None:
         if not a.tarih:                      # karne: yayınlanmış seçimlerin gerçekleşen sonucu
             try:
                 import bist_karne as KR  # noqa: PLC0415
-                k = KR.karne(veri, KR.xu100_indir(), kisa=not a.haftalik)
+                xu = KR.xu100_indir()
+                k = KR.karne(veri, xu, kisa=not a.haftalik)
                 if k:
                     md += "\n\n---\n\n" + k
+                import varyant as VR  # noqa: PLC0415
+                VR.kaydet(veri, max(d.index[-1] for d in veri.values() if len(d)))
+                vk = VR.karne(veri, xu)
+                if vk:
+                    md += "\n\n---\n\n" + vk
             except Exception as e:  # noqa: BLE001
                 md += f"\n\n---\n_Karne üretilemedi: {e}_"
         if a.haftalik:
