@@ -189,6 +189,22 @@ def birlesik_skor(F: dict[str, pd.DataFrame], isaret: dict[str, int], mask: pd.D
     return (toplam / sayi.replace(0, np.nan)).where(sayi >= max(1, len(parcalar) // 2))
 
 
+def buyukluk_grubu(P: dict[str, pd.DataFrame], mask: pd.DataFrame, n_grup: int = 3) -> pd.DataFrame:
+    """Her gün likit evreni 63 günlük ortalama TL hacmine göre n_grup'a böler (0 = en küçük)."""
+    ciro = (P["close"] * P["volume"]).rolling(63, min_periods=40).mean().where(mask)
+    return (ciro.rank(axis=1, pct=True) * n_grup).clip(upper=n_grup - 1e-9).apply(np.floor)
+
+
+def notr_skor(S: pd.DataFrame, G: pd.DataFrame) -> pd.DataFrame:
+    """Büyüklükten arındırılmış skor: her hisse yalnız kendi hacim grubundaki hisselerle yarışır.
+    Böylece en iyi %10'luk dilim büyük (BIST30), orta ve küçük hisselerden eşit pay alır."""
+    out = pd.DataFrame(np.nan, index=S.index, columns=S.columns)
+    for g in range(int(np.nanmax(G.to_numpy())) + 1 if G.notna().any().any() else 0):
+        m = G == g
+        out = out.fillna(S.where(m).rank(axis=1, pct=True))
+    return out.where(S.notna())
+
+
 def ust_dilim(S: pd.DataFrame, Y: pd.DataFrame, mask: pd.DataFrame, tarihler, oran=0.10, min_n=10) -> pd.Series:
     out = {}
     for t in tarihler:
@@ -261,6 +277,17 @@ def lab(veri: dict[str, pd.DataFrame]) -> tuple[dict, str]:
                       "yillik": {int(y): {"n": int(r["size"]), "ort": float(r["mean"])} for y, r in yillik.iterrows()}})
         if sonuc["skor_t_sinav"] > 2 and ud.mean() > 0 and p < 0.05:
             sonuc["durum"] = "AKTİF"
+        # Büyüklük-nötr seçim (liste yalnız BIST30'dan çıkmasın): aynı kriterler, hacim grubu içinde sıra
+        G = buyukluk_grubu(P, U)
+        Sn = notr_skor(S, G)
+        udn = ust_dilim(Sn, Y, U, sinav)
+        pn = permutasyon_p(Sn, Y, U, sinav, udn.mean())
+        icn = ic_serisi(Sn, Y, U, sinav)
+        sonuc["notr"] = {"ust_dilim": float(udn.mean()), "ust_dilim_t": _t(udn), "isabet": float((udn > 0).mean()),
+                         "perm_p": pn, "t": _t(icn)}
+        sonuc["notr"]["gecti"] = bool(sonuc["notr"]["t"] > 2 and udn.mean() > 0 and pn < 0.05)
+        # Tek yöntem: büyüklük-nötr seçim sınavı geçtiyse liste onunla üretilir
+        sonuc["secim"] = "notr" if sonuc["notr"]["gecti"] else "ham"
     try:
         sonuc["ml"] = ml_sinav(F, Y, U, tarihler, kes)
     except Exception as e:                                # ML çökse de lab sonucu yayınlanır
@@ -356,6 +383,12 @@ def rapor_md(s: dict, tablo: pd.DataFrame) -> str:
                      " · ".join(f"{y}: {_yuzde(v['ort'])} (n={v['n']})" for y, v in s["yillik"].items()))
     else:
         l.append("Öğrenme döneminde çoklu test düzeltmesinden geçen kriter yok.")
+    n_ = s.get("notr") or {}
+    if n_:
+        l.append(f"\n**⚖️ Büyüklük-nötr seçim (büyük/orta/küçük hisseler eşit pay):** "
+                 f"{'✅ GEÇTİ — günlük liste bununla üretilir' if n_['gecti'] else '🧪 geçmedi — liste ham skorla'} · "
+                 f"IC t={n_['t']:+.2f} · en iyi %10 dilim {_yuzde(n_['ust_dilim'])} / 10 gün "
+                 f"(t={n_['ust_dilim_t']:+.2f}, isabet %{n_['isabet'] * 100:.0f}) · permütasyon p={n_['perm_p']:.3f}")
     ml = s.get("ml") or {}
     if ml.get("n_tarih"):
         l.append(f"\n**🤖 Makine öğrenmesi rakibi (tüm {len(OZELLIKLER)} kriter, ileriye yürüyen):** "
@@ -395,6 +428,8 @@ def gunun_skorlari(veri: dict[str, pd.DataFrame], model: dict) -> pd.Series:
     U = uygunluk(veri, P)
     F = ozellikler(veri, P)
     S = birlesik_skor(F, {k: int(v) for k, v in model["isaret"].items()}, U)
+    if model.get("secim") == "notr":
+        S = notr_skor(S, buyukluk_grubu(P, U))
     son = S.index[-1]
     return S.loc[son].dropna().sort_values(ascending=False)
 
@@ -506,6 +541,8 @@ def main() -> None:
                                "perm_p": sonuc.get("perm_p", np.nan),
                                "canli_ort": (sonuc.get("canli") or {}).get("ort", np.nan),
                                "ml_ust_dilim": (sonuc.get("ml") or {}).get("ust_dilim", np.nan),
+                               "notr_ust_dilim": (sonuc.get("notr") or {}).get("ust_dilim", np.nan),
+                               "secim": sonuc.get("secim", "ham"),
                                "ml_t": (sonuc.get("ml") or {}).get("t", np.nan),
                                "kriterler": " ".join(f"{k}{'+' if v > 0 else '-'}" for k, v in sonuc["isaret"].items())}])
         yol = f"{LAB}/lab_gecmisi.csv"

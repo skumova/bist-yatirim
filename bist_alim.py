@@ -107,6 +107,7 @@ def istatistik_bolumu(veri: dict[str, pd.DataFrame], n: int = 10, defter: bool =
     if not model or not model.get("isaret"):
         return ""
     skor = LB.gunun_skorlari(veri, model)
+    notr = model.get("secim") == "notr"
     if skor.empty:
         return ""
     aktif = model.get("durum") == "AKTİF"
@@ -116,7 +117,9 @@ def istatistik_bolumu(veri: dict[str, pd.DataFrame], n: int = 10, defter: bool =
          f"Model {model['tarih']} tarihli lab çalışmasından · kriterler: "
          + ", ".join(LB.ACIKLAMA.get(k, k) for k in model["isaret"]),
          f"Sınav dönemi: en iyi %10 dilimin 10 günlük net piyasa-üstü getirisi "
-         f"{model.get('ust_dilim_net_fazla', float('nan')) * 100:+.2f}% · permütasyon p={model.get('perm_p', 1):.3f}", "",
+         f"{(model.get('notr') or {}).get('ust_dilim', float('nan')) * 100 if notr else model.get('ust_dilim_net_fazla', float('nan')) * 100:+.2f}% · "
+         f"permütasyon p={(model.get('notr') or {}).get('perm_p', 1) if notr else model.get('perm_p', 1):.3f}"
+         + (" · seçim büyüklük-nötr (BIST30 / orta / küçük hisseler eşit yarışır)" if notr else ""), "",
          "| # | Hisse | Skor | Alış | Stop (2·ATR) | Hedef (+2·ATR) | MC hedef önce | Çıkış |",
          "|---|---|---|---|---|---|---|---|"]
     kayit = []
@@ -142,8 +145,8 @@ def istatistik_bolumu(veri: dict[str, pd.DataFrame], n: int = 10, defter: bool =
 def rapor(veri: dict[str, pd.DataFrame], defter: bool = True) -> str:
     tarih = max(d.index[-1] for d in veri.values() if len(d))
     L = [f"## 🟢 BIST GÜNLÜK RAPOR — {pd.Timestamp(tarih):%d.%m.%Y} kapanışına göre", "",
-         "> **Durum (23.12.2026):** Gerçek parayla kullanılacak, testi geçmiş bir BIST alım sistemi henüz yok. "
-         "Aşağıdaki liste izleme amaçlıdır; elenen setup'lar ELENENLER.md'de.", ""]
+         "> **Tek yöntem:** her cumartesi kendini yeniden sınayan istatistik modeli (teknik + bilanço + sektör). "
+         "Liste izleme amaçlıdır; yayınlanan her seçimin gerçek sonucu karnede ölçülür.", ""]
     n = 0
     try:
         ist = istatistik_bolumu(veri, defter=defter)
@@ -151,17 +154,6 @@ def rapor(veri: dict[str, pd.DataFrame], defter: bool = True) -> str:
             L.append(ist); n = ist.count("| **")
     except Exception as e:  # noqa: BLE001
         L.append(f"_İstatistik modeli bölümü üretilemedi: {e}_")
-    if defter:
-        try:
-            import bist_ileri as BI  # noqa: PLC0415
-            import bist_lab as LB  # noqa: PLC0415
-            m = LB.model_oku()
-            skor = LB.gunun_skorlari(veri, m) if m and m.get("isaret") else None
-            bol = BI.gunluk(veri, skor, tarih)
-            if bol:
-                L += ["", "---", "", bol]
-        except Exception as e:  # noqa: BLE001
-            L.append(f"\n_BIST-TREND ileri test bölümü üretilemedi: {e}_")
     L.append(f"\n<!-- aday: {n} -->")
     return "\n".join(L)
 
