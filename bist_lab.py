@@ -40,6 +40,7 @@ import pandas as pd
 
 from bist_veri import CFG as BK, atr, cmf, likidite_maskesi, rsi, tech_cheapness, veri_getir
 from temel_ozellik import ACIKLAMA_SEKTOR, ACIKLAMA_TEMEL, temel_paneller
+import potansiyel as PT
 
 UFUK = 10
 MALIYET_GIDIS_DONUS = 0.0026
@@ -75,8 +76,10 @@ ACIKLAMA = {
 TEKNIK = list(ACIKLAMA)
 ACIKLAMA.update(ACIKLAMA_TEMEL)
 ACIKLAMA.update(ACIKLAMA_SEKTOR)
+ACIKLAMA.update(PT.ACIKLAMA_TOPLAMA)
 OZELLIKLER = list(ACIKLAMA)
-GRUP = {k: ("Teknik" if k in TEKNIK else "Temel" if k in ACIKLAMA_TEMEL else "Sektör") for k in OZELLIKLER}
+GRUP = {k: ("Teknik" if k in TEKNIK else "Temel" if k in ACIKLAMA_TEMEL else "Sektör" if k in ACIKLAMA_SEKTOR
+            else "Toplama") for k in OZELLIKLER}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -127,6 +130,7 @@ def ozellikler(veri: dict[str, pd.DataFrame], P: dict[str, pd.DataFrame]) -> dic
     for k, v in tek.items():
         f[k] = pd.DataFrame(v).reindex(index=idx, columns=C.columns)
     f.update(temel_paneller(idx, C.columns, C))           # bilanço (yayın gecikmeli) + sektör
+    f.update(PT.toplama_ozellikleri(P))                    # toplama izi (fiyat/hacim/halka açıklık)
     return {k: f[k].replace([np.inf, -np.inf], np.nan) for k in OZELLIKLER}
 
 
@@ -289,6 +293,11 @@ def lab(veri: dict[str, pd.DataFrame]) -> tuple[dict, str]:
         # Tek yöntem: büyüklük-nötr seçim sınavı geçtiyse liste onunla üretilir
         sonuc["secim"] = "notr" if sonuc["notr"]["gecti"] else "ham"
     try:
+        sonuc["potansiyel"] = PT.potansiyel_lab(F, P, U, tarihler, ic_serisi, _t, _p_iki_yonlu,
+                                                benjamini_hochberg, birlesik_skor, ACIKLAMA)
+    except Exception as e:                                # noqa: BLE001
+        sonuc["potansiyel"] = {"hata": str(e)[:200]}
+    try:
         sonuc["ml"] = ml_sinav(F, Y, U, tarihler, kes)
     except Exception as e:                                # ML çökse de lab sonucu yayınlanır
         sonuc["ml"] = {"hata": str(e)[:200]}
@@ -389,6 +398,8 @@ def rapor_md(s: dict, tablo: pd.DataFrame) -> str:
                  f"{'✅ GEÇTİ — günlük liste bununla üretilir' if n_['gecti'] else '🧪 geçmedi — liste ham skorla'} · "
                  f"IC t={n_['t']:+.2f} · en iyi %10 dilim {_yuzde(n_['ust_dilim'])} / 10 gün "
                  f"(t={n_['ust_dilim_t']:+.2f}, isabet %{n_['isabet'] * 100:.0f}) · permütasyon p={n_['perm_p']:.3f}")
+    pt = s.get("potansiyel") or {}
+    l.append(PT.potansiyel_md(pt, ACIKLAMA) if not pt.get("hata") else f"\n_Potansiyel hedefi çalışmadı: {pt['hata']}_")
     ml = s.get("ml") or {}
     if ml.get("n_tarih"):
         l.append(f"\n**🤖 Makine öğrenmesi rakibi (tüm {len(OZELLIKLER)} kriter, ileriye yürüyen):** "
@@ -432,6 +443,17 @@ def gunun_skorlari(veri: dict[str, pd.DataFrame], model: dict) -> pd.Series:
         S = notr_skor(S, buyukluk_grubu(P, U))
     son = S.index[-1]
     return S.loc[son].dropna().sort_values(ascending=False)
+
+
+def gunun_potansiyel(veri: dict[str, pd.DataFrame], model: dict) -> pd.Series:
+    pt = model.get("potansiyel") or {}
+    if not pt.get("isaret"):
+        return pd.Series(dtype=float)
+    P = paneller(veri)
+    U = uygunluk(veri, P)
+    F = ozellikler(veri, P)
+    S = birlesik_skor(F, {k: int(v) for k, v in pt["isaret"].items()}, U)
+    return S.iloc[-1].dropna().sort_values(ascending=False)
 
 
 def defter_yaz(tarih, satirlar: list[dict], yol: str | None = None) -> None:
@@ -543,6 +565,8 @@ def main() -> None:
                                "ml_ust_dilim": (sonuc.get("ml") or {}).get("ust_dilim", np.nan),
                                "notr_ust_dilim": (sonuc.get("notr") or {}).get("ust_dilim", np.nan),
                                "secim": sonuc.get("secim", "ham"),
+                               "pot_durum": (sonuc.get("potansiyel") or {}).get("durum", ""),
+                               "pot_kat": (sonuc.get("potansiyel") or {}).get("kat", np.nan),
                                "ml_t": (sonuc.get("ml") or {}).get("t", np.nan),
                                "kriterler": " ".join(f"{k}{'+' if v > 0 else '-'}" for k, v in sonuc["isaret"].items())}])
         yol = f"{LAB}/lab_gecmisi.csv"

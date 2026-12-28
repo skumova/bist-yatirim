@@ -142,6 +142,54 @@ def istatistik_bolumu(veri: dict[str, pd.DataFrame], n: int = 10, defter: bool =
     return "\n".join(l)
 
 
+def potansiyel_bolumu(veri: dict[str, pd.DataFrame], n: int = 10, defter: bool = True) -> str:
+    """Aynı lab'ın ikinci hedefi: 20 günde +%20 (−%10'dan önce) potansiyeli + alım zamanı."""
+    import os  # noqa: PLC0415
+    import bist_lab as LB  # noqa: PLC0415
+    model = LB.model_oku()
+    pt = (model or {}).get("potansiyel") or {}
+    if not pt.get("isaret"):
+        return ""
+    skor = LB.gunun_potansiyel(veri, model)
+    if skor.empty:
+        return ""
+    kirilim = pt.get("zamanlama") == "kirilim"
+    tarih = max(d.index[-1] for d in veri.values() if len(d))
+    a = pt.get("A") or {}
+    l = [f"## 🚀 YÜKSEK POTANSİYEL — 20 iş gününde +%20 adayı {n} hisse "
+         f"({'✅ sınavı geçti' if pt.get('durum') == 'AKTİF' else '🧪 izleme'})",
+         f"Sınav döneminde bu skorun en iyi %10'u: patlama oranı %{a.get('patlama', 0) * 100:.0f} "
+         f"(tüm hisselerde %{pt.get('taban', 0) * 100:.0f}) · toplama izi + temel + teknik kriterler · "
+         f"zamanlama: **{'KIRILIMDA AL' if kirilim else 'ertesi açılışta al'}**", "",
+         "| # | Hisse | Skor | Kapanış | Ne zaman al | Stop (−%10) | Hedef (+%20) | Çıkış |",
+         "|---|---|---|---|---|---|---|---|"]
+    kayit = []
+    for i, (h, sk) in enumerate(skor.head(n).items(), 1):
+        d = veri[h]
+        c = float(d["close"].iloc[-1])
+        z20 = float(d["high"].iloc[-20:].max())
+        h20 = float(d["volume"].iloc[-20:].mean())
+        if kirilim:
+            ne = f"kapanış > {_f(z20)} ve hacim > {h20 * 1.5 / 1e6:,.1f}M lot (10 gün içinde) → ertesi açılış"
+            baz = max(c, z20)
+        else:
+            ne = "ertesi açılış"
+            baz = c
+        l.append(f"| {i} | **{h}** | {sk:.2f} | {_f(c)} | {ne} | {_f(baz * 0.9)} | {_f(baz * 1.2)} | 20. iş günü |")
+        kayit.append({"tarih": str(pd.Timestamp(tarih).date()), "hisse": h, "skor": round(float(sk), 4),
+                      "kapanis": round(c, 4), "tetik": round(z20, 4) if kirilim else "", "durum": pt.get("durum")})
+    l.append("\n_Stop ve hedef giriş fiyatına göre: −%10 / +%20. Kırılım gelmezse alım yapılmaz. "
+             "Kurum bazlı takas verisi ücretsiz kaynakta olmadığından toplama fiyat-hacim izinden ölçülür._")
+    if defter:
+        yol = "data/lab/potansiyel_defter.csv"
+        yeni = pd.DataFrame(kayit)
+        if os.path.exists(yol):
+            eski = pd.read_csv(yol)
+            yeni = pd.concat([eski[eski["tarih"] != yeni["tarih"].iloc[0]], yeni], ignore_index=True)
+        yeni.to_csv(yol, index=False)
+    return "\n".join(l)
+
+
 def rapor(veri: dict[str, pd.DataFrame], defter: bool = True) -> str:
     tarih = max(d.index[-1] for d in veri.values() if len(d))
     L = [f"## 🟢 BIST GÜNLÜK RAPOR — {pd.Timestamp(tarih):%d.%m.%Y} kapanışına göre", "",
@@ -154,6 +202,12 @@ def rapor(veri: dict[str, pd.DataFrame], defter: bool = True) -> str:
             L.append(ist); n = ist.count("| **")
     except Exception as e:  # noqa: BLE001
         L.append(f"_İstatistik modeli bölümü üretilemedi: {e}_")
+    try:
+        pb = potansiyel_bolumu(veri, defter=defter)
+        if pb:
+            L += ["", "---", "", pb]
+    except Exception as e:  # noqa: BLE001
+        L.append(f"\n_Yüksek potansiyel bölümü üretilemedi: {e}_")
     L.append(f"\n<!-- aday: {n} -->")
     return "\n".join(L)
 
