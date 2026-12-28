@@ -31,12 +31,16 @@ def _f(x, d=2):
 
 def sonuclar(defter: pd.DataFrame, fiyat: dict[str, pd.DataFrame], xu100: pd.DataFrame) -> pd.DataFrame:
     satir = []
+    xu100 = xu100.copy()
+    xu100.index = pd.DatetimeIndex(xu100.index).normalize()
     xo = xu100["open"]
     for _, r in defter.iterrows():
         d = fiyat.get(r["hisse"])
-        t = pd.Timestamp(r["tarih"])
+        t = pd.Timestamp(r["tarih"]).normalize()
         if d is None or d.empty:
             continue
+        d = d.copy()
+        d.index = pd.DatetimeIndex(d.index).normalize()
         sonra = d.index[d.index > t]
         if len(sonra) == 0:
             satir.append({**r, "durum_s": "bekliyor"})

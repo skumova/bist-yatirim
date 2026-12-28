@@ -81,13 +81,17 @@ def _olc(d: pd.DataFrame, gi: int):
 def sonuclar(fiyat: dict[str, pd.DataFrame], xu: pd.DataFrame) -> pd.DataFrame:
     if not os.path.exists(DEFTER):
         return pd.DataFrame()
+    xu = xu.copy()
+    xu.index = pd.DatetimeIndex(xu.index).normalize()
     df = pd.read_csv(DEFTER)
     out = []
     for r in df.itertuples():
         d = fiyat.get(r.hisse)
         if d is None or d.empty:
             continue
-        t = pd.Timestamp(r.tarih)
+        d = d.copy()
+        d.index = pd.DatetimeIndex(d.index).normalize()
+        t = pd.Timestamp(r.tarih).normalize()
         sonra = np.where(d.index > t)[0]
         if not len(sonra):
             continue
