@@ -195,6 +195,14 @@ def rapor(veri: dict[str, pd.DataFrame], defter: bool = True) -> str:
     L = [f"## 🟢 BIST GÜNLÜK RAPOR — {pd.Timestamp(tarih):%d.%m.%Y} kapanışına göre", "",
          "> **Tek yöntem:** her cumartesi kendini yeniden sınayan istatistik modeli (teknik + bilanço + sektör). "
          "Liste izleme amaçlıdır; yayınlanan her seçimin gerçek sonucu karnede ölçülür.", ""]
+    try:
+        import bist_lab as _LB  # noqa: PLC0415
+        dz = _LB.dondurma()
+        if dz:
+            L += [f"> ❄️ **Varyant denemesi:** {dz['bas']} → {dz['toplama_bitis']} her gün AYNI tarama (sabit model "
+                  f"{dz['model_tarih']}). Her liste 20 iş günü sonunda ölçülür; {dz['karar']} tarihinde en iyi varyant standart olur.", ""]
+    except Exception:  # noqa: BLE001
+        pass
     n = 0
     try:
         ist = istatistik_bolumu(veri, defter=defter)
