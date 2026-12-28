@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-28 18:51",
+ "tarih": "2026-12-28 19:08",
  "ogren": [
   "2023-01-24",
   "2025-05-12"
@@ -10,26 +10,30 @@
  ],
  "n_hisse": 537,
  "isaret": {
-  "dusuk_vol": 1,
-  "hacim_soku": -1,
-  "brut_marj": 1,
-  "dusuk_beta": 1,
-  "illikidite": -1,
-  "mom_6_1": 1,
-  "ozgun_vol": 1,
-  "marj_iyilesme": 1,
-  "ciro_trend": -1,
-  "ozkaynak_karlilik": 1,
-  "zirveye_yakin": 1,
+  "piyango": 1,
   "kazanc_getirisi": 1,
-  "atr_yuzde": -1,
-  "defter_piyasa": 1,
+  "ozkaynak_karlilik": 1,
+  "mom_6_1": 1,
+  "satis_piyasa": 1,
+  "marj_iyilesme": 1,
+  "zirveye_yakin": 1,
+  "dusuk_beta": 1,
   "sektor_ici_ucuzluk": 1,
   "mom_12_1": 1,
+  "defter_piyasa": 1,
+  "ozgun_vol": 1,
+  "atr_yuzde": -1,
+  "zirve_kirilim_yakin": 1,
   "ucuzluk": -1,
-  "piyango": 1,
-  "satis_piyasa": 1,
+  "dip_toplama": -1,
+  "obv_ayrisma": 1,
+  "hacim_soku": -1,
+  "illikidite": -1,
+  "dusuk_vol": 1,
+  "ciro_trend": -1,
+  "kucukluk": -1,
   "kar_buyume": 1,
+  "brut_marj": 1,
   "ceyrek_kar_ivme": 1
  },
  "durum": "AKTİF",
@@ -329,50 +333,174 @@
    "IC_sinav": 0.0524,
    "t_sinav": 3.037,
    "secildi": "+"
+  },
+  {
+   "ozellik": "obv_ayrisma",
+   "IC_ogren": 0.0347,
+   "t_ogren": 2.4669,
+   "IC_sinav": 0.0409,
+   "t_sinav": 1.5256,
+   "secildi": "+"
+  },
+  {
+   "ozellik": "sikisma",
+   "IC_ogren": 0.0065,
+   "t_ogren": 0.4948,
+   "IC_sinav": 0.0263,
+   "t_sinav": 1.238,
+   "secildi": ""
+  },
+  {
+   "ozellik": "hacim_kurumasi_donus",
+   "IC_ogren": -0.0043,
+   "t_ogren": -0.3258,
+   "IC_sinav": -0.0098,
+   "t_sinav": -0.5083,
+   "secildi": ""
+  },
+  {
+   "ozellik": "yukari_hacim_payi",
+   "IC_ogren": 0.0001,
+   "t_ogren": 0.0074,
+   "IC_sinav": 0.0156,
+   "t_sinav": 0.8484,
+   "secildi": ""
+  },
+  {
+   "ozellik": "dip_toplama",
+   "IC_ogren": -0.046,
+   "t_ogren": -3.7675,
+   "IC_sinav": -0.0296,
+   "t_sinav": -1.3973,
+   "secildi": "−"
+  },
+  {
+   "ozellik": "halka_aciklik",
+   "IC_ogren": -0.0076,
+   "t_ogren": -0.7676,
+   "IC_sinav": -0.0325,
+   "t_sinav": -2.3582,
+   "secildi": ""
+  },
+  {
+   "ozellik": "kucukluk",
+   "IC_ogren": -0.0737,
+   "t_ogren": -3.2649,
+   "IC_sinav": -0.1177,
+   "t_sinav": -3.8475,
+   "secildi": "−"
+  },
+  {
+   "ozellik": "zirve_kirilim_yakin",
+   "IC_ogren": 0.0382,
+   "t_ogren": 1.9476,
+   "IC_sinav": 0.0591,
+   "t_sinav": 1.9647,
+   "secildi": "+"
   }
  ],
- "skor_IC_sinav": 0.12055244249965341,
- "skor_t_sinav": 3.6963713985422673,
- "ust_dilim_net_fazla": 0.009346692035056914,
- "ust_dilim_t": 1.3052561753386167,
- "ust_dilim_isabet": 0.6410256410256411,
+ "skor_IC_sinav": 0.12686070775010608,
+ "skor_t_sinav": 3.7268850039026775,
+ "ust_dilim_net_fazla": 0.009330054872566034,
+ "ust_dilim_t": 1.2647847184925112,
+ "ust_dilim_isabet": 0.6153846153846154,
  "perm_p": 0.00998003992015968,
  "yillik": {
   "2025": {
    "n": 16,
-   "ort": 0.0035579783171990407
+   "ort": 0.0037434581101669483
   },
   "2026": {
    "n": 23,
-   "ort": 0.013373623317045003
+   "ort": 0.013216383055104525
   }
  },
  "notr": {
-  "ust_dilim": 0.00927821344457801,
-  "ust_dilim_t": 1.3350480750915374,
+  "ust_dilim": 0.010973076394312541,
+  "ust_dilim_t": 1.496644211870249,
   "isabet": 0.6410256410256411,
-  "perm_p": 0.00998003992015968,
-  "t": 3.3707583522003195,
+  "perm_p": 0.005988023952095809,
+  "t": 3.3949686316214307,
   "gecti": true
  },
  "secim": "notr",
+ "potansiyel": {
+  "isaret": {
+   "piyango": -1,
+   "satis_buyume": 1,
+   "kazanc_getirisi": -1,
+   "mom_6_1": 1,
+   "donus_21": -1,
+   "satis_piyasa": -1,
+   "trend_200": 1,
+   "marj_iyilesme": 1,
+   "zirveye_yakin": 1,
+   "hacim_kurumasi_donus": -1,
+   "dusuk_beta": 1,
+   "mom_3": 1,
+   "rsi_14": 1,
+   "sektor_ici_ucuzluk": -1,
+   "mom_12_1": 1,
+   "gun_ici_guc": 1,
+   "defter_piyasa": -1,
+   "ozgun_vol": -1,
+   "atr_yuzde": 1,
+   "ucuzluk": -1,
+   "dip_toplama": -1,
+   "dibe_uzak": 1,
+   "obv_ayrisma": -1,
+   "dusuk_vol": -1,
+   "illikidite": 1,
+   "ciro_trend": 1,
+   "kucukluk": 1,
+   "sektor_ici_goreli": 1,
+   "kar_buyume": 1,
+   "yukari_gun_orani": 1,
+   "ceyrek_kar_ivme": 1,
+   "cmf_20": 1
+  },
+  "durum": "AKTİF",
+  "ogren": [
+   "2023-01-24",
+   "2025-04-25"
+  ],
+  "sinav": [
+   "2025-05-27",
+   "2026-11-30"
+  ],
+  "taban": 0.20925123145647745,
+  "A": {
+   "patlama": 0.3166450216450217,
+   "fazla20": 0.03520012549149052,
+   "t_fazla": 1.618414547302752
+  },
+  "perm_p": 0.001996007984031936,
+  "kat": 1.513228951825219,
+  "n_tarih": 20,
+  "B": {
+   "patlama": 0.31564327485380117,
+   "fazla20": 0.056095436139370826,
+   "tetik_orani": 0.20314422419685574
+  },
+  "zamanlama": "hemen"
+ },
  "ml": {
-  "IC": 0.13270640677242482,
-  "t": 4.514668628666313,
-  "ust_dilim": 0.007318605293678733,
-  "ust_dilim_t": 1.000277133406771,
-  "isabet": 0.5897435897435898,
-  "perm_p": 0.023255813953488372,
+  "IC": 0.1315937870685524,
+  "t": 4.338639967017538,
+  "ust_dilim": 0.009840000032488203,
+  "ust_dilim_t": 1.3406004915494425,
+  "isabet": 0.6410256410256411,
+  "perm_p": 0.009966777408637873,
   "n_tarih": 39,
   "onem": {
-   "hacim_soku": 0.017102489202350284,
-   "atr_yuzde": 0.014062817959039223,
-   "dusuk_beta": 0.011033875849455773,
-   "zirveye_yakin": 0.009176502959881113,
-   "dusuk_vol": 0.0067778299583147366,
-   "donus_5": 0.006554725542305184,
-   "brut_marj": 0.006125495756081419,
-   "gun_ici_guc": 0.006069255529382238
+   "hacim_soku": 0.014505588386498994,
+   "atr_yuzde": 0.013503415449146497,
+   "zirveye_yakin": 0.00945310406742265,
+   "dusuk_beta": 0.0082623022540389,
+   "dusuk_vol": 0.007220171479498568,
+   "brut_marj": 0.00491078411073272,
+   "piyango": 0.004640120372271461,
+   "donus_5": 0.004453185146478152
   },
   "gecti": true
  },
