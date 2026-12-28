@@ -1,1 +1,2 @@
 2026-12-28T11:53 sosyal_bist başladı (run 52289257144)
+2026-12-28T11:53 sosyal_bist bitti: success
