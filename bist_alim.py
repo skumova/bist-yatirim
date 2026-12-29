@@ -1,5 +1,5 @@
 """
-BIST GÜNLÜK RAPOR — İstatistik Lab listesi (izleme) + BIST-TREND ileri testi + haftalık portföy
+BIST GÜNLÜK RAPOR — tek yöntem: öğrenen istatistik modeli (çekirdek + yüksek potansiyel) + karne + varyant denemesi
 =============================================================================================
 
 23.12.2026 TEMİZLİĞİ: Eski alım setup'ları (Likidite süpürme, BOS→OTE+FVG, BANKER) 604 hisse · 5 yıl ·

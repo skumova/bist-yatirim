@@ -117,7 +117,7 @@ jobs:
             }
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
-              title: n ? `BIST alım raporu — ${kap} kapanışı — izleme listesi ${n} hisse + BIST-TREND` : `BIST alım raporu — ${kap} kapanışı — liste yok`,
+              title: n ? `BIST alım raporu — ${kap} kapanışı — çekirdek + yüksek potansiyel listesi` : `BIST alım raporu — ${kap} kapanışı — liste yok`,
               body: rapor + `\n\n@${context.repo.owner}`,
               assignees: [context.repo.owner],
             });
