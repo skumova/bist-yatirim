@@ -159,6 +159,139 @@ def karne(fiyat, xu, kisa=False) -> str:
     return ozet_md(s, kisa) if kisa else tam
 
 
+# ---------------------------------------------------------------------------------------------
+# SEÇİM KURALI (30.12.2026'da onaylandı, data/lab/secim_kurali.md) — karar günü otomatik uygulanır
+# ---------------------------------------------------------------------------------------------
+KURAL = "data/lab/secim_kurali.json"
+SONUC_MD = "data/lab/secim_sonucu.md"
+SONUC_JSON = "data/lab/secim_sonucu.json"
+
+
+def _kural() -> dict:
+    import json  # noqa: PLC0415
+    with open(KURAL, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _gun_ort(g: pd.DataFrame) -> pd.Series:
+    """Her günün listesinin ortalama farkı (günler eşit ağırlık)."""
+    return g.groupby("tarih")["fark"].mean()
+
+
+def _degerlendir(g: pd.DataFrame, K: dict) -> dict:
+    g = g[(g["tamam"] == True) & g["fark"].notna()] if len(g) and "fark" in g else g.iloc[0:0]  # noqa: E712
+    r = {"gun": int(g["tarih"].nunique()) if len(g) else 0, "islem": int(len(g)),
+         "hisse": int(g["hisse"].nunique()) if len(g) else 0}
+    if not len(g):
+        return {**r, "ort": float("nan"), "gun_gecen": float("nan"), "ort_ilk3siz": float("nan"),
+                "stop": float("nan"), "yeterli": False, "gecti": False, "neden": "ölçülmüş işlem yok"}
+    gun = _gun_ort(g)
+    katki = g.groupby("hisse")["fark"].sum().sort_values(ascending=False)
+    kalan = g[~g["hisse"].isin(katki.index[:K["cikarilan_en_iyi_hisse"]])]
+    r.update(ort=float(gun.mean()), gun_gecen=float((gun > 0).mean()),
+             ort_ilk3siz=float(_gun_ort(kalan).mean()) if len(kalan) else float("nan"),
+             stop=float((g["durum"] == "STOP").mean()))
+    eksik = [f"{ad} {r[k]}<{K[a]}" for k, a, ad in [("gun", "asgari_gun", "gün"), ("islem", "asgari_islem", "işlem"),
+                                                    ("hisse", "asgari_hisse", "hisse")] if r[k] < K[a]]
+    r["yeterli"] = not eksik
+    sart = []
+    if not r["ort"] > 0:
+        sart.append("ortalama fark ≤ 0")
+    if not r["gun_gecen"] >= K["gun_gecme_orani"]:
+        sart.append(f"XU100'ü geçen gün oranı < %{K['gun_gecme_orani'] * 100:.0f}")
+    if not r["ort_ilk3siz"] > 0:
+        sart.append("en iyi 3 hisse çıkınca fark ≤ 0")
+    r["gecti"] = r["yeterli"] and not sart
+    r["neden"] = "; ".join((["yetersiz örnek: " + ", ".join(eksik)] if eksik else []) + sart) or "şartları geçti"
+    return r
+
+
+def _kazanan(adaylar: list[str], d: dict, K: dict) -> tuple[str | None, str]:
+    if not adaylar:
+        return None, ""
+    sira = K["basitlik_sirasi"]
+    en = max(d[v]["ort"] for v in adaylar)
+    grp = [v for v in adaylar if en - d[v]["ort"] < K["beraberlik_fark"]]
+    if len(grp) == 1:
+        return grp[0], "en yüksek ortalama fark"
+    mn = min(d[v]["stop"] for v in grp)
+    grp2 = [v for v in grp if d[v]["stop"] - mn <= K["beraberlik_stop"]]
+    if len(grp2) == 1:
+        return grp2[0], "beraberlik (fark < 1 puan) → düşük stop oranı"
+    return sorted(grp2, key=lambda v: sira.index(v) if v in sira else 99)[0], \
+        "beraberlik (fark < 1 puan, stop oranı 5 puan içinde) → daha basit olan"
+
+
+def secim(s: pd.DataFrame, K: dict | None = None) -> tuple[str, dict]:
+    """Onaylı kuralı uygular. s: sonuclar() çıktısı. Dönüş: (markdown, özet)."""
+    K = K or _kural()
+    if s.empty:
+        return "Seçim yapılamadı: kayıt yok.", {"kazanan": None}
+    s = s[(s["tarih"] >= K["liste_bas"]) & (s["tarih"] <= K["liste_bitis"])]
+    acik = int((s["tamam"] == False).sum())  # noqa: E712
+    d = {v: _degerlendir(s[s["varyant"] == v], K) for v in K["basitlik_sirasi"] if v in set(s["varyant"])}
+    gecen = [v for v in d if d[v]["gecti"]]   # madde 4–5: gölgeler de yarışır (basitlik sırasında en sonda)
+    kaz, neden = _kazanan(gecen, d, K)
+    golge = {}
+    for gv, sv in K["golge_karsilik"].items():
+        if gv not in d:
+            continue
+        if not d[gv]["gecti"]:
+            golge[gv] = f"sürekli öğrenme açılmaz ({d[gv]['neden']})"
+        elif sv not in d or not d[sv]["gecti"]:
+            golge[gv] = "sürekli öğrenme açılır (sabit karşılığı şartları geçemedi)"
+        else:
+            k2, _ = _kazanan([gv, sv], d, K)
+            golge[gv] = "sürekli öğrenme açılır" if k2 == gv else "sürekli öğrenme açılmaz (sabit karşılığı önde ya da berabere)"
+    l = [f"## 🏁 VARYANT DENEMESİ — SEÇİM SONUCU (kural: 30.12.2026 onaylı, listeler {K['liste_bas']} – {K['liste_bitis']})", ""]
+    if kaz:
+        l.append(f"**Kazanan: {AD.get(kaz, kaz)}** — {neden}. Ana liste yapılması Sertan'ın onayıyla olur.")
+    else:
+        l.append("**Hiçbir varyant şartları geçemedi.** Ana liste (çekirdek · büyüklük-nötr) olduğu gibi devam eder: "
+                 "**kanıtlanmadı**. Yeni deneme kararı Sertan'ın.")
+    if acik:
+        l.append(f"\n_Not: kapsamdaki {acik} işlem henüz 20 iş gününü tamamlamadı, değerlendirmeye alınmadı._")
+    l += ["", "| Varyant | Gün | İşlem | Hisse | Ort. fark (gün ağırlıklı) | XU100'ü geçen gün | İlk 3 hisse hariç | Stop oranı | Durum |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for v, r in d.items():
+        oran = "—" if not np.isfinite(r["gun_gecen"]) else f"%{r['gun_gecen'] * 100:.0f}"
+        st = "—" if not np.isfinite(r["stop"]) else f"%{r['stop'] * 100:.0f}"
+        l.append(f"| {AD.get(v, v)} | {r['gun']} | {r['islem']} | {r['hisse']} | {_f(r['ort'])} | {oran} | "
+                 f"{_f(r['ort_ilk3siz'])} | {st} | {r['neden']} |")
+    for gv, m in golge.items():
+        l.append(f"\n- {AD.get(gv, gv)}: {m}.")
+    ozet = {"kazanan": kaz, "neden": neden, "golge": golge, "acik_islem": acik,
+            "varyantlar": {v: {k: (None if isinstance(x, float) and not np.isfinite(x) else x) for k, x in r.items()}
+                           for v, r in d.items()}}
+    return "\n".join(l), ozet
+
+
+def secim_karar(fiyat, xu, bugun: str | None = None) -> str:
+    """Karar günü ve sonrasında kuralı uygular, sonucu bir kez dosyaya yazar ve raporda gösterir."""
+    import json  # noqa: PLC0415
+    from datetime import datetime, timedelta, timezone  # noqa: PLC0415
+    if not os.path.exists(KURAL) or not os.path.exists(DEFTER) or xu is None or xu.empty:
+        return ""
+    K = _kural()
+    bugun = bugun or datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")
+    if bugun < K["karar"]:
+        return ""
+    if os.path.exists(SONUC_MD):
+        with open(SONUC_MD, encoding="utf-8") as fh:
+            return fh.read()
+    import bist_karne as KR  # noqa: PLC0415
+    eksik = [h for h in pd.read_csv(DEFTER)["hisse"].unique() if h not in fiyat]
+    if eksik:
+        fiyat = {**fiyat, **KR._indir(eksik)}
+    md, ozet = secim(sonuclar(fiyat, xu), K)
+    md += f"\n\n_Karar tarihi: {bugun}. Bu sonuç bir kez yazıldı ve sabittir._"
+    with open(SONUC_MD, "w", encoding="utf-8") as fh:
+        fh.write(md + "\n")
+    with open(SONUC_JSON, "w", encoding="utf-8") as fh:
+        json.dump({"tarih": bugun, **ozet}, fh, ensure_ascii=False, indent=1)
+    return md
+
+
 if __name__ == "__main__":
     import bist_karne as KR
     print(karne({}, KR.xu100_indir()))

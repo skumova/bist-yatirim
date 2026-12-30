@@ -285,6 +285,12 @@ def main() -> None:
                 vk = VR.karne(veri, xu)
                 if vk:
                     md += "\n\n---\n\n" + vk
+                try:
+                    sk = VR.secim_karar(veri, xu)   # 24.02.2027'den itibaren onaylı seçim kuralı
+                    if sk:
+                        md += "\n\n---\n\n" + sk
+                except Exception as e:  # noqa: BLE001
+                    md += f"\n\n---\n_Seçim kuralı uygulanamadı: {e}_"
             except Exception as e:  # noqa: BLE001
                 md += f"\n\n---\n_Karne üretilemedi: {e}_"
         if a.haftalik:

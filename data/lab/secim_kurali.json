@@ -1,0 +1,17 @@
+{
+ "surum": 1,
+ "onay": "2026-12-30 · Sertan onayladı; ara sonuçlara bakılmadan yazıldı",
+ "kilit": "2027-02-24'e kadar değiştirilmez",
+ "liste_bas": "2026-12-29",
+ "liste_bitis": "2027-01-26",
+ "karar": "2027-02-24",
+ "asgari_gun": 15,
+ "asgari_islem": 60,
+ "asgari_hisse": 15,
+ "gun_gecme_orani": 0.55,
+ "cikarilan_en_iyi_hisse": 3,
+ "beraberlik_fark": 0.01,
+ "beraberlik_stop": 0.05,
+ "basitlik_sirasi": ["C_notr", "C_ham", "P_hemen", "P_kirilim", "C_golge", "P_golge"],
+ "golge_karsilik": {"C_golge": "C_notr", "P_golge": "P_hemen"}
+}
