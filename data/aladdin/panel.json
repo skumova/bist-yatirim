@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T22:01+00:00",
+ "guncelleme": "2026-12-31T01:20+00:00",
  "tarih": "2026-12-31",
  "rejim": {
   "ad": "RİSK-ON",
@@ -1253,22 +1253,22 @@
    },
    {
     "tarih": "2026-12-29",
-    "xu100_usd": 221.6965,
+    "xu100_usd": 221.7415,
     "skor": 3
    },
    {
     "tarih": "2026-12-30",
-    "xu100_usd": 222.4872,
+    "xu100_usd": 222.3549,
     "skor": 3
    }
   ]
  },
  "iz": {
-  "tur_cmf20": 0.23158812086903535,
+  "tur_cmf20": 0.23158805129800336,
   "tur_20g_%": -4.401467155718564,
-  "tur_hacim_z": -0.3404142716628471,
+  "tur_hacim_z": -0.3404132969207463,
   "tur_eem_20g_%": 2.4669745334661153,
-  "usdtry_20g_%": 1.811755612135002,
+  "usdtry_20g_%": 1.8143611699189544,
   "sepet": [
    {
     "hisse": "ASELS",
@@ -1689,12 +1689,12 @@
    "senaryo": "Kur şoku: USDTRY +%15",
    "portfoy_%": -1.4,
    "tl": -1442.0,
-   "en_cok_etkilenen": "TUPRS %-7,4"
+   "en_cok_etkilenen": "TUPRS %-7,5"
   },
   {
    "senaryo": "Orta Doğu / petrol +%30",
    "portfoy_%": -1.1,
-   "tl": -1076.0,
+   "tl": -1075.0,
    "en_cok_etkilenen": "THYAO %-5,3"
   },
   {
