@@ -1,13 +1,13 @@
 ## 📒 KARNE — yayınlanan seçimlerin gerçek sonucu
 **İstatistik modeli (ilk 10):** 10 günü dolan seçim yok henüz.
-  Açık 60 seçim (anlık): ortalama +2,37% · XU100 +3,58% · fark -1,47%
+  Açık 70 seçim (anlık): ortalama +3,52% · XU100 +5,24% · fark -1,99%
 
 **Haftalara göre (yayın haftası):**
 
 | Hafta | Seçim | Ort. getiri | XU100 | Fark | Geçen % |
 |---|---|---|---|---|---|
-| 2026-12-21 | 40 | +2,61% | +4,33% | -1,98% | %8 |
-| 2026-12-28 | 20 | +1,89% | +2,07% | -0,45% | %30 |
+| 2026-12-21 | 40 | +3,92% | +6,56% | -2,90% | %8 |
+| 2026-12-28 | 30 | +2,99% | +3,49% | -0,77% | %30 |
 
 **Model gelişimi (her cumartesi lab):**
 
