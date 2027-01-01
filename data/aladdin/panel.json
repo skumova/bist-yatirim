@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T21:51+00:00",
+ "guncelleme": "2027-01-01T01:39+00:00",
  "tarih": "2027-01-01",
  "rejim": {
   "ad": "RİSK-ON",
@@ -1253,22 +1253,22 @@
    },
    {
     "tarih": "2026-12-30",
-    "xu100_usd": 222.194,
+    "xu100_usd": 222.1919,
     "skor": 3
    },
    {
     "tarih": "2026-12-31",
-    "xu100_usd": 226.9312,
+    "xu100_usd": 226.9444,
     "skor": 3
    }
   ]
  },
  "iz": {
-  "tur_cmf20": 0.217794606504022,
+  "tur_cmf20": 0.2177895655624434,
   "tur_20g_%": -1.6453995970450053,
-  "tur_hacim_z": -0.30708563049898924,
+  "tur_hacim_z": -0.30704887211597126,
   "tur_eem_20g_%": 4.52573272175083,
-  "usdtry_20g_%": 1.8880757353273658,
+  "usdtry_20g_%": 1.7379868090452222,
   "sepet": [
    {
     "hisse": "ASELS",
@@ -1508,7 +1508,7 @@
    "hisse": "VAKBN",
    "sektor": "Finance",
    "agirlik_%": 8.9,
-   "skor": 0.85,
+   "skor": 0.86,
    "fk": 3.4,
    "roe": 24.8,
    "oynaklik_%": 43.3
@@ -1517,7 +1517,7 @@
    "hisse": "KRDMD",
    "sektor": "Non-Energy Minerals",
    "agirlik_%": 8.4,
-   "skor": 0.94,
+   "skor": 0.95,
    "fk": 6.9,
    "roe": 6.2,
    "oynaklik_%": 46.1
@@ -1544,7 +1544,7 @@
    "hisse": "AKFIS",
    "sektor": "Industrial Services",
    "agirlik_%": 5.2,
-   "skor": 0.93,
+   "skor": 0.94,
    "fk": 35.4,
    "roe": 4.6,
    "oynaklik_%": 74.1
@@ -1553,7 +1553,7 @@
    "hisse": "KTLEV",
    "sektor": "Finance",
    "agirlik_%": 3.8,
-   "skor": 0.95,
+   "skor": 0.96,
    "fk": 2.8,
    "roe": 148.5,
    "oynaklik_%": 102.4
@@ -1688,7 +1688,7 @@
   {
    "senaryo": "Kur şoku: USDTRY +%15",
    "portfoy_%": -3.0,
-   "tl": -2999.0,
+   "tl": -3013.0,
    "en_cok_etkilenen": "CCOLA %-10,2"
   },
   {
