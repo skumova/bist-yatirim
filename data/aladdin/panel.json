@@ -1,6 +1,6 @@
 {
- "guncelleme": "2027-01-01T01:39+00:00",
- "tarih": "2027-01-01",
+ "guncelleme": "2027-01-01T22:07+00:00",
+ "tarih": "2027-01-02",
  "rejim": {
   "ad": "RİSK-ON",
   "skor": 3,
@@ -1258,7 +1258,7 @@
    },
    {
     "tarih": "2026-12-31",
-    "xu100_usd": 226.9444,
+    "xu100_usd": 226.9138,
     "skor": 3
    }
   ]
@@ -1268,7 +1268,7 @@
   "tur_20g_%": -1.6453995970450053,
   "tur_hacim_z": -0.30704887211597126,
   "tur_eem_20g_%": 4.52573272175083,
-  "usdtry_20g_%": 1.7379868090452222,
+  "usdtry_20g_%": 1.7517077575376794,
   "sepet": [
    {
     "hisse": "ASELS",
@@ -1439,7 +1439,7 @@
   "msci": {
    "duyuru_yaklasik": "2027-02-09",
    "yururluk": "2027-02-26",
-   "gun_kaldi": 56
+   "gun_kaldi": 55
   }
  },
  "faktor_agirlik": {
@@ -1490,7 +1490,7 @@
    "hisse": "AHGAZ",
    "sektor": "Utilities",
    "agirlik_%": 9.3,
-   "skor": 1.1,
+   "skor": 1.11,
    "fk": 24.2,
    "roe": 10.1,
    "oynaklik_%": 41.7
@@ -1688,7 +1688,7 @@
   {
    "senaryo": "Kur şoku: USDTRY +%15",
    "portfoy_%": -3.0,
-   "tl": -3013.0,
+   "tl": -3001.0,
    "en_cok_etkilenen": "CCOLA %-10,2"
   },
   {
